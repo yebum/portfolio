@@ -114,17 +114,20 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
       </figure>`;
   }
 
-  // Live web demo: the real page in an iframe, rendered at a desktop or phone viewport and scaled to fit.
+  // Live web pages (site, demo): the real page in an iframe, rendered at a desktop or phone viewport and scaled to fit.
   const LIVE_VIEW = { desktop: [1440, 900], mobile: [390, 844] };
   let liveObserver = null;
   function liveHTML(p) {
-    const item = (p.media.live || []).map(l => ({ ...l, href: externalUrl(l.src) })).find(l => l.href);
-    if (!item) return '';
-    const label = t(item.label, item.labelEn || item.label);
-    const url = new URL(item.href);
-    return `
-      <section class="pd-block pd-live" id="live" aria-label="Live demo">
-        <div class="sec-label"><span class="mono">Live demo</span><span class="ctx dim">${t('실제로 동작하는 웹 데모입니다. 이 안에서 바로 눌러 보세요.', 'The working web demo. Try it right here.')}</span></div>
+    const items = (p.media.live || []).map(l => ({ ...l, href: externalUrl(l.src) })).filter(l => l.href);
+    return items.map((item, i) => {
+      const label = t(item.label, item.labelEn || item.label);
+      const url = new URL(item.href);
+      const heading = item.heading || 'Live demo';
+      const note = item.note ? t(item.note, item.noteEn || item.note) : '';
+      const cap = item.caption ? t(item.caption, item.captionEn || item.caption) : '';
+      return `
+      <section class="pd-block pd-live"${i === 0 ? ' id="live"' : ''} aria-label="${esc(heading)}">
+        <div class="sec-label"><span class="mono">${esc(heading)}</span>${note ? `<span class="ctx dim">${esc(note)}</span>` : ''}</div>
         <div class="live" data-live data-mode="desktop">
           <div class="live-bar">
             <div class="live-modes" role="tablist" aria-label="${t('화면 크기', 'Viewport')}">
@@ -136,16 +139,15 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
           </div>
           <div class="live-stage" data-live-stage>
             <div class="live-frame" data-live-frame>
-              <iframe src="${esc(item.href)}" title="${esc(label)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <iframe src="${esc(item.href)}" title="${esc(label)}" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
           </div>
-          <p class="live-cap"><span class="mono">${esc(label)}</span><span class="mono dim">${t('진행 상태는 브라우저에 저장되며, 데모 메뉴의 「데모 초기화」로 되돌릴 수 있습니다.', 'Progress is saved in your browser; use “Reset demo” in the demo menu to start over.')}</span></p>
+          <p class="live-cap"><span class="mono">${esc(label)}</span>${cap ? `<span class="mono dim">${esc(cap)}</span>` : ''}</p>
         </div>
       </section>`;
+    }).join('');
   }
-  function fitLive() {
-    const box = detail.querySelector('[data-live]');
-    if (!box) return;
+  function fitLiveBox(box) {
     const stage = box.querySelector('[data-live-stage]'), frame = box.querySelector('[data-live-frame]');
     const avail = stage.clientWidth;
     if (!avail) return;
@@ -160,7 +162,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
     const mobile = box.dataset.mode === 'mobile';
     const [baseW, vh] = LIVE_VIEW[mobile ? 'mobile' : 'desktop'];
     const pad = mobile ? 28 : 0;
-    // Desktop: keep the stage within the window height; wide screens give the demo a wider viewport instead of a taller stage.
+    // Desktop: keep the stage within the window height; wide screens give the page a wider viewport instead of a taller stage.
     const scale = mobile
       ? Math.min(1, (avail - pad * 2) / baseW, 720 / vh)
       : Math.min(avail / baseW, Math.max(0.5, (window.innerHeight - 150) / vh));
@@ -172,22 +174,23 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
     frame.style.top = `${pad}px`;
     stage.style.height = `${Math.round(vh * scale + pad * 2)}px`;
   }
-  function setLiveMode(mode) {
-    const box = detail.querySelector('[data-live]');
+  const fitLive = () => $$('[data-live]', detail).forEach(fitLiveBox);
+  function setLiveMode(box, mode) {
     if (!box || !LIVE_VIEW[mode]) return;
+    delete box.dataset.auto;
     box.dataset.mode = mode;
     $$('[data-live-mode]', box).forEach(b => b.setAttribute('aria-selected', b.dataset.liveMode === mode));
-    fitLive();
+    fitLiveBox(box);
   }
   function watchLive() {
     liveObserver?.disconnect();
     liveObserver = null;
-    const box = detail.querySelector('[data-live]');
-    if (!box) return;
-    box.dataset.auto = '1';
+    const boxes = $$('[data-live]', detail);
+    if (!boxes.length) return;
+    boxes.forEach(box => { box.dataset.auto = '1'; });
     fitLive();
     liveObserver = new ResizeObserver(fitLive);
-    liveObserver.observe(box.querySelector('[data-live-stage]'));
+    boxes.forEach(box => liveObserver.observe(box.querySelector('[data-live-stage]')));
   }
 
   const galleryViewer = $('#gallery-viewer');
@@ -361,7 +364,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
       ['Year', esc(p.year)],
       ['Discipline', esc(projectDiscs(p).map(d => d.ko).join(' / '))],
       ...p.details.map(d => [esc(d.k), esc(d.v)]),
-      ...((p.media.live || []).length ? [['Live demo', `<a class="fact-link" href="#live" data-jump="live">${t('데모 바로 체험하기', 'Try the demo')} ↓</a>`]] : []),
+      ...((p.media.live || []).length ? [['Live', `<a class="fact-link" href="#live" data-jump="live">${t('웹사이트 · 데모 바로 보기', 'See the website and demo')} ↓</a>`]] : []),
       ...(p.media.decks.length ? [['Attachment', `<a class="fact-link" href="#cs-pdf" data-jump="cs-pdf">PDF ${pad2(p.media.decks.length)} — ${t('발표 자료 보기', 'View presentation')}</a>`]] : []),
       ...(p.awards.length ? [['Recognition', `<div class="chips">${p.awards.map(a => `<a class="chip chip--award" href="#/recognition" aria-label="${esc(a)} ${t('수상·선정 이력 보기', 'recognition details')}">${esc(a)}</a>`).join('')}</div>`]] : []),
     ];
@@ -513,12 +516,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
     const artistTab = e.target.closest('[data-artist-tab]');
     if (artistTab) { selectArtist(artistTab.dataset.artistTab); return; }
     const liveMode = e.target.closest('[data-live-mode]');
-    if (liveMode) {
-      const box = liveMode.closest('[data-live]');
-      if (box) delete box.dataset.auto;
-      setLiveMode(liveMode.dataset.liveMode);
-      return;
-    }
+    if (liveMode) { setLiveMode(liveMode.closest('[data-live]'), liveMode.dataset.liveMode); return; }
     const clipButton = e.target.closest('.pd-clip-toggle');
     if (clipButton) {
       const video = clipButton.querySelector('video'), fig = clipButton.closest('.pd-clip');

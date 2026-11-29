@@ -2053,9 +2053,22 @@ window.PORTFOLIO = {
         ],
         "live": [
           {
+            "src": "https://teampl-site.vercel.app/",
+            "heading": "Live website",
+            "label": "팀플! 서비스 웹사이트",
+            "labelEn": "TeamPL! service website",
+            "note": "실제 웹사이트입니다. 안에서 스크롤해 보세요.",
+            "noteEn": "The live website. Scroll inside it."
+          },
+          {
             "src": "https://teampl-site.vercel.app/demo/",
+            "heading": "Live demo",
             "label": "팀플! 인터랙티브 데모",
-            "labelEn": "TeamPL! interactive demo"
+            "labelEn": "TeamPL! interactive demo",
+            "note": "실제로 동작하는 웹 데모입니다. 이 안에서 바로 눌러 보세요.",
+            "noteEn": "The working web demo. Try it right here.",
+            "caption": "진행 상태는 브라우저에 저장되며, 데모 메뉴의 「데모 초기화」로 되돌릴 수 있습니다.",
+            "captionEn": "Progress is saved in your browser; use “Reset demo” in the demo menu to start over."
           }
         ],
         "images": [
