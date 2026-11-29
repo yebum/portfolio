@@ -163,9 +163,9 @@
       'TeamPL!', '3rd COSS Startup Competition',
       'An AI-based collaboration platform for university group work. It helps absent members recover the context behind a meeting, not just its minutes.',
       ['Minutes miss the reasons behind decisions', 'Schedules and part-time jobs prevent every member from attending every group meeting.'],
-      ['Restore the flow of a discussion', 'Four core functions and six MVP screens were designed around meeting context, decisions and task coordination.'],
-      ['Defined MVP and Excellence Award', 'The concept was developed into a presentation-ready MVP and won an Excellence Award.'],
-      'Service planning and presentation design'
+      ['Restore the flow of a discussion', 'Four core functions and six MVP screens were designed around meeting context, decisions and task coordination. After the competition, the website and demo were redesigned in one visual language, and the demo was rebuilt as a single journey that brings an absent member back into the team’s flow on desktop and mobile.'],
+      ['Excellence Award and a live demo', 'The concept was developed into a presentation-ready MVP and won an Excellence Award. The redesigned website and interactive demo are public, and the demo can be tried directly on this page.'],
+      'Service planning, presentation design, website and demo redesign'
     ),
     dndn: P(
       'Dundeun AI', 'Y-Startup',
