@@ -587,6 +587,30 @@ h1, h2, h3, p { margin: 0; }
 .embed-cap a { color: var(--mute); }
 .embed-cap a:hover { color: var(--ink); }
 
+/* live web demo — the real page in an iframe, scaled from a desktop or phone viewport */
+.live { display: grid; gap: 12px; }
+.live-bar { display: flex; align-items: center; gap: 14px; padding: 0 var(--inset); }
+.live-modes { display: inline-flex; padding: 3px; border-radius: 8px; background: var(--card-2); flex: none; }
+.live-modes button { height: 28px; padding: 0 12px; border-radius: 6px; color: var(--mute); transition: background-color .25s var(--ease), color .25s var(--ease); }
+.live-modes button:hover { color: var(--ink); }
+.live-modes button[aria-selected="true"] { background: var(--chip); color: #fff; }
+.live-url { flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: 8px; color: var(--mute); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.live-url i { width: 7px; height: 7px; border-radius: 50%; background: #2fbf71; box-shadow: 0 0 0 3px rgba(47,191,113,.16); flex: none; }
+.live-open { color: var(--mute); white-space: nowrap; }
+.live-open:hover { color: var(--ink); }
+.live-stage { position: relative; overflow: hidden; border-radius: var(--radius); background: #05060a; transition: height .4s var(--ease); }
+.live[data-mode="mobile"] .live-stage { background: var(--card); }
+.live-frame { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; }
+.live-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #05060a; }
+.live[data-mode="mobile"] .live-frame { border-radius: 48px; overflow: hidden; box-shadow: 0 0 0 10px #121317, 0 40px 80px rgba(10, 10, 10, .25); }
+.live-cap { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; padding: 0 var(--inset); }
+@media (max-width: 560px) {
+  .live-url { display: none; }
+  .live-bar { justify-content: space-between; }
+  .live-cap .dim { flex-basis: 100%; line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) { .live-stage { transition: none; } }
+
 /* results in numbers */
 .metrics { padding: 0 calc(var(--pad) + var(--inset)) clamp(72px, 8vw, 130px); }
 .metrics > .sec-label { flex-wrap: wrap; row-gap: 6px; }
