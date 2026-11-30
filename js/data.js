@@ -745,7 +745,7 @@ window.PORTFOLIO = {
         "Grand Award",
         "2026 GLOBAL STARTUP COMPETITION 중앙대학교 가상융합대학장상"
       ],
-      "cover": "MATMI",
+      "cover": "MATMI-App",
       "lead": "MATMI는 낯선 음식의 이름을 번역해도 맛과 식감, 재료, 문화적 맥락까지 알기는 어렵다는 문제에서 출발한 푸드 경험 서비스이다. 메뉴에 카메라를 비추면 음식을 인식하고 3D 모습과 맛·식감·재료 정보, 개인 취향과의 적합도를 보여주어 주문 전 선택을 돕는다.",
       "caseStudy": {
         "problem": {
@@ -788,7 +788,8 @@ window.PORTFOLIO = {
           "summary": "작동하는 웹 MVP 배포와 해커톤 Grand Award",
           "body": [
             "메뉴 촬영·음식 인식·3D 확인·Taste Match·Community Lens·개인 기록을 하나의 사용자 흐름으로 연결한 반응형 웹 MVP를 배포했다. 음식 데이터는 별도 catalog로 관리해 지원 음식과 3D 에셋을 추가할 수 있게 구성했다.",
-            "웹 서비스와 별도의 Unity XR 데모로 모바일에서 웨어러블로 이어지는 경험을 제시했으며, 2026 Global Start-up Design Thinking Hackathon에서 Grand Award를 수상했다."
+            "웹 서비스와 별도의 Unity XR 데모로 모바일에서 웨어러블로 이어지는 경험을 제시했으며, 2026 Global Start-up Design Thinking Hackathon에서 Grand Award를 수상했다.",
+            "해커톤 이후 2026년 11월에 웹 앱을 다시 업데이트했다. 로고와 블루·라임 색, 잉크 외곽선, 익숙한 음식에 빗대어 설명하는 방식은 그대로 두고 화면 구성을 새로 정리했다. 지원 음식은 한국·베트남·태국·인도네시아·헝가리 5개국 60종으로 늘렸고, 메뉴 OCR은 Wikidata 별칭과 오타를 허용하는 매칭을 더해 자체 메뉴 테스트의 인식률을 9%에서 100%로 높였다. 카메라 없이 샘플 메뉴로 바로 체험할 수 있는 데모도 추가했다."
           ]
         }
       },
@@ -808,10 +809,23 @@ window.PORTFOLIO = {
         {
           "k": "사용 기술",
           "v": "Expo Router · React · TypeScript · Tesseract.js · 3D Web · Supabase · Unity"
+        },
+        {
+          "k": "업데이트",
+          "v": "2026.11 UI 업데이트 · 지원 음식 60종 · 샘플 메뉴 데모"
         }
       ],
       "media": {
         "live": [
+          {
+            "src": "https://try-matmi.vercel.app/scanner?mode=demo",
+            "mode": "mobile",
+            "heading": "Demo",
+            "label": "MATMI 샘플 메뉴 데모",
+            "labelEn": "MATMI sample-menu demo",
+            "note": "카메라 없이 샘플 메뉴로 바로 시작하는 데모입니다. 메뉴에서 음식을 누르고 화살표를 누르면 Food Lens로 넘어갑니다.",
+            "noteEn": "Starts straight from a sample menu, no camera needed. Tap a dish on the menu, then the arrow to open its Food Lens."
+          },
           {
             "src": "https://try-matmi.vercel.app/",
             "mode": "mobile",
@@ -837,30 +851,30 @@ window.PORTFOLIO = {
         ],
         "images": [
           {
+            "src": "MATMI-App",
+            "label": "2026.11 Update · Welcome · Sample menu · Food Lens · My MATMI"
+          },
+          {
+            "src": "MATMI-AppSetup",
+            "label": "2026.11 Update · Food culture · Comfort level · Home · 60 dishes"
+          },
+          {
+            "src": "MATMI-AppLens",
+            "label": "2026.11 Update · Food Lens · Typical ingredients · Saved to try"
+          },
+          {
             "src": "MATMI",
-            "label": "MATMI User Flow"
-          },
-          {
-            "src": "MATMI-home",
-            "label": "Home · Scan a menu"
-          },
-          {
-            "src": "MATMI-scanner",
-            "label": "Menu Scanner"
-          },
-          {
-            "src": "MATMI-food-lens",
-            "label": "Food Lens · Taste Match"
-          },
-          {
-            "src": "MATMI-taste-profile",
-            "label": "Taste Profile"
+            "label": "Hackathon version · App flow"
           }
         ],
         "links": [
           {
             "href": "https://try-matmi.vercel.app/",
             "label": "Live Prototype"
+          },
+          {
+            "href": "https://try-matmi.vercel.app/scanner?mode=demo",
+            "label": "Sample Menu Demo"
           },
           {
             "href": "https://github.com/yebum/matmi",
