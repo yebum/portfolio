@@ -2457,6 +2457,17 @@ window.PORTFOLIO = {
             "noteEn": "The working web prototype. Try both the resident and the helper side right here.",
             "caption": "영어가 기본이며, 상단의 「한국어」 버튼이나 앱의 내 정보 › 언어에서 한국어로 바꿀 수 있습니다. 진행 상태는 브라우저에 저장되며, 내 정보 메뉴에서 처음 화면으로 되돌릴 수 있습니다.",
             "captionEn": "English by default; switch to Korean with the 한국어 button or Me › Language in the app. Progress is saved in your browser, and the Me menu takes you back to the start."
+          },
+          {
+            "src": "https://jeonger.vercel.app/demo/",
+            "mode": "mobile",
+            "heading": "Live demo",
+            "label": "Jeonger 인터랙티브 데모",
+            "labelEn": "Jeonger interactive demo",
+            "note": "앱만 따로 띄운 데모입니다. 어르신과 이웃 도우미 화면을 휴대폰 화면 그대로 눌러 보세요.",
+            "noteEn": "The app on its own, in a phone view. Tap through the resident and helper screens.",
+            "caption": "영어가 기본이며, 시작 화면의 「한국어」 버튼이나 내 정보 › 언어에서 바꿀 수 있습니다. 새 창으로 열면 화면 바로가기와 데모 초기화 패널이 함께 나옵니다.",
+            "captionEn": "English by default; switch with the 한국어 button on the first screen or Me › Language. Opened in a new window, it adds a screen list and a demo reset."
           }
         ],
         "films": [],
@@ -2481,6 +2492,10 @@ window.PORTFOLIO = {
           }
         ],
         "links": [
+          {
+            "href": "https://jeonger.vercel.app/demo/",
+            "label": "Interactive demo"
+          },
           {
             "href": "https://jeonger.vercel.app/",
             "label": "Website"
