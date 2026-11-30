@@ -2391,7 +2391,7 @@ window.PORTFOLIO = {
       "awards": [
         "ThinkCity 2026 Community Impact Award"
       ],
-      "cover": "Jeonger",
+      "cover": "Jeonger-Site",
       "lead": "Jeonger는 지역사회에서 도움이 필요한 노인과 도움을 제공할 수 있는 지역 구성원을 연결하는 커뮤니티 기반 매칭 플랫폼을 제안하는 프로젝트이다. ‘정(情)’이라는 개념에서 출발하여 단순한 노동 매칭을 넘어 세대 간 교류와 지역 공동체 회복을 목표로 한다. 이 프로젝트는 일상적인 생활 지원이 필요한 노인과 지역 구성원을 연결하여 지역 사회 내에서 서로 돕는 구조를 만드는 서비스 모델을 제안한다.",
       "caseStudy": {
         "problem": {
@@ -2405,14 +2405,16 @@ window.PORTFOLIO = {
           "summary": "노인과 지역 구성원을 잇는 정(情) 기반 매칭 플랫폼",
           "body": [
             "Jeonger는 도움이 필요한 노인과 도움을 제공할 수 있는 지역 구성원을 연결하는 커뮤니티 기반 매칭 플랫폼이다. ‘정(情)’이라는 개념에서 출발해 단순한 노동 매칭을 넘어 세대 간 교류와 지역 공동체 회복을 목표로 하고, 지역 사회 안에서 서로 돕는 구조를 만드는 서비스 모델로 기획했다.",
-            "서비스 기획을 담당해 플랫폼의 핵심 구조와 사용자 흐름을 정리하고, Figma로 발표 문서를 제작해 핵심 메시지와 서비스 구조가 명확히 전달되도록 구성했다. Think City 2026 Hackathon의 제한된 시간 안에 언어와 문화 차이가 있는 국제 협업 환경에서 의견을 조율하며 아이디어를 구체화했다."
+            "서비스 기획을 담당해 플랫폼의 핵심 구조와 사용자 흐름을 정리하고, Figma로 발표 문서를 제작해 핵심 메시지와 서비스 구조가 명확히 전달되도록 구성했다. Think City 2026 Hackathon의 제한된 시간 안에 언어와 문화 차이가 있는 국제 협업 환경에서 의견을 조율하며 아이디어를 구체화했다.",
+            "해커톤 이후 웹 프로토타입을 처음부터 다시 만들었다. 라벤더 배경, 얼굴이 있는 둥근 파스텔 캐릭터, 진한 보라색 알약형 버튼으로 친근한 무드를 정했다. Figma에서 모바일 9개 화면과 데스크톱 첫 화면 시안을 먼저 확정한 뒤 정적 웹으로 구현했다. 발표 덱의 흐름대로, 어르신이 말로 부탁하면 AI 도우미 ‘정이’가 바로 풀 수 있는 일과 사람 손이 필요한 일을 나누고, 필요한 기술과 거리를 기준으로 가까운 이웃을 연결하도록 구성했다. 기존 플랫폼의 한계로 짚은 복잡한 화면, 부족한 신뢰, 일회성 매칭은 각각 큰 글씨 화면, 신원 확인·안전 교육 표시, ‘함께한 날’ 달력으로 풀었다."
           ],
           "points": []
         },
         "result": {
           "summary": "Community Impact Award 수상",
           "body": [
-            "지역사회 안에서 노인과 도움 제공자를 연결하는 커뮤니티 기반 서비스 모델을 최종 발표까지 완성했다. 세대 간 연결과 지역 공동체의 상호 도움 구조를 중심으로 한 서비스 가능성을 제시했고, ThinkCity 2026에서 Community Impact Award를 받았다."
+            "지역사회 안에서 노인과 도움 제공자를 연결하는 커뮤니티 기반 서비스 모델을 최종 발표까지 완성했다. 세대 간 연결과 지역 공동체의 상호 도움 구조를 중심으로 한 서비스 가능성을 제시했고, ThinkCity 2026에서 Community Impact Award를 받았다.",
+            "다시 만든 웹 프로토타입을 공개했다. 어르신 화면에서는 말로 부탁하기, AI 분류와 함께 해 보는 해결 단계, 지도 기반 이웃 매칭, 진행 단계 확인과 고마움 전하기가 동작한다. 이웃 화면에서는 근처 부탁 확인과 수락, 내 주변 부탁 지도, 함께한 날 달력이 동작하며, 이 페이지에서 바로 체험할 수 있다."
           ]
         }
       },
@@ -2423,22 +2425,24 @@ window.PORTFOLIO = {
         },
         {
           "k": "사용 도구",
-          "v": "Figma"
+          "v": "Figma, HTML·CSS·JS, Leaflet, Vercel"
         },
         {
           "k": "역할",
-          "v": "서비스 기획 · 발표 문서 제작"
+          "v": "서비스 기획 · 발표 문서 제작 · 웹 프로토타입 재제작"
         }
       ],
       "media": {
         "live": [
           {
-            "src": "https://yebum.github.io/Jeonger/",
+            "src": "https://jeonger.vercel.app/",
             "heading": "Live website",
             "label": "Jeonger 웹 프로토타입",
             "labelEn": "Jeonger web prototype",
-            "note": "실제 웹 프로토타입입니다. 이 안에서 바로 눌러 보세요.",
-            "noteEn": "The working web prototype. Try it right here."
+            "note": "실제로 동작하는 웹 프로토타입입니다. 어르신 화면과 이웃 화면을 이 안에서 바로 눌러 보세요.",
+            "noteEn": "The working web prototype. Try both the resident and the helper side right here.",
+            "caption": "진행 상태는 브라우저에 저장되며, 앱의 내 정보 메뉴에서 처음 화면으로 되돌릴 수 있습니다.",
+            "captionEn": "Progress is saved in your browser; the profile menu in the app takes you back to the start."
           }
         ],
         "films": [],
@@ -2450,14 +2454,22 @@ window.PORTFOLIO = {
         ],
         "images": [
           {
+            "src": "Jeonger-AppSenior",
+            "label": "웹 프로토타입 · 어르신 화면"
+          },
+          {
+            "src": "Jeonger-AppHelper",
+            "label": "웹 프로토타입 · 이웃 도우미 화면"
+          },
+          {
             "src": "Jeonger",
-            "label": ""
+            "label": "발표 덱 표지"
           }
         ],
         "links": [
           {
-            "href": "https://yebum.github.io/Jeonger/",
-            "label": "Live website"
+            "href": "https://jeonger.vercel.app/",
+            "label": "Website"
           }
         ]
       }
