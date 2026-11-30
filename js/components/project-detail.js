@@ -125,14 +125,17 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
       const heading = item.heading || 'Live demo';
       const note = item.note ? t(item.note, item.noteEn || item.note) : '';
       const cap = item.caption ? t(item.caption, item.captionEn || item.caption) : '';
+      // A phone-first app opens in the phone view on every screen; otherwise the width decides.
+      const fixed = item.mode === 'mobile' ? 'mobile' : '';
+      const mode = fixed || 'desktop';
       return `
       <section class="pd-block pd-live"${i === 0 ? ' id="live"' : ''} aria-label="${esc(heading)}">
         <div class="sec-label"><span class="mono">${esc(heading)}</span>${note ? `<span class="ctx dim">${esc(note)}</span>` : ''}</div>
-        <div class="live" data-live data-mode="desktop">
+        <div class="live" data-live data-mode="${mode}"${fixed ? ' data-fixed="1"' : ''}>
           <div class="live-bar">
             <div class="live-modes" role="tablist" aria-label="${t('화면 크기', 'Viewport')}">
-              <button type="button" class="mono" role="tab" aria-selected="true" data-live-mode="desktop">Desktop</button>
-              <button type="button" class="mono" role="tab" aria-selected="false" data-live-mode="mobile">Mobile</button>
+              <button type="button" class="mono" role="tab" aria-selected="${mode === 'desktop'}" data-live-mode="desktop">Desktop</button>
+              <button type="button" class="mono" role="tab" aria-selected="${mode === 'mobile'}" data-live-mode="mobile">Mobile</button>
             </div>
             <span class="live-url mono" aria-hidden="true"><i></i>${esc(url.host + url.pathname)}</span>
             <a class="live-open mono" href="${esc(item.href)}" target="_blank" rel="noopener noreferrer">${t('새 창에서 열기', 'Open in new tab')} ↗</a>
@@ -187,7 +190,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
     liveObserver = null;
     const boxes = $$('[data-live]', detail);
     if (!boxes.length) return;
-    boxes.forEach(box => { box.dataset.auto = '1'; });
+    boxes.forEach(box => { if (!box.dataset.fixed) box.dataset.auto = '1'; });
     fitLive();
     liveObserver = new ResizeObserver(fitLive);
     boxes.forEach(box => liveObserver.observe(box.querySelector('[data-live-stage]')));

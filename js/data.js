@@ -811,6 +811,17 @@ window.PORTFOLIO = {
         }
       ],
       "media": {
+        "live": [
+          {
+            "src": "https://try-matmi.vercel.app/",
+            "mode": "mobile",
+            "heading": "Live prototype",
+            "label": "MATMI 웹 프로토타입",
+            "labelEn": "MATMI web prototype",
+            "note": "실제로 동작하는 웹 앱입니다. 「Try a sample menu」를 누르면 카메라나 가입 없이 바로 체험할 수 있습니다.",
+            "noteEn": "The working web app. Tap “Try a sample menu” to try it without a camera or sign-up."
+          }
+        ],
         "films": [
           {
             "kind": "youtube",
@@ -2420,6 +2431,16 @@ window.PORTFOLIO = {
         }
       ],
       "media": {
+        "live": [
+          {
+            "src": "https://yebum.github.io/Jeonger/",
+            "heading": "Live website",
+            "label": "Jeonger 웹 프로토타입",
+            "labelEn": "Jeonger web prototype",
+            "note": "실제 웹 프로토타입입니다. 이 안에서 바로 눌러 보세요.",
+            "noteEn": "The working web prototype. Try it right here."
+          }
+        ],
         "films": [],
         "decks": [
           {
