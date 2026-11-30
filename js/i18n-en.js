@@ -179,9 +179,9 @@
       'CITY: Civic Innovation Through You', 'NextGen Startup Challenge',
       'A civic participation platform for proposing, discussing and following up on urban issues. It aims to create a more useful dialogue between residents and public administration.',
       ['Civic feedback is often one-way', 'Conventional complaint channels rarely show how ideas develop or why a decision is made.'],
-      ['Proposals, discussion and feedback', 'The concept brings resident ideas, community deliberation and administrative responses into one transparent flow.'],
-      ['Resident response and third prize', 'In concept interviews, 61% of 18 residents responded positively; the project received third prize at NextGen.'],
-      'Service planning and UX/UI design'
+      ['Proposals, discussion and feedback', 'The concept brings resident ideas, community deliberation and administrative responses into one transparent flow. After the competition, the web prototype was rebuilt from scratch on an approved Figma design. Residents pass a three-step location check, submit ideas, join discussions and polls, and can always see whether their idea is submitted, in review or decided. In the city view, duplicate reports are merged into one theme as a priority signal, and a decision to adopt or hold an idea can only be published together with a reason. Badges reward taking part, while impact rank rises only when an idea is adopted. Because the project began with a US team, the prototype is English-first, with Korean available throughout.'],
+      ['Resident response and third prize', 'In concept interviews, 61% of 18 residents responded positively; the project received third prize at NextGen. The rebuilt prototype is public and can be tried on this page, from both the resident side and the city side.'],
+      'Service planning, UX/UI design and web prototype rebuild'
     ),
     Jeonger: P(
       'Jeonger', 'Think City 2026 Hackathon',
@@ -272,6 +272,8 @@
   const captionCopy = {
     '웹 프로토타입 · 어르신 화면': 'Web prototype · Resident screens',
     '웹 프로토타입 · 이웃 도우미 화면': 'Web prototype · Helper screens',
+    '웹 프로토타입 · 주민 화면': 'Web prototype · Resident screens',
+    '웹 프로토타입 · 시청 화면과 결정 공개': 'Web prototype · City view and published decisions',
     '발표 덱 표지': 'Presentation cover',
     'Flat Depth · 원테이크 공간 데모 (1분 42초)': 'Flat Depth · One-take spatial demo (1 min 42 sec)',
     'Flat Depth · 시점 추적 기술 데모 (54초)': 'Flat Depth · Head-position perspective demo (54 sec)',

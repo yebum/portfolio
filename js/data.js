@@ -2278,7 +2278,7 @@ window.PORTFOLIO = {
       "awards": [
         "NextGen Startup Challenge 3rd Prize"
       ],
-      "cover": "CITY01",
+      "cover": "CITY-Site",
       "lead": "CITY는 시민과 행정 간의 소통 구조를 개선하기 위해 기획된 시민 참여 플랫폼 프로젝트이다. 단순한 민원 시스템을 넘어 시민들이 도시 문제에 대해 의견을 제안하고 토론하며 해결 과정에 참여할 수 있는 디지털 커뮤니티 환경을 만드는 것을 목표로 한다. 이 프로젝트는 온라인 플랫폼을 통해 시민 참여를 활성화하고 도시 정책 과정에 시민의 목소리를 보다 효과적으로 반영할 수 있는 새로운 참여 모델을 제안한다.",
       "metrics": {
         "title": "주민 검증",
@@ -2333,7 +2333,8 @@ window.PORTFOLIO = {
           "summary": "제안·토론·행정 피드백을 잇는 시민 참여 플랫폼",
           "body": [
             "CITY는 단순한 민원 시스템을 넘어 시민이 도시 문제에 대해 의견을 제안하고 토론하며 해결 과정에 참여하는 디지털 커뮤니티 플랫폼이다. SNS와 유사한 구조로 시민들이 의견을 공유하고 다른 사용자와 토론하며, 행정 기관과의 소통을 보다 투명하게 진행하도록 설계했다.",
-            "미국 대학생들이 진행하던 프로젝트에 한국 팀원으로 합류해 아이디어와 방향을 함께 구체화했다. 서비스 세부 기획을 맡아 플랫폼 구조와 기능을 정리하고 시민 참여 흐름 중심으로 UX/UI를 설계했으며, 팀원들이 같은 방향을 공유하도록 구조와 사용자 흐름을 Figma, PowerPoint로 시각화한 데모를 만들었다. 이후 현지 필드 리서치에서 시민들에게 콘셉트를 설명하고 수집한 피드백을 반영해 구조와 기능을 보완했다."
+            "미국 대학생들이 진행하던 프로젝트에 한국 팀원으로 합류해 아이디어와 방향을 함께 구체화했다. 서비스 세부 기획을 맡아 플랫폼 구조와 기능을 정리하고 시민 참여 흐름 중심으로 UX/UI를 설계했으며, 팀원들이 같은 방향을 공유하도록 구조와 사용자 흐름을 Figma, PowerPoint로 시각화한 데모를 만들었다. 이후 현지 필드 리서치에서 시민들에게 콘셉트를 설명하고 수집한 피드백을 반영해 구조와 기능을 보완했다.",
+            "대회 이후 승인된 Figma 시안을 바탕으로 웹 프로토타입을 새로 만들었다. 주민은 3단계 위치 인증을 거쳐 아이디어를 제안하고, 토론과 투표에 참여하며, 내 아이디어가 제안·검토·결정 중 어디에 있는지 확인한다. 시청 화면에서는 중복 제보가 하나의 주제로 묶인 우선순위 신호를 보고, 이유를 함께 적어야만 채택이나 보류 결정을 공개할 수 있다. 배지는 참여로 얻지만 영향력 순위는 아이디어가 채택될 때만 오른다. 원래 미국 팀과 함께한 프로젝트라 영어를 기본으로 하고 한국어로 바꿀 수 있다."
           ],
           "points": [
             {
@@ -2354,7 +2355,7 @@ window.PORTFOLIO = {
           "summary": "주민 18명 중 61% 긍정, NextGen 3rd Prize",
           "body": [
             "시민 의견 제안, 커뮤니티 토론, 행정 피드백 기능을 포함한 시민 참여 플랫폼 콘셉트를 완성했다. 지역 주민 18명에게 콘셉트를 설명한 뒤 약 3분간 인터뷰한 결과 긍정 61%(11명), 중립 28%(5명), 부정 11%(2명)로 나타났다. 긍정 응답은 진행 상황의 투명한 공유와 보상 기반 참여 동기에 모였고, 운영 지속성·보상 모델 검증·프라이버시는 보완 과제로 확인했다.",
-            "국제 협업 환경에서 진행한 이 프로젝트는 NextGen Startup Challenge 최종 발표에서 3rd Prize를 받았다."
+            "국제 협업 환경에서 진행한 이 프로젝트는 NextGen Startup Challenge 최종 발표에서 3rd Prize를 받았다. 다시 만든 웹 프로토타입은 공개되어 있으며, 이 페이지에서 주민 화면과 시청 화면을 직접 눌러 볼 수 있다."
           ]
         }
       },
@@ -2365,14 +2366,37 @@ window.PORTFOLIO = {
         },
         {
           "k": "사용 도구",
-          "v": "Figma, PowerPoint"
+          "v": "Figma, PowerPoint, HTML·CSS·JS, Vercel"
         },
         {
           "k": "역할",
-          "v": "서비스 기획 · UX/UI 디자인"
+          "v": "서비스 기획 · UX/UI 디자인 · 웹 프로토타입 재제작"
         }
       ],
       "media": {
+        "live": [
+          {
+            "src": "https://city-civic.vercel.app/",
+            "heading": "Live website",
+            "label": "CITY 웹 프로토타입",
+            "labelEn": "CITY web prototype",
+            "note": "실제로 동작하는 소개 사이트입니다. 오른쪽 휴대폰 화면의 앱도 이 안에서 바로 눌러 볼 수 있습니다.",
+            "noteEn": "The working website. The phone on the right runs the app, so you can tap through it right here.",
+            "caption": "영어가 기본이며, 상단의 「한국어」 버튼으로 바꿀 수 있습니다. 진행 상태는 브라우저에 저장됩니다.",
+            "captionEn": "English by default; switch with the 한국어 button at the top. Progress is saved in your browser."
+          },
+          {
+            "src": "https://city-civic.vercel.app/demo/",
+            "mode": "mobile",
+            "heading": "Live demo",
+            "label": "CITY 인터랙티브 데모",
+            "labelEn": "CITY interactive demo",
+            "note": "앱만 따로 띄운 데모입니다. 주소 인증, 아이디어 제안, 투표를 해 보고, 시청 화면으로 넘어가 결정을 직접 공개해 보세요.",
+            "noteEn": "The app on its own, in a phone view. Verify your address, submit an idea and vote, then switch to the city view and publish a decision yourself.",
+            "caption": "영어가 기본이며, 시작 화면의 「한국어」 버튼이나 내 정보 › 언어에서 바꿀 수 있습니다. 새 창으로 열면 화면 바로가기와 데모 초기화 패널이 함께 나옵니다.",
+            "captionEn": "English by default; switch with the 한국어 button on the first screen or Me › Language. Opened in a new window, it adds a screen list and a demo reset."
+          }
+        ],
         "films": [
           {
             "kind": "youtube",
@@ -2388,11 +2412,28 @@ window.PORTFOLIO = {
         ],
         "images": [
           {
+            "src": "CITY-AppResident",
+            "label": "웹 프로토타입 · 주민 화면"
+          },
+          {
+            "src": "CITY-AppCity",
+            "label": "웹 프로토타입 · 시청 화면과 결정 공개"
+          },
+          {
             "src": "CITY01",
-            "label": ""
+            "label": "발표 덱 표지"
           }
         ],
-        "links": []
+        "links": [
+          {
+            "href": "https://city-civic.vercel.app/demo/",
+            "label": "Interactive demo"
+          },
+          {
+            "href": "https://city-civic.vercel.app/",
+            "label": "Live website"
+          }
+        ]
       }
     },
     {
