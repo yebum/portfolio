@@ -187,9 +187,9 @@
       'Jeonger', 'Think City 2026 Hackathon',
       'A community matching concept that connects older residents who need everyday help with neighbours who can provide it. It is rooted in jeong, the Korean idea of enduring human connection.',
       ['A gap in local elder support', 'An ageing population and more older people living alone create needs that formal services do not always meet.'],
-      ['Neighbour-to-neighbour matching', 'The service model pairs practical help with opportunities for intergenerational contact.'],
-      ['Community Impact Award', 'The hackathon project received the Community Impact Award.'],
-      'Service concept and presentation design'
+      ['Neighbour-to-neighbour matching', 'The service model pairs practical help with opportunities for intergenerational contact. After the hackathon, the web prototype was rebuilt from scratch on an approved Figma design: an older resident asks for help by voice, the AI helper Jeongi separates what can be solved on the spot from what needs a person, and nearby neighbours are matched by skill and distance. Large type, identity checks and a shared calendar answer three gaps the team found in existing platforms: complex screens, weak trust, and one-off matching.'],
+      ['Community Impact Award and a live prototype', 'The hackathon project received the Community Impact Award. The rebuilt prototype is public and can be tried on this page, from both the resident and the helper side.'],
+      'Service concept, presentation design and web prototype rebuild'
     ),
     toss: P(
       'Toss Securities Ad', '3D Motion Graphics',
@@ -270,6 +270,9 @@
   };
   const hasKorean = value => /[가-힣]/.test(value || '');
   const captionCopy = {
+    '웹 프로토타입 · 어르신 화면': 'Web prototype · Resident screens',
+    '웹 프로토타입 · 이웃 도우미 화면': 'Web prototype · Helper screens',
+    '발표 덱 표지': 'Presentation cover',
     'Flat Depth · 원테이크 공간 데모 (1분 42초)': 'Flat Depth · One-take spatial demo (1 min 42 sec)',
     'Flat Depth · 시점 추적 기술 데모 (54초)': 'Flat Depth · Head-position perspective demo (54 sec)',
     'Flat Depth · 전시 공간 시뮬레이션': 'Flat Depth · Proposed exhibition space simulation',
