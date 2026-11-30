@@ -2391,8 +2391,8 @@ window.PORTFOLIO = {
             "heading": "Live demo",
             "label": "CITY 인터랙티브 데모",
             "labelEn": "CITY interactive demo",
-            "note": "앱만 따로 띄운 데모입니다. 주소 인증, 아이디어 제안, 투표를 해 보고, 시청 화면으로 넘어가 결정을 직접 공개해 보세요.",
-            "noteEn": "The app on its own, in a phone view. Verify your address, submit an idea and vote, then switch to the city view and publish a decision yourself.",
+            "note": "앱만 따로 띄운 데모입니다. 홈의 「전체 흐름 따라 해 보기」를 따라 주소 인증, 아이디어 제안, 투표, 시청의 결정 공개까지 차례로 눌러 보세요.",
+            "noteEn": "The app on its own, in a phone view. Follow “Try the full loop” on the home screen: verify your address, submit an idea, vote, then publish a decision as the city.",
             "caption": "영어가 기본이며, 시작 화면의 「한국어」 버튼이나 내 정보 › 언어에서 바꿀 수 있습니다. 새 창으로 열면 화면 바로가기와 데모 초기화 패널이 함께 나옵니다.",
             "captionEn": "English by default; switch with the 한국어 button on the first screen or Me › Language. Opened in a new window, it adds a screen list and a demo reset."
           }
