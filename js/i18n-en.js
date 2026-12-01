@@ -460,7 +460,8 @@
     ['2019 — 2021', 'Daegi High School', ''],
   ];
   D.experience = [
-        ['2026.11', 'Selected for National Science Museum interactive media open call “Illusions of the Body, Unfamiliar Senses”', 'Flat Depth'],
+    ['2026.12', 'Artistic Activity Certification as an emerging artist', 'Korean Artists Welfare Foundation'],
+    ['2026.11', 'Selected for National Science Museum interactive media open call “Illusions of the Body, Unfamiliar Senses”', 'Flat Depth'],
 
     ['2026.10', 'Participating artist, HCF Media Art Show', 'Allow All, Seungmu'],
     ['2026.10', 'Lead Korean-artist visuals and sound-interactive production for XMF Festival', 'XMF FESTIVAL'],
