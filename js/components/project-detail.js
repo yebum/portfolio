@@ -13,7 +13,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
     : /^[\w-]{10,}$/.test(d.id) ? `https://drive.google.com/file/d/${d.id}/preview` : '';
   const deckHost = d => d.src ? 'Portfolio PDF' : 'Google Drive';
   const CASE = [['problem', 'Problem'], ['solution', 'Solution'], ['result', 'Result']];
-  const processCases = { SilgamSujevi: 'AI 활용과 게임 제작 과정', BeyondTheCenter: 'AI 영상 소스와 공간 구현 과정', TeamPL: 'AI 기획과 웹 데모 제작 과정' };
+  const processCases = { XMF2026: '무대 비주얼 보정 기록', MATMI: 'AI 시안과 보정 기록', SilgamSujevi: 'AI 활용과 게임 제작 과정', BeyondTheCenter: 'AI 영상 소스와 공간 구현 과정', TeamPL: 'AI 기획과 웹 데모 제작 과정' };
 
   // Problem / Solution / Result — with the PDF deck attached beside the text
   function caseStudyHTML(p) {
