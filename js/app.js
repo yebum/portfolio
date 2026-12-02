@@ -1,7 +1,7 @@
 import { createWorkIndex } from './components/work-index.js?v=thumbs-16x9-20261128';
 import { createScrollReveal } from './components/scroll-reveal.js';
 import { createRecognition } from './components/recognition.js?v=materials-20261029';
-import { createProjectDetail } from './components/project-detail.js?v=live-embeds-20261130';
+import { createProjectDetail } from './components/project-detail.js?v=ai-process-cases-20261202';
 
 /* ════════════════════════════════════════════════════════════
    Yebum Ko — Portfolio 2026 · app.js
@@ -111,15 +111,18 @@ import { createProjectDetail } from './components/project-detail.js?v=live-embed
     $('#nav-menu').setAttribute('aria-expanded', 'false');
 
     if (parts[0] === 'process') {
+      const caseIds = ['SilgamSujevi', 'BeyondTheCenter', 'TeamPL'];
       $('.skip').href = '#/process';
       if (current === 'home') { homeScroll = scrollY; cameFromHome = true; }
       if (current === 'detail') { detail.hidden = true; clearDetail(); }
       home.hidden = true;
       processPage.hidden = false;
       current = 'process';
+      sectionClick = false;
       document.title = 'Process — Yebum Ko';
       setActiveNav('process');
       scrollTo({ top: 0, behavior: 'auto' });
+      if (caseIds.includes(parts[1])) cancelRouteLayout = afterLayout(() => scrollToSection(`process-${parts[1]}`, false));
       return;
     }
     if (current === 'process') processPage.hidden = true;

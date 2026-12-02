@@ -82,13 +82,24 @@ try {
     await page.goto(base + '/process/');
     await page.waitForFunction(() => !document.querySelector('#process').hidden);
     assert.equal(await page.locator('.process-steps li').count(), 6, 'process has six workflow steps');
+    assert.equal(await page.locator('.process-project').count(), 3, 'process documents three real projects');
+    assert.equal(await page.locator('.process-role-grid > div').count(), 9, 'each case separates definition, AI assistance, and implementation');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'process has no horizontal overflow');
-    await page.locator('.process-hero a').click();
+    await page.locator('#process-SilgamSujevi .process-project-end a').click();
     await page.waitForFunction(() => !document.querySelector('#detail').hidden);
     assert.equal(await page.locator('.project-process-link').count(), 1, 'SilgamSujevi links back to process');
     await page.locator('.project-process-link').click();
     await page.waitForFunction(() => !document.querySelector('#process').hidden);
+    assert.equal(await page.evaluate(() => location.hash), '#/process/SilgamSujevi', 'project link returns to its own process case');
     assert.equal(await page.locator('[data-nav="process"]').first().evaluate(el => el.classList.contains('is-active')), true, 'process navigation is active');
+  }
+  for (const id of ['BeyondTheCenter', 'TeamPL']) {
+    await page.goto(base + `/#/work/${id}`);
+    await page.waitForFunction(() => !document.querySelector('#detail').hidden);
+    assert.equal(await page.locator('.project-process-link').getAttribute('href'), `#/process/${id}`);
+    await page.locator('.project-process-link').click();
+    await page.waitForFunction(() => !document.querySelector('#process').hidden);
+    assert.equal(await page.evaluate(() => location.hash), `#/process/${id}`);
   }
   await page.setViewportSize({width:1440,height:1000});
   for (const language of ['', '?lang=en']) {

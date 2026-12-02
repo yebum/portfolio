@@ -13,6 +13,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
     : /^[\w-]{10,}$/.test(d.id) ? `https://drive.google.com/file/d/${d.id}/preview` : '';
   const deckHost = d => d.src ? 'Portfolio PDF' : 'Google Drive';
   const CASE = [['problem', 'Problem'], ['solution', 'Solution'], ['result', 'Result']];
+  const processCases = { SilgamSujevi: 'AI 활용과 게임 제작 과정', BeyondTheCenter: 'AI 영상 소스와 공간 구현 과정', TeamPL: 'AI 기획과 웹 데모 제작 과정' };
 
   // Problem / Solution / Result — with the PDF deck attached beside the text
   function caseStudyHTML(p) {
@@ -454,7 +455,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
         <section class="pd-intro">
           <div>
             <p class="pd-lead" data-reveal>${esc(p.lead)}</p>
-            ${p.id === 'SilgamSujevi' ? '<a class="project-process-link" href="#/process">AI 활용과 제작 과정 살펴보기 ↗</a>' : ''}
+            ${processCases[p.id] ? `<a class="project-process-link" href="#/process/${p.id}">${processCases[p.id]} 살펴보기 ↗</a>` : ''}
             ${p.lead2 && !p.caseStudy ? `<p class="pd-lead2" data-reveal>${esc(p.lead2)}</p>` : ''}
           </div>
           <dl class="pd-facts" data-reveal>
