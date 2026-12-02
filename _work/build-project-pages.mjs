@@ -54,7 +54,7 @@ for (const project of projects) {
       </div>
       <figure class="pd-hero-media"><img src="/assets/img/${encodeURIComponent(project.cover)}.webp" alt="${escape(project.fullTitle)}"${heroAttributes} fetchpriority="high" decoding="async"></figure>
     </div></section>
-    <div class="static-project-copy"><p class="pd-lead">${escape(project.lead)}</p>${['XMF2026', 'MATMI', 'SilgamSujevi', 'BeyondTheCenter', 'TeamPL'].includes(project.id) ? `<p><a href="/#/process/${project.id}">AI 활용과 제작 과정 살펴보기 ↗</a></p>` : ''}${staticStory}${staticRetro}${staticArtists}</div>
+    <div class="static-project-copy"><p class="pd-lead">${escape(project.lead)}</p>${['MATMI', 'SilgamSujevi', 'BeyondTheCenter', 'TeamPL'].includes(project.id) ? `<p><a href="/#/process/${project.id}">AI 활용과 제작 과정 살펴보기 ↗</a></p>` : ''}${staticStory}${staticRetro}${staticArtists}</div>
   </article>`;
   let html = template
     // The home reel is hidden on direct project URLs; do not fetch its hero image.
@@ -108,7 +108,7 @@ let processHtml = template
   .replace('<main id="process" class="process-page view" hidden', '<main id="process" class="process-page view"')
   .replace(/<title>[^<]*<\/title>/, '<title>Process — Yebum Ko</title>')
   .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${processUrl}">`);
-processHtml = setMeta(processHtml, 'name', 'description', '고예범의 AI 활용 제작 과정: 지식 역량, AI 초안을 고르고 손으로 보정하는 기준, XMF 2026·MATMI 보정 기록과 세 작품의 제작 범위.');
+processHtml = setMeta(processHtml, 'name', 'description', '고예범의 AI 활용 제작 과정: 지식 역량, AI 초안을 고르고 손으로 보정하는 기준, MATMI 보정 기록과 세 작품의 제작 범위.');
 processHtml = setMeta(processHtml, 'property', 'og:url', processUrl);
 processHtml = setMeta(processHtml, 'property', 'og:title', 'Process — Yebum Ko');
 processHtml = setMeta(processHtml, 'property', 'og:description', 'AI로 빠르게 만들고 손으로 끝까지 다듬는 제작 과정과 실제 보정 기록.');

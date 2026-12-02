@@ -87,8 +87,8 @@ try {
     await page.goto(base + '/process/');
     await page.waitForFunction(() => !document.querySelector('#process').hidden);
     assert.equal(await page.locator('.process-steps li').count(), 6, 'process has six workflow steps');
-    assert.equal(await page.locator('.process-project').count(), 5, 'process documents five real projects');
-    assert.equal(await page.locator('.process-log li').count(), 10, 'two cases log draft, decision and hand-tuned fix');
+    assert.equal(await page.locator('.process-project').count(), 4, 'process documents four real projects');
+    assert.equal(await page.locator('.process-log li').count(), 5, 'MATMI logs draft, decision and hand-tuned fix');
     assert.equal(await page.locator('.process-skills li').count(), 4, 'process names four core skills');
     assert.equal(await page.locator('.process-rules li').count(), 6, 'process lists the correction checklist');
     assert.equal(await page.locator('.process-role-grid > div').count(), 9, 'each case separates definition, AI assistance, and implementation');
@@ -101,7 +101,7 @@ try {
     assert.equal(await page.evaluate(() => location.hash), '#/process/SilgamSujevi', 'project link returns to its own process case');
     assert.equal(await page.locator('[data-nav="process"]').first().evaluate(el => el.classList.contains('is-active')), true, 'process navigation is active');
   }
-  for (const id of ['BeyondTheCenter', 'TeamPL', 'XMF2026', 'MATMI']) {
+  for (const id of ['BeyondTheCenter', 'TeamPL', 'MATMI']) {
     await page.goto(base + `/#/work/${id}`);
     await page.waitForFunction(() => !document.querySelector('#detail').hidden);
     assert.equal(await page.locator('.project-process-link').getAttribute('href'), `#/process/${id}`);

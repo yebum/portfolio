@@ -1,7 +1,7 @@
 import { createWorkIndex } from './components/work-index.js?v=thumbs-16x9-20261128';
 import { createScrollReveal } from './components/scroll-reveal.js';
 import { createRecognition } from './components/recognition.js?v=materials-20261029';
-import { createProjectDetail } from './components/project-detail.js?v=reel-process-20261202';
+import { createProjectDetail } from './components/project-detail.js?v=process-no-xmf-20261202';
 
 /* ════════════════════════════════════════════════════════════
    Yebum Ko — Portfolio 2026 · app.js
@@ -111,7 +111,7 @@ import { createProjectDetail } from './components/project-detail.js?v=reel-proce
     $('#nav-menu').setAttribute('aria-expanded', 'false');
 
     if (parts[0] === 'process') {
-      const caseIds = ['XMF2026', 'MATMI', 'SilgamSujevi', 'BeyondTheCenter', 'TeamPL'];
+      const caseIds = ['MATMI', 'SilgamSujevi', 'BeyondTheCenter', 'TeamPL'];
       $('.skip').href = '#/process';
       if (current === 'home') { homeScroll = scrollY; cameFromHome = true; }
       if (current === 'detail') { detail.hidden = true; clearDetail(); }
