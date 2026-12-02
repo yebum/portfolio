@@ -454,6 +454,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
         <section class="pd-intro">
           <div>
             <p class="pd-lead" data-reveal>${esc(p.lead)}</p>
+            ${p.id === 'SilgamSujevi' ? '<a class="project-process-link" href="#/process">AI 활용과 제작 과정 살펴보기 ↗</a>' : ''}
             ${p.lead2 && !p.caseStudy ? `<p class="pd-lead2" data-reveal>${esc(p.lead2)}</p>` : ''}
           </div>
           <dl class="pd-facts" data-reveal>
