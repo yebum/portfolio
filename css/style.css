@@ -2062,3 +2062,17 @@ html[lang='en'] .cs-sum { letter-spacing:-.015em; }
   .process-page .process-project-head h3 { font-size:26px; }
 }
 .process-page .process-skills .process-skill-proof { margin-top:14px; font-size:10px; line-height:1.6; }
+
+/* Process: quieter titles, tighter rhythm */
+.process-page .process-hero { gap:18px; padding-top:clamp(64px,8vw,120px); padding-bottom:clamp(44px,5vw,80px); }
+.process-page .process-hero h1 { font-size:clamp(24px,2.4vw,36px); line-height:1.25; letter-spacing:-.04em; font-weight:600; }
+.process-page .process-hero p { max-width:560px; font-size:14px; }
+.process-page .process-section { padding-top:clamp(56px,6vw,96px); }
+.process-page .process-section-head h2 { font-size:clamp(18px,1.5vw,22px); letter-spacing:-.03em; }
+.process-page .process-section-head > p { font-size:13.5px; }
+.process-page .process-skills h3,.process-page .process-steps h3 { margin:18px 0 8px; font-size:15px; }
+.process-page .process-split h3,.process-page .process-rules-head h3 { font-size:16px; letter-spacing:-.02em; }
+.process-page .process-rules h4,.process-page .process-role-grid h4,.process-page .process-log h4 { font-size:15px; }
+.process-page .process-project-head h3 { font-size:clamp(20px,1.8vw,26px); line-height:1.2; letter-spacing:-.03em; }
+.process-page .process-project-head p { font-size:14px; }
+.process-page .process-case-intro { font-size:14px; max-width:640px; }
