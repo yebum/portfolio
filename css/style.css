@@ -2024,3 +2024,41 @@ html[lang='en'] .cs-sum { letter-spacing:-.015em; }
 .showreel-topline { justify-content:space-between; }
 .showreel-count { white-space:nowrap; }
 @media (max-width:560px) { .showreel-hint { display:none; } }
+
+/* Process: minimal type scale — quiet headings, compact rhythm. */
+.process-page { padding-bottom:clamp(80px,9vw,140px); }
+.process-page .process-hero { min-height:0; gap:22px; padding-top:clamp(72px,9vw,140px); padding-bottom:clamp(56px,6vw,96px); }
+.process-page .process-hero h1 { font-size:clamp(30px,3.4vw,52px); line-height:1.15; letter-spacing:-.045em; }
+.process-page .process-hero p { max-width:600px; font-size:15px; line-height:1.8; color:var(--ink-2); }
+.process-page .process-hero-links { gap:10px 22px; }
+.process-page .process-hero-links a,.process-page .process-project-end a { font-size:13px; }
+.process-page .process-section { padding-top:clamp(64px,7vw,112px); }
+.process-page .process-section-head { padding-bottom:clamp(24px,3vw,40px); }
+.process-page .process-section-head h2 { font-size:clamp(22px,2vw,30px); line-height:1.3; letter-spacing:-.035em; }
+.process-page .process-section-head > p { margin-top:4px; font-size:14px; }
+.process-page .process-skills h3,.process-page .process-steps h3 { margin:22px 0 10px; font-size:17px; letter-spacing:-.025em; }
+.process-page .process-skills p,.process-page .process-steps p,.process-page .process-rules p,.process-page .process-role-grid p { font-size:14px; line-height:1.75; }
+.process-page .process-skills li { padding-bottom:28px; }
+.process-page .process-steps li { min-height:0; padding-bottom:30px; }
+.process-page .process-split h3,.process-page .process-rules-head h3 { margin:18px 0 14px; font-size:clamp(19px,1.6vw,24px); letter-spacing:-.03em; }
+.process-page .process-rules-head h3 { margin:0; }
+.process-page .process-rules-head { margin-top:clamp(56px,6vw,88px); }
+.process-page .process-rules-head p { font-size:14px; }
+.process-page .process-split ul { font-size:14px; line-height:1.75; }
+.process-page .process-rules h4,.process-page .process-role-grid h4 { margin:16px 0 8px; font-size:16px; letter-spacing:-.02em; }
+.process-page .process-project { padding:clamp(40px,5vw,72px) 0 clamp(56px,6vw,96px); }
+.process-page .process-project-head { padding-bottom:clamp(22px,3vw,36px); }
+.process-page .process-project-head h3 { font-size:clamp(24px,2.4vw,36px); line-height:1.15; letter-spacing:-.035em; }
+.process-page .process-project-head p { margin-top:10px; font-size:15px; }
+.process-page .process-image { margin-bottom:clamp(32px,4vw,56px); }
+.process-page .process-image img { max-height:min(62svh,640px); }
+.process-page .process-case-intro { font-size:15px; }
+.process-page .process-log li { padding:18px 0 20px; }
+.process-page .process-log h4 { font-size:16px; letter-spacing:-.02em; }
+.process-page .process-log p { font-size:13.5px; }
+@media(max-width:560px) {
+  .process-page .process-hero { min-height:0; padding-top:56px; }
+  .process-page .process-hero h1 { font-size:30px; }
+  .process-page .process-project-head h3 { font-size:26px; }
+}
+.process-page .process-skills .process-skill-proof { margin-top:14px; font-size:10px; line-height:1.6; }
