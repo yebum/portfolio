@@ -48,12 +48,17 @@ try {
   await page.waitForLoadState('load');
   await page.unroute('**/js/app.js*');
   assert.equal(await page.locator('#nav').evaluate(el => getComputedStyle(el).opacity), '1', 'header stays visible after initialization');
-  const signal = await page.locator('#landing-system').boundingBox();
-  await page.mouse.move(signal.x + signal.width * .75, signal.y + signal.height * .25);
-  await page.waitForFunction(() => document.querySelector('#landing-system').style.getPropertyValue('--pointer-x') === '75%');
-  await page.locator('.landing-scroll').click();
-  await page.waitForFunction(() => Number(document.querySelector('#landing').style.getPropertyValue('--scroll-progress')) > .5);
-  assert.equal(await page.locator('.showreel').evaluate(el => el.getBoundingClientRect().top < innerHeight), true, 'landing scroll cue reaches reel');
+  assert.ok(await page.locator('.showreel-stage').evaluate(el => el.getBoundingClientRect().top < innerHeight / 3), 'reel is the first screen');
+  const stageBox = await page.locator('.showreel-stage').boundingBox();
+  await page.mouse.move(stageBox.x + stageBox.width * .75, stageBox.y + stageBox.height * .3);
+  await page.waitForFunction(() => document.querySelector('.showreel-stage').classList.contains('is-pointing'));
+  assert.equal(await page.locator('.showreel-stage').evaluate(el => el.style.getPropertyValue('--mx')), '0.750', 'pointer drives the reel light and parallax');
+  await page.mouse.down();
+  await page.mouse.move(stageBox.x + stageBox.width * .35, stageBox.y + stageBox.height * .3, { steps: 6 });
+  await page.mouse.up();
+  await page.waitForFunction(() => document.querySelector('#showreel-count').textContent.startsWith('02'));
+  assert.equal(await page.evaluate(() => location.hash.includes('/work/')), false, 'dragging changes the scene without opening the project');
+  await page.mouse.move(stageBox.x + stageBox.width * .5, stageBox.y - 40);
   await page.waitForTimeout(700);
   for (const viewport of [{width:1440,height:1000},{width:768,height:1024},{width:375,height:812}]) {
     await page.setViewportSize(viewport);
@@ -82,7 +87,10 @@ try {
     await page.goto(base + '/process/');
     await page.waitForFunction(() => !document.querySelector('#process').hidden);
     assert.equal(await page.locator('.process-steps li').count(), 6, 'process has six workflow steps');
-    assert.equal(await page.locator('.process-project').count(), 3, 'process documents three real projects');
+    assert.equal(await page.locator('.process-project').count(), 5, 'process documents five real projects');
+    assert.equal(await page.locator('.process-log li').count(), 10, 'two cases log draft, decision and hand-tuned fix');
+    assert.equal(await page.locator('.process-skills li').count(), 4, 'process names four core skills');
+    assert.equal(await page.locator('.process-rules li').count(), 6, 'process lists the correction checklist');
     assert.equal(await page.locator('.process-role-grid > div').count(), 9, 'each case separates definition, AI assistance, and implementation');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'process has no horizontal overflow');
     await page.locator('#process-SilgamSujevi .process-project-end a').click();
@@ -93,7 +101,7 @@ try {
     assert.equal(await page.evaluate(() => location.hash), '#/process/SilgamSujevi', 'project link returns to its own process case');
     assert.equal(await page.locator('[data-nav="process"]').first().evaluate(el => el.classList.contains('is-active')), true, 'process navigation is active');
   }
-  for (const id of ['BeyondTheCenter', 'TeamPL']) {
+  for (const id of ['BeyondTheCenter', 'TeamPL', 'XMF2026', 'MATMI']) {
     await page.goto(base + `/#/work/${id}`);
     await page.waitForFunction(() => !document.querySelector('#detail').hidden);
     assert.equal(await page.locator('.project-process-link').getAttribute('href'), `#/process/${id}`);
@@ -108,8 +116,9 @@ try {
     assert.equal(await page.locator('#index-list [data-reveal]').last().evaluate(el => el.classList.contains('in')), false, 'offscreen cards wait for scrolling');
     assert.equal(await page.locator('.ascii-background, .ascii-toggle').count(), 0, 'ASCII logo background is removed');
     if (process.env.UI_SCREENSHOT_DIR) await page.screenshot({ path: resolve(process.env.UI_SCREENSHOT_DIR, language ? 'reel-en.png' : 'reel-ko.png') });
-    assert.equal(await page.locator('.landing h1').count(), 1, 'landing presents the identity');
-    assert.ok(await page.locator('.landing').evaluate(el => el.getBoundingClientRect().top < innerHeight / 3), 'landing is the first screen');
+    assert.equal(await page.locator('.showreel-slogan').count(), 1, 'reel presents the slogan');
+    assert.ok((await page.locator('.showreel-slogan-line').textContent()).includes(language ? 'connecting art and technology' : '기술과 예술을 연결'), 'slogan is translated');
+    assert.equal(await page.locator('#landing').count(), 0, 'separate intro screen is removed');
     assert.equal(await page.locator('#home h1').count(), 1, 'home keeps a single page heading');
     if (language) {
       const feeld = await page.evaluate(() => window.PORTFOLIO.projects.find(p => p.id === 'FEELD'));
@@ -136,7 +145,6 @@ try {
     assert.equal(await page.locator('#index-list a[href="#/work/AllAllowed"]').count(), 1, 'All Allowed appears in the project index');
     assert.deepEqual(await page.evaluate(() => window.PORTFOLIO.projects.flatMap(project => [project.cover, ...project.media.images.map(image => image.src)]).filter(name => !window.PORTFOLIO_IMAGE_SIZES[name])), [], 'all project images have intrinsic dimensions');
     await page.waitForTimeout(300);
-    assert.equal(await page.locator('.showreel-slide img[src]').count(), 1, 'offscreen reel only loads its first image');
     await page.locator('#showreel').evaluate(el => el.scrollIntoView({block:'start',behavior:'instant'}));
     await page.waitForFunction(() => document.querySelectorAll('.showreel-slide img[src]').length >= 2);
     assert.equal(await page.locator('.showreel-slide img[src]').count(), 2, 'visible reel prepares current and next images');

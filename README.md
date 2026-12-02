@@ -19,7 +19,7 @@ Open http://localhost:5178. Use a local server instead of opening the file direc
 | `js/data.js` | **All content**: projects, awards, experience, capabilities |
 | `js/image-sizes.js` | Generated intrinsic dimensions for stable image layout and responsive sources |
 | `js/app.js` | Composition root, hash router (`#/`, `#/index`, `#/process`, `#/work/<id>`), shared navigation and contact interactions |
-| `js/landing.js` | Lightweight pointer and scroll response for the landing signal diagram |
+| `js/showreel.js` | First-screen reel: scene timeline, autoplay, pointer light and parallax, drag/swipe and arrow-key navigation |
 | `js/components/work-index.js` | Project list component: cards, animated discipline filters and layout control |
 | `js/components/about.js` | Capability cards component |
 | `js/components/recognition.js` | Awards, experience and education component |
