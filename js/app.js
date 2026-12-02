@@ -50,6 +50,7 @@ import { createProjectDetail } from './components/project-detail.js?v=live-embed
 
   const home = $('#home');
   const detail = $('#detail');
+  const processPage = $('#process');
 
   /* ── reveal on scroll ─────────────────────────────── */
   const reveals = createScrollReveal();
@@ -81,7 +82,7 @@ import { createProjectDetail } from './components/project-detail.js?v=live-embed
   releaseClips = projectDetail.releaseClips;
 
   /* ════════════════════════ ROUTER ════════════════════════ */
-  const SECTIONS = ['top', 'index', 'about', 'recognition', 'guestbook', 'contact'];
+  const SECTIONS = ['top', 'reel', 'index', 'about', 'recognition', 'guestbook', 'contact'];
   let current = null;          // 'home' | 'detail'
   let homeScroll = 0;          // scroll offset to restore when coming back
   let cameFromHome = false;
@@ -89,7 +90,7 @@ import { createProjectDetail } from './components/project-detail.js?v=live-embed
 
   function scrollToSection(name, smooth) {
     // The showreel is the first screen; "top" is simply the start of the page.
-    const el = name === 'top' ? document.body : document.getElementById(name);
+    const el = name === 'top' ? document.body : document.getElementById(name === 'reel' ? 'showreel' : name);
     if (!el) return;
     const y = name === 'top' ? 0 : el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
     scrollTo({ top: y, behavior: smooth && !reduced ? 'smooth' : 'auto' });
@@ -104,13 +105,29 @@ import { createProjectDetail } from './components/project-detail.js?v=live-embed
     if (!parts.length && !location.hash) {
       const match = location.pathname.match(/^\/work\/([^/]+)\/?$/);
       if (match) parts.push('work', match[1]);
+      if (/^\/process\/?$/.test(location.pathname)) parts.push('process');
     }
     $('#nav').classList.remove('is-open');
     $('#nav-menu').setAttribute('aria-expanded', 'false');
 
-    if (parts[0] === 'work' && parts[1]) {
+    if (parts[0] === 'process') {
+      $('.skip').href = '#/process';
       if (current === 'home') { homeScroll = scrollY; cameFromHome = true; }
-      else if (current !== 'detail') cameFromHome = false;
+      if (current === 'detail') { detail.hidden = true; clearDetail(); }
+      home.hidden = true;
+      processPage.hidden = false;
+      current = 'process';
+      document.title = 'Process — Yebum Ko';
+      setActiveNav('process');
+      scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+    if (current === 'process') processPage.hidden = true;
+
+    if (parts[0] === 'work' && parts[1]) {
+      $('.skip').href = `#/work/${parts[1]}`;
+      if (current === 'home') { homeScroll = scrollY; cameFromHome = true; }
+      else if (current !== 'detail' && current !== 'process') cameFromHome = false;
       let id;
       try { id = decodeURIComponent(parts[1]); } catch (_) { location.replace(`/${location.search}#/index`); return; }
       // Former per-artist pages now live as tabs inside one project (e.g. XMF2026-LUCY → XMF2026/LUCY).
@@ -129,10 +146,11 @@ import { createProjectDetail } from './components/project-detail.js?v=live-embed
     }
 
     const section = parts[0] === 'selected' ? 'index' : SECTIONS.includes(parts[0]) ? parts[0] : 'top';
-    const wasDetail = current === 'detail';
+    $('.skip').href = '#/index';
+    const wasDetail = current === 'detail' || current === 'process';
     document.title = 'Yebum Ko — Art × Technology';
     if (wasDetail) {
-      detail.hidden = true; clearDetail();
+      detail.hidden = true; clearDetail(); processPage.hidden = true;
       home.hidden = false;
       home.classList.remove('view'); void home.offsetWidth; home.classList.add('view');
     }
@@ -165,6 +183,13 @@ import { createProjectDetail } from './components/project-detail.js?v=live-embed
     if (target === location.hash || (target === '#/' && !location.hash && current === 'home')) { e.preventDefault(); route(); if (target === '#/') scrollToSection('top', true); }
   });
   addEventListener('hashchange', route);
+  $('.skip').addEventListener('click', e => {
+    e.preventDefault();
+    const target = current === 'process' ? $('#process-title') : current === 'detail' ? $('#pd-title') : $('#index-h');
+    target?.setAttribute('tabindex', '-1');
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+  });
 
   /* ── nav ──────────────────────────────────────────── */
   const navEl = $('#nav'), menuBtn = $('#nav-menu');

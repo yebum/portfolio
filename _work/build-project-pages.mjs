@@ -54,7 +54,7 @@ for (const project of projects) {
       </div>
       <figure class="pd-hero-media"><img src="/assets/img/${encodeURIComponent(project.cover)}.webp" alt="${escape(project.fullTitle)}"${heroAttributes} fetchpriority="high" decoding="async"></figure>
     </div></section>
-    <div class="static-project-copy"><p class="pd-lead">${escape(project.lead)}</p>${staticStory}${staticRetro}${staticArtists}</div>
+    <div class="static-project-copy"><p class="pd-lead">${escape(project.lead)}</p>${project.id === 'SilgamSujevi' ? '<p><a href="/#/process">AI 활용과 제작 과정 살펴보기 ↗</a></p>' : ''}${staticStory}${staticRetro}${staticArtists}</div>
   </article>`;
   let html = template
     // The home reel is hidden on direct project URLs; do not fetch its hero image.
@@ -100,6 +100,21 @@ for (const [from, to] of Object.entries(context.window.PORTFOLIO.redirects || {}
 </html>
 `);
 }
+const processUrl = `${origin}/process/`;
+let processHtml = template
+  .replace(/(<img )src="assets\/img\/Neuroscape-Reel.webp" srcset=/, '$1data-src="assets/img/Neuroscape-Reel.webp" data-srcset=')
+  .replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  <base href="/">')
+  .replace('<main id="home" class="view">', '<main id="home" class="view" hidden>')
+  .replace('<main id="process" class="process-page view" hidden', '<main id="process" class="process-page view"')
+  .replace(/<title>[^<]*<\/title>/, '<title>Process — Yebum Ko</title>')
+  .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${processUrl}">`);
+processHtml = setMeta(processHtml, 'name', 'description', '고예범의 인터랙티브 콘텐츠 제작 과정과 실감수제비 사례: AI 활용, 직접 구현, 실행 검증.');
+processHtml = setMeta(processHtml, 'property', 'og:url', processUrl);
+processHtml = setMeta(processHtml, 'property', 'og:title', 'Process — Yebum Ko');
+processHtml = setMeta(processHtml, 'property', 'og:description', 'AI 활용부터 직접 구현과 검증까지, 실감수제비 제작 과정.');
+await mkdir(resolve(root, 'process'), { recursive: true });
+await writeFile(resolve(root, 'process/index.html'), processHtml.trimEnd() + '\n');
+urls.push(processUrl);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`;
 await writeFile(resolve(root, 'sitemap.xml'), sitemap);
 console.log(`Built ${projects.length} project pages and sitemap.xml`);

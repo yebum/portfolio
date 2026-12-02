@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="css/style.css?v=teampl-live-20261129">
 </head>
 <body>
-  <a class="skip" href="#index">Skip to work</a>
+  <a class="skip" href="#/index">Skip to content</a>
 
   <!-- ─────────────────────────── NAV ─────────────────────────── -->
   <header class="nav" id="nav">
@@ -44,6 +44,7 @@
     <nav class="nav-links" id="nav-links" aria-label="Primary">
       <a href="#/index" data-nav="index">Work</a>
       <a href="#/about" data-nav="about">About</a>
+      <a href="#/process" data-nav="process">Process</a>
       <a href="#/recognition" data-nav="recognition">Recognition</a>
       <a href="#/guestbook" data-nav="guestbook">Guestbook</a>
       <a href="#/contact" data-nav="contact" class="nav-contact">Contact</a>
@@ -58,8 +59,23 @@
   <main id="home" class="view" hidden>
 
     <section class="intro" id="reel" aria-labelledby="intro-title">
-      <h1 class="visually-hidden" id="intro-title">Yebum Ko 포트폴리오</h1>
-      <div class="showreel" aria-label="대표 프로젝트 쇼릴">
+      <div class="landing" id="landing">
+        <div class="landing-copy">
+          <span class="mono landing-eyebrow">ART × TECHNOLOGY / 2026</span>
+          <h1 id="intro-title">기술과 예술을<br>연결하는 <em>고예범</em>입니다.</h1>
+          <p class="landing-role">Interactive Content Developer</p>
+          <p class="landing-tools mono">Unity · TouchDesigner · Interactive Media</p>
+          <div class="landing-actions"><a href="#/work/FEELD">FEELD ↗</a><a href="#/work/Neuroscape">Neuroscape ↗</a><a href="#/work/XMF2026">XMF ↗</a></div>
+        </div>
+        <div class="landing-system" id="landing-system" aria-hidden="true">
+          <span class="landing-axis landing-axis--x"></span><span class="landing-axis landing-axis--y"></span>
+          <span class="landing-ring landing-ring--one"></span><span class="landing-ring landing-ring--two"></span>
+          <span class="landing-node landing-node--one"></span><span class="landing-node landing-node--two"></span><span class="landing-node landing-node--three"></span>
+          <span class="landing-cursor"></span><span class="landing-system-label mono">INPUT → RESPONSE → EXPERIENCE</span>
+        </div>
+        <a class="landing-scroll mono" href="#/reel">SCROLL TO SELECTED WORK ↓</a>
+      </div>
+      <div class="showreel" id="showreel" aria-label="대표 프로젝트 쇼릴">
         <div class="showreel-stage">
           <a class="showreel-slide showreel-slide--lab is-active" id="reel-slide-1" href="#/work/Neuroscape" aria-label="Neuroscape 프로젝트 보기" aria-hidden="false"><img data-src="assets/img/Neuroscape-Reel.webp" data-srcset="assets/img/Neuroscape-Reel-sm.webp 900w, assets/img/Neuroscape-Reel.webp 2000w" sizes="100vw" alt="" fetchpriority="high" decoding="async"><span class="showreel-caption"><span class="mono">01 / XR & MEDIA ART · 2026</span><strong>Neuroscape</strong><span>뇌파로 반응하는 몰입형 경험 ↗</span></span></a>
           <a class="showreel-slide showreel-slide--live" id="reel-slide-2" href="#/work/FEELD" aria-label="FEELD 프로젝트 보기" aria-hidden="true" tabindex="-1"><img data-src="assets/img/FEELD-ForestLive.webp" data-srcset="assets/img/FEELD-ForestLive-sm.webp 900w, assets/img/FEELD-ForestLive.webp 2000w" sizes="100vw" alt="" loading="lazy" decoding="async"><span class="showreel-caption"><span class="mono">02 / MEDIA ART · 2026</span><strong>FEELD</strong><span>손짓으로 다시 만나는 자연 ↗</span></span></a>
@@ -138,6 +154,7 @@
             <div><dt class="mono dim">Focus</dt><dd>Media Art · VR/AR · UX/UI</dd></div>
             <div><dt class="mono dim">Available</dt><dd>Freelance · Collaboration</dd></div>
           </dl>
+          <a class="about-process-link" href="#/process">제작 과정을 살펴보기 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
@@ -186,6 +203,23 @@
     <div class="static-project-copy"><p class="pd-lead">houseCall 팀원으로 참여한 2026 HCF 미디어아트쇼 작품. 망자의 안녕을 비는 춤인 승무를 두 무용수의 쌍승무와 무대 영상으로 풀어낸 공연이다.</p><section><h2>공연 구성</h2><p>두 무용수가 무대 중앙의 북을 중심으로 춤추는 동선과 공연의 흐름에 맞춰 영상의 구성과 전환 시점을 설계했다. 승무가 지닌 망자의 안녕을 비는 뜻을 무용수의 움직임과 무대 이미지가 함께 전하도록 했다.</p></section><section><h2>영상의 흐름</h2><p>영상은 조지훈의 시 「승무」의 배경인 화성시 8경 용주사의 밤 풍경으로 시작해 낮 풍경으로 닫힌다. 흑과 백의 수묵 장면에서 단청과 오방색, 색동의 컬러 장면으로 전개한 뒤 다시 무채색의 수묵으로 마무리한다. 죽음과 삶의 경계를 흑백과 유채색의 변화로 표현했다.</p></section></div>
   </article></main>
 
+  <main id="process" class="process-page view" hidden aria-labelledby="process-title">
+    <header class="process-hero site-pad"><span class="mono dim">PROCESS / 01</span><h1 id="process-title">From Idea<br>to Experience.</h1><p>AI가 만든 결과보다 그것을 선택하고 구현하고 보정하는 제작 과정. 기술과 예술을 연결하는 작업에서 AI를 초기 제작과 반복 작업에 활용하고, 실제 사용 환경에서 결과를 검증합니다.</p><a href="#/work/SilgamSujevi">실감수제비 프로젝트 보기 ↗</a></header>
+    <section class="process-section site-pad" aria-labelledby="workflow-title"><div class="process-section-head"><span class="mono dim">01 / WORKFLOW</span><h2 id="workflow-title">아이디어를 경험으로 옮기는 여섯 단계</h2></div><ol class="process-steps">
+      <li><span class="mono">01 / PROBLEM DEFINITION</span><h3>목적과 경험 정의</h3><p>제작 환경과 기술적 제약을 분석하고 필요한 기능과 결과 기준을 정합니다.</p></li>
+      <li><span class="mono">02 / RESEARCH & SOURCE</span><h3>레퍼런스와 원본 확보</h3><p>촬영·녹음·스케치·기획 문서 등 실제 제작에 필요한 자료를 준비합니다.</p></li>
+      <li><span class="mono">03 / AI ASSISTED PRODUCTION</span><h3>초기 제작</h3><p>작업에 맞는 도구로 에셋과 음악을 만들고, 코드 작성과 아이디어 검토를 보조받습니다.</p></li>
+      <li><span class="mono">04 / MANUAL REFINEMENT</span><h3>구현과 보정</h3><p>산출물을 프로젝트 환경에 연결하고 기능·형태·움직임·구조를 직접 조정합니다.</p></li>
+      <li><span class="mono">05 / TEST & ITERATION</span><h3>실행 환경에서 검증</h3><p>입력, 시각 반응, 물리 동작, 화면 출력을 확인하고 반복해서 수정합니다.</p></li>
+      <li><span class="mono">06 / FINAL OUTPUT</span><h3>최종 콘텐츠</h3><p>사용된 재료와 직접 구현한 시스템을 구분해 결과를 기록합니다.</p></li>
+    </ol></section>
+    <section class="process-section process-case site-pad" aria-labelledby="case-title"><div class="process-section-head"><span class="mono dim">02 / CASE STUDY</span><h2 id="case-title">실감수제비</h2><p>몸의 움직임을 돌의 궤적으로 바꾸는 Unity 6 물수제비 게임</p></div>
+      <figure class="process-image"><img src="assets/img/SilgamSujevi.webp" alt="실감수제비 게임 화면" loading="lazy"><figcaption class="mono dim">FINAL GAME / PORTFOLIO PROJECT IMAGE</figcaption></figure>
+      <div class="process-two-col"><div><span class="mono dim">AI / INITIAL MATERIAL</span><h3>제작에 사용한 도구</h3><ul><li><b>Varco 3D</b> — 캐릭터 에셋 제작</li><li><b>Suno AI</b> — 배경음악 제작</li><li><b>Codex</b> — Unity 입력·상태·물리·점수 시스템 개발 보조</li></ul><p class="process-note">도구별 프롬프트와 초기 산출물 기록은 공개 자료에서 확인되지 않아 전시하지 않았습니다.</p></div><div><span class="mono dim">DESIGN / INTEGRATION</span><h3>게임으로 연결한 시스템</h3><ul><li>MediaPipe에서 관절을 추적하고 Python에서 T자 준비 자세와 팔 스윙을 판정</li><li>localhost UDP로 Unity에 입력을 전달해 캐릭터 투척과 연결</li><li>발사 속도·진입 각도·회전·수면 충돌 조건으로 바운스 계산</li><li>준비 → 투척 → 결과 → 재도전 흐름과 로컬 TOP 10 점수 구성</li></ul></div></div>
+      <div class="process-evidence"><span class="mono dim">03 / VERIFIED OUTPUT</span><h3>확인할 수 있는 결과</h3><p>포트폴리오의 프로젝트 설명과 게임 영상에는 카메라 입력, 투척, 바운스, 점수로 이어지는 최종 체험이 기록되어 있습니다. 초기 버전의 이미지와 Git 수정 이력이 없어 수정 전후 화면 비교는 게시하지 않았습니다.</p><div class="process-links"><a href="#/work/SilgamSujevi">프로젝트 상세 보기 ↗</a></div></div>
+    </section>
+  </main>
+
   <section class="gb site-pad" id="guestbook" aria-labelledby="gb-h">
     <div class="gb-head">
       <div class="gb-head-copy"><span class="mono">Guestbook</span><h2 class="h2 h2--xl" id="gb-h">한마디 남겨주세요.</h2></div>
@@ -230,7 +264,7 @@
     <div class="footer-bar">
       <p class="footer-line">Made by hand, between art and technology.</p>
       <nav class="footer-links" aria-label="Footer">
-        <a href="#/index">Work</a><a href="#/about">About</a><a href="#/recognition">Recognition</a><a href="#/guestbook">Guestbook</a>
+        <a href="#/index">Work</a><a href="#/about">About</a><a href="#/process">Process</a><a href="#/recognition">Recognition</a><a href="#/guestbook">Guestbook</a>
         <a href="https://github.com/yebum" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
       <p class="mono dim">© 2026 Yebum Ko · Seoul</p>
@@ -286,8 +320,9 @@
   <script src="js/data.js?v=artist-cert-20261202"></script>
   <script src="js/image-sizes.js?v=artist-cert-20261202"></script>
   <script src="js/i18n-en.js?v=artist-cert-20261202"></script>
-  <script src="js/showreel.js?v=matmi-reel-20261105"></script>
-  <script type="module" src="js/app.js?v=live-embeds-20261130"></script>
+  <script src="js/showreel.js?v=landing-process-20261202"></script>
+  <script src="js/landing.js?v=landing-process-20261202"></script>
+  <script type="module" src="js/app.js?v=landing-process-20261202"></script>
   <script src="js/inquiry.js?v=direct-send-20261026"></script>
   <script src="js/guestbook.js?v=paged-auth-20261122"></script>
 </body>

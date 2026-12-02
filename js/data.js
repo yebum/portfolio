@@ -1065,12 +1065,7 @@ window.PORTFOLIO = {
             "label": "Gameplay Thumbnail"
           }
         ],
-        "links": [
-          {
-            "href": "https://github.com/yebum/JejuStoneSkippingXR",
-            "label": "GitHub Repository"
-          }
-        ]
+        "links": []
       }
     },
     {

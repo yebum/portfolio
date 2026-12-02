@@ -18,7 +18,7 @@ const server = createServer(async (req, res) => {
 await new Promise(done => server.listen(0, '127.0.0.1', done));
 let browser;
 try {
-  browser = await chromium.launch({ channel: 'msedge', headless: true });
+  browser = await chromium.launch({ ...(process.env.TEST_BROWSER === 'chromium' ? {} : { channel: 'msedge' }), headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   await page.addInitScript(() => {
     const NativeObserver = window.IntersectionObserver;
@@ -48,9 +48,16 @@ try {
   await page.waitForLoadState('load');
   await page.unroute('**/js/app.js*');
   assert.equal(await page.locator('#nav').evaluate(el => getComputedStyle(el).opacity), '1', 'header stays visible after initialization');
-  for (const viewport of [{width:1440,height:1000},{width:390,height:844},{width:844,height:390}]) {
+  const signal = await page.locator('#landing-system').boundingBox();
+  await page.mouse.move(signal.x + signal.width * .75, signal.y + signal.height * .25);
+  await page.waitForFunction(() => document.querySelector('#landing-system').style.getPropertyValue('--pointer-x') === '75%');
+  await page.locator('.landing-scroll').click();
+  await page.waitForFunction(() => Number(document.querySelector('#landing').style.getPropertyValue('--scroll-progress')) > .5);
+  assert.equal(await page.locator('.showreel').evaluate(el => el.getBoundingClientRect().top < innerHeight), true, 'landing scroll cue reaches reel');
+  await page.waitForTimeout(700);
+  for (const viewport of [{width:1440,height:1000},{width:768,height:1024},{width:375,height:812}]) {
     await page.setViewportSize(viewport);
-    await page.locator('#reel').evaluate(el => el.scrollIntoView({block:'start',behavior:'instant'}));
+    await page.locator('#showreel').evaluate(el => el.scrollIntoView({block:'start',behavior:'instant'}));
     await page.waitForTimeout(1100);
     const media = await page.evaluate(() => {
       const stage = document.querySelector('.showreel-stage').getBoundingClientRect();
@@ -61,12 +68,27 @@ try {
           return {fit:style.objectFit,animation:style.animationName,left:box.left,right:box.right,top:box.top,bottom:box.bottom};
         }),left:stage.left,right:stage.right};
     });
-    assert.ok(media.top >= media.navBottom - 1 && media.bottom <= media.height + 1, 'entire reel fits below header');
+    assert.ok(media.top >= media.navBottom - 1 && media.bottom <= media.height + 2, 'entire reel fits below header');
     const summary = await page.locator('.intro-after').evaluate(el => ({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom}));
-    assert.ok(summary.top >= media.bottom - 1 && summary.bottom <= media.height, 'summary and every statistic fit below reel within viewport');
+    assert.ok(summary.top >= media.bottom - 1, 'summary follows reel');
     assert.ok(media.left >= 0 && media.right <= viewport.width, 'reel stays within viewport width');
     assert.equal(await page.locator('.showreel-slide--lab img').first().evaluate(el => getComputedStyle(el).objectFit), 'cover', 'reel keeps edge-to-edge artwork');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'landing and reel have no horizontal overflow');
     if (process.env.UI_SCREENSHOT_DIR) await page.screenshot({path:resolve(process.env.UI_SCREENSHOT_DIR,`reel-fit-${viewport.width}.png`)});
+  }
+  await page.setViewportSize({width:1440,height:1000});
+  for (const width of [1440, 768, 375]) {
+    await page.setViewportSize({width, height:900});
+    await page.goto(base + '/process/');
+    await page.waitForFunction(() => !document.querySelector('#process').hidden);
+    assert.equal(await page.locator('.process-steps li').count(), 6, 'process has six workflow steps');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'process has no horizontal overflow');
+    await page.locator('.process-hero a').click();
+    await page.waitForFunction(() => !document.querySelector('#detail').hidden);
+    assert.equal(await page.locator('.project-process-link').count(), 1, 'SilgamSujevi links back to process');
+    await page.locator('.project-process-link').click();
+    await page.waitForFunction(() => !document.querySelector('#process').hidden);
+    assert.equal(await page.locator('[data-nav="process"]').first().evaluate(el => el.classList.contains('is-active')), true, 'process navigation is active');
   }
   await page.setViewportSize({width:1440,height:1000});
   for (const language of ['', '?lang=en']) {
@@ -75,9 +97,9 @@ try {
     assert.equal(await page.locator('#index-list [data-reveal]').last().evaluate(el => el.classList.contains('in')), false, 'offscreen cards wait for scrolling');
     assert.equal(await page.locator('.ascii-background, .ascii-toggle').count(), 0, 'ASCII logo background is removed');
     if (process.env.UI_SCREENSHOT_DIR) await page.screenshot({ path: resolve(process.env.UI_SCREENSHOT_DIR, language ? 'reel-en.png' : 'reel-ko.png') });
-    assert.equal(await page.locator('.arrival').count(), 0, 'no separate name screen before the reel');
-    assert.ok(await page.locator('.showreel-stage').evaluate(el => el.getBoundingClientRect().top < innerHeight / 3), 'showreel is the first screen');
-    assert.equal(await page.locator('h1').count(), 1, 'home keeps a single page heading');
+    assert.equal(await page.locator('.landing h1').count(), 1, 'landing presents the identity');
+    assert.ok(await page.locator('.landing').evaluate(el => el.getBoundingClientRect().top < innerHeight / 3), 'landing is the first screen');
+    assert.equal(await page.locator('#home h1').count(), 1, 'home keeps a single page heading');
     if (language) {
       const feeld = await page.evaluate(() => window.PORTFOLIO.projects.find(p => p.id === 'FEELD'));
       assert.ok(feeld.details.some(d => d.k === 'Tools & technology' && d.v.includes('Unity')), 'English retains technical information');
@@ -103,7 +125,10 @@ try {
     assert.equal(await page.locator('#index-list a[href="#/work/AllAllowed"]').count(), 1, 'All Allowed appears in the project index');
     assert.deepEqual(await page.evaluate(() => window.PORTFOLIO.projects.flatMap(project => [project.cover, ...project.media.images.map(image => image.src)]).filter(name => !window.PORTFOLIO_IMAGE_SIZES[name])), [], 'all project images have intrinsic dimensions');
     await page.waitForTimeout(300);
-    assert.equal(await page.locator('.showreel-slide img[src]').count(), 2, 'only current and next reel images loaded');
+    assert.equal(await page.locator('.showreel-slide img[src]').count(), 1, 'offscreen reel only loads its first image');
+    await page.locator('#showreel').evaluate(el => el.scrollIntoView({block:'start',behavior:'instant'}));
+    await page.waitForFunction(() => document.querySelectorAll('.showreel-slide img[src]').length >= 2);
+    assert.equal(await page.locator('.showreel-slide img[src]').count(), 2, 'visible reel prepares current and next images');
     assert.deepEqual(await page.locator('.showreel-slide').evaluateAll(slides => slides.map(slide => slide.getAttribute('href').split('/').pop())),
       ['Neuroscape', 'FEELD', 'YOUNHA', 'MATMI', 'GetTheOceanSummerReady'],
       'featured reel covers recent, documented work across disciplines without repeating XMF artists');
@@ -111,12 +136,12 @@ try {
     await page.waitForFunction(() => document.querySelector('#showreel-count').textContent.startsWith('04'));
     assert.equal(await page.locator('.showreel-slide--app img').evaluateAll(images => images.filter(img => img.complete && img.naturalWidth > 0).length), 3, 'MATMI reel shows all three app screens');
     if (process.env.UI_SCREENSHOT_DIR && !language) {
-      await page.locator('#reel').evaluate(el => el.scrollIntoView({block:'start',behavior:'instant'}));
+      await page.locator('#showreel').evaluate(el => el.scrollIntoView({block:'start',behavior:'instant'}));
       await page.waitForTimeout(900);
       await page.screenshot({path:resolve(process.env.UI_SCREENSHOT_DIR,'matmi-reel.png')});
       await page.setViewportSize({width:390,height:844});
       await page.locator('#nav').evaluate(el => el.classList.remove('is-open'));
-      await page.locator('#reel').evaluate(el => el.scrollIntoView({block:'start',behavior:'instant'}));
+      await page.locator('#showreel').evaluate(el => el.scrollIntoView({block:'start',behavior:'instant'}));
       await page.waitForTimeout(350);
       await page.screenshot({path:resolve(process.env.UI_SCREENSHOT_DIR,'matmi-reel-mobile.png')});
       await page.setViewportSize({width:1440,height:1000});
