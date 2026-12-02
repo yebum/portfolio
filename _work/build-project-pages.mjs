@@ -54,7 +54,7 @@ for (const project of projects) {
       </div>
       <figure class="pd-hero-media"><img src="/assets/img/${encodeURIComponent(project.cover)}.webp" alt="${escape(project.fullTitle)}"${heroAttributes} fetchpriority="high" decoding="async"></figure>
     </div></section>
-    <div class="static-project-copy"><p class="pd-lead">${escape(project.lead)}</p>${project.id === 'SilgamSujevi' ? '<p><a href="/#/process">AI 활용과 제작 과정 살펴보기 ↗</a></p>' : ''}${staticStory}${staticRetro}${staticArtists}</div>
+    <div class="static-project-copy"><p class="pd-lead">${escape(project.lead)}</p>${['SilgamSujevi', 'BeyondTheCenter', 'TeamPL'].includes(project.id) ? `<p><a href="/#/process/${project.id}">AI 활용과 제작 과정 살펴보기 ↗</a></p>` : ''}${staticStory}${staticRetro}${staticArtists}</div>
   </article>`;
   let html = template
     // The home reel is hidden on direct project URLs; do not fetch its hero image.
@@ -108,10 +108,10 @@ let processHtml = template
   .replace('<main id="process" class="process-page view" hidden', '<main id="process" class="process-page view"')
   .replace(/<title>[^<]*<\/title>/, '<title>Process — Yebum Ko</title>')
   .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${processUrl}">`);
-processHtml = setMeta(processHtml, 'name', 'description', '고예범의 인터랙티브 콘텐츠 제작 과정과 실감수제비 사례: AI 활용, 직접 구현, 실행 검증.');
+processHtml = setMeta(processHtml, 'name', 'description', '고예범의 AI 활용 제작 과정: 실감수제비 게임, Beyond The Center 미디어아트, 팀플! 웹 데모에서 AI 재료를 직접 구현한 경험으로 연결한 사례.');
 processHtml = setMeta(processHtml, 'property', 'og:url', processUrl);
 processHtml = setMeta(processHtml, 'property', 'og:title', 'Process — Yebum Ko');
-processHtml = setMeta(processHtml, 'property', 'og:description', 'AI 활용부터 직접 구현과 검증까지, 실감수제비 제작 과정.');
+processHtml = setMeta(processHtml, 'property', 'og:description', 'AI 활용부터 직접 구현과 검증까지, 세 프로젝트의 실제 제작 과정.');
 await mkdir(resolve(root, 'process'), { recursive: true });
 await writeFile(resolve(root, 'process/index.html'), processHtml.trimEnd() + '\n');
 urls.push(processUrl);
