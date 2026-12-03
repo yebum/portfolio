@@ -311,7 +311,7 @@
     '소멸의시간 · 분홍빛 폭풍': 'Time of Extinction · Pink storm',
     '소멸의시간 · 절정': 'Time of Extinction · Climax',
     '소멸의시간 · 차가운 귀환': 'Time of Extinction · Cold return',
-    'FEELD · 프로젝트 영상': 'FEELD · Project film',
+    'FEELD · 플레이 영상 (30초)': 'FEELD · Play film (30 sec)',
     '참가 증명서': 'Certificate of participation',
     "잘타요VR · 손 연습 (카드 태그와 하차벨)": "JalTayo VR · Hand practice (card tap and stop bell)",
     "잘타요VR · 오늘의 미션 카드": "JalTayo VR · Today’s mission card",

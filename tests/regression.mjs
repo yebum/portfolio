@@ -276,9 +276,9 @@ try {
         }
       }
       if (projectId === 'FEELD') {
-        // FEELD's film moved from a local MP4 to YouTube (8662784).
-        assert.equal(await page.locator('.embed video').count(), 0, 'FEELD has no local video');
-        assert.equal(await page.locator('.embed iframe[src*="youtube-nocookie.com"]').count(), 1, 'YouTube film is embedded on render');
+        // FEELD's film is the 30-second play capture; the old YouTube film is removed.
+        assert.equal(await page.locator('.embed video[src$="FEELD-Play.mp4"], .embed video source[src$="FEELD-Play.mp4"]').count(), 1, 'FEELD play film is a local video');
+        assert.equal(await page.locator('.embed iframe[src*="kct4n-Z3w1A"]').count(), 0, 'old YouTube film is removed');
         assert.equal(await page.locator('.pdf-view iframe[src$="FEELD.pdf"]').count(), 1, 'PDF is embedded on render');
         await page.locator('.pd-gallery-open').first().click();
         await page.waitForFunction(() => document.querySelector('#gallery-viewer').open && document.querySelector('#gallery-viewer-image').naturalWidth > 0);
