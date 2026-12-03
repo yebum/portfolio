@@ -137,7 +137,7 @@ try {
     assert.equal(await page.locator('#index-list a[href="#/work/FlatDepth"]').count(), 1, 'Flat Depth appears in the project index');
     assert.equal(await page.locator('#index-list a[href="#/work/FlatDepth"] .row-award .award-icon').count(), 1, 'selected Flat Depth has the recognition icon');
     assert.equal(await page.locator('.legend .award-icon').count(), 1, 'the index legend uses the same recognition icon');
-    assert.equal(await page.locator('#stat-awards').textContent(), '13', 'recognition count includes the museum selection');
+    assert.equal(await page.locator('#stat-awards').textContent(), '14', 'recognition count includes the museum selection and Dalant award');
     const flatDepthRecognition = page.locator('#awards .award-row').filter({ has: page.locator('.award-project', { hasText: 'Flat Depth' }) });
     assert.equal(await flatDepthRecognition.count(), 1, 'Flat Depth selection appears in recognition');
     assert.match(await flatDepthRecognition.locator('.award-prize').textContent(), language ? /Selected work/ : /선정작/);
