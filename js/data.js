@@ -102,9 +102,10 @@ window.PORTFOLIO = {
       "media": {
         "films": [
           {
-            "kind": "youtube",
-            "id": "kct4n-Z3w1A",
-            "label": "FEELD · 프로젝트 영상"
+            "kind": "local",
+            "src": "assets/video/FEELD-Play.mp4",
+            "label": "FEELD · 플레이 영상 (30초)",
+            "poster": "FEELD-Play"
           }
         ],
         "decks": [
@@ -1844,11 +1845,6 @@ window.PORTFOLIO = {
             "src": "assets/video/JalTayo-Playthrough-2026-12.mp4",
             "label": "잘타요VR · 2026.12 개발 버전 플레이 영상 (에디터 녹화, 4분 15초)",
             "poster": "JalTayo-Playthrough"
-          },
-          {
-            "kind": "youtube",
-            "id": "XulGuPDgqS8",
-            "label": "2026 · 잘타요VR · Video 01"
           }
         ],
         "decks": [
