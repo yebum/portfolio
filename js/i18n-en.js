@@ -148,7 +148,7 @@
       'An educational VR experience that lets children practise using a bus safely. They wait, board, tap a transit card, press the stop bell and get off inside a virtual environment.',
       ['Safety lessons need practice', 'Watching instructions alone does not help inexperienced children remember the order of a bus journey.'],
       ['Learn by doing in VR', 'The experience follows the real sequence of a bus trip and lets children repeat each action. The November 2026 development build adds a two-bus mission with a transfer, a look-alike bus for checking route numbers, a priority-seat quiz, a crosswalk with a pedestrian signal, a minimap, and comfort settings for seated or shorter children.'],
-      ['A full bus-ride learning experience', 'The prototype covers the journey from waiting at the stop to leaving the bus safely, and the startup plan built on it won the Excellence Award at the Dalant Startup Competition. The current build ends with a bus-licence stamp board that shows which of nine actions the child managed alone, In December 2026 the visuals were rebuilt in Blender: a neighbourhood by the school, the bus body, eleven people and passing cars. A complete playthrough of this build was recorded as an archive.'],
+      ['A full bus-ride learning experience', 'The prototype covers the journey from waiting at the stop to leaving the bus safely, and the startup plan built on it won the Excellence Award at the Dalant Startup Competition. The current build ends with a bus-licence stamp board that shows which of nine actions the child managed alone, In November 2026 the visuals were also rebuilt in Blender: a neighbourhood by the school, the bus body, eleven people and passing cars. A complete playthrough of this build was recorded as an archive.'],
       'Concept and VR development'
     ),
     PiratesStorm: P(
@@ -324,7 +324,7 @@
     "잘타요VR · 초록불에 횡단보도 건너기": "JalTayo VR · Crossing on the green light",
     "잘타요VR · 번호가 다른 버스 보내기": "JalTayo VR · Letting the wrong bus go",
     "잘타요VR · 버스 면허증 결과판": "JalTayo VR · Bus licence result board",
-    "잘타요VR · 2026.12 개발 버전 플레이 영상 (에디터 녹화, 4분 15초)": "JalTayo VR · December 2026 development build playthrough (editor capture, 4 min 15 sec)",
+    "잘타요VR · 2026.11 개발 버전 플레이 영상 (에디터 녹화, 4분 15초)": "JalTayo VR · November 2026 development build playthrough (editor capture, 4 min 15 sec)",
     'Neuroscape · 2026 실감미디어 경진대회 현장 발표': 'Neuroscape · On-site presentation, 2026 Immersive Media Competition',
   };
   const translateCaption = label => {
