@@ -2076,3 +2076,19 @@ html[lang='en'] .cs-sum { letter-spacing:-.015em; }
 .process-page .process-project-head h3 { font-size:clamp(20px,1.8vw,26px); line-height:1.2; letter-spacing:-.03em; }
 .process-page .process-project-head p { font-size:14px; }
 .process-page .process-case-intro { font-size:14px; max-width:640px; }
+
+/* Media stays on the page: no drag-out, no long-press save sheet */
+img, video { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; }
+
+/* Deck viewer: pages rendered as images instead of an embedded PDF */
+.pdf-view:has(.deck-viewer) { aspect-ratio: auto; }
+.deck-viewer { position: relative; z-index: 4; display: grid; background: var(--card); outline: none; }
+.deck-viewer:focus-visible { box-shadow: 0 0 0 2px var(--ink) inset; }
+.deck-stage { display: flex; justify-content: center; }
+.deck-img { display: block; width: auto; height: auto; max-width: 100%; max-height: 78svh; pointer-events: none; }
+.deck-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border-top: 1px solid var(--line); background: var(--bg, #fff); }
+.deck-step { width: 34px; height: 28px; border-radius: 6px; color: var(--ink); background: var(--card); }
+.deck-step:hover:not(:disabled) { background: var(--line); }
+.deck-step:disabled { opacity: .3; cursor: default; }
+.deck-count { font-size: 11px; color: var(--mute); }
+.embed--deck .card { aspect-ratio: auto; }

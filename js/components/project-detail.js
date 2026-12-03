@@ -5,13 +5,11 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
 
   const driveView = id => `https://drive.google.com/file/d/${id}/view`;
   const ytWatch = id => `https://youtu.be/${id}`;
-  const driveDownload = id => `https://drive.google.com/uc?export=download&id=${id}`;
-  const deckView = d => d.src || driveView(d.id);
-  const deckDownload = d => d.src || driveDownload(d.id);
-  const deckEmbed = d => d.src
-    ? /^assets\/pdf\/[\w.-]+\.pdf$/.test(d.src) ? d.src : ''
-    : /^[\w-]{10,}$/.test(d.id) ? `https://drive.google.com/file/d/${d.id}/preview` : '';
-  const deckHost = d => d.src ? 'Portfolio PDF' : 'Google Drive';
+  // Decks are shown as page images rendered by _work/render-decks.py, so no PDF file is offered for saving.
+  const deckKey = d => d.src ? d.src.replace(/^.*\/|\.pdf$/g, '') : d.id;
+  const deckPages = d => (window.PORTFOLIO_DECK_PAGES || {})[deckKey(d)] || null;
+  const deckPage = (key, n) => `assets/decks/${key}/${String(n).padStart(2, '0')}.webp`;
+  const deckMeta = d => { const info = deckPages(d); return info ? t(`${info[0]}쪽`, `${info[0]} pages`) : ''; };
   const CASE = [['problem', 'Problem'], ['solution', 'Solution'], ['result', 'Result']];
   const processCases = { MATMI: 'AI 시안과 보정 기록', SilgamSujevi: 'AI 활용과 게임 제작 과정', BeyondTheCenter: 'AI 영상 소스와 공간 구현 과정', TeamPL: 'AI 기획과 웹 데모 제작 과정' };
 
@@ -43,11 +41,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
         <ul class="pdf-files">${decks.map((d, i) => `
           <li class="pdf-file">
             <span class="pdf-ico" aria-hidden="true">PDF</span>
-            <span class="pdf-name"><b>${esc(deckName(d, i))}</b><span>${esc(p.fullTitle)} · ${deckHost(d)}</span></span>
-            <span class="chips">
-              <a class="chip chip--light" href="${esc(deckView(d))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(deckName(d, i))} ${t('새 창에서 보기', 'open in a new tab')}">Open ↗</a>
-              <a class="chip" href="${esc(deckDownload(d))}" ${d.src ? 'download' : 'target="_blank" rel="noopener noreferrer"'} aria-label="${esc(deckName(d, i))} ${t('다운로드', 'download')}">Download ↓</a>
-            </span>
+            <span class="pdf-name"><b>${esc(deckName(d, i))}</b><span>${esc(p.fullTitle)} · ${deckMeta(d)}</span></span>
           </li>`).join('')}
         </ul>
       </aside>` : '';
@@ -92,17 +86,37 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
       M.groups.map(group).join("") + "</section>";
   }
 
-  const pdfFrame = (d, name) => `<iframe src="${esc(deckEmbed(d))}" title="${esc(name)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  const pdfFrame = (d, name) => {
+    const info = deckPages(d);
+    if (!info) return '';
+    const [count, w, h] = info, key = deckKey(d);
+    return `<div class="deck-viewer" data-deck="${esc(key)}" data-page="1" data-pages="${count}" tabindex="0" role="group" aria-roledescription="${t('슬라이드', 'slides')}" aria-label="${esc(name)}">
+      <div class="deck-stage"><img class="deck-img" src="${deckPage(key, 1)}" width="${w}" height="${h}" alt="${esc(name)} 1 / ${count}" draggable="false" decoding="async"></div>
+      <div class="deck-bar"><button type="button" class="deck-step" data-deck-step="-1" aria-label="${t('이전 페이지', 'Previous page')}" disabled>←</button><span class="mono deck-count" aria-live="polite">01 / ${pad2(count)}</span><button type="button" class="deck-step" data-deck-step="1" aria-label="${t('다음 페이지', 'Next page')}"${count > 1 ? '' : ' disabled'}>→</button></div>
+    </div>`;
+  };
+  function stepDeck(viewer, delta) {
+    const count = Number(viewer.dataset.pages), page = Math.min(count, Math.max(1, Number(viewer.dataset.page) + delta));
+    if (page === Number(viewer.dataset.page)) return;
+    const key = viewer.dataset.deck, img = viewer.querySelector('.deck-img');
+    viewer.dataset.page = page;
+    img.src = deckPage(key, page);
+    img.alt = img.alt.replace(/\d+ \/ \d+$/, `${page} / ${count}`);
+    viewer.querySelector('.deck-count').textContent = `${pad2(page)} / ${pad2(count)}`;
+    viewer.querySelector('[data-deck-step="-1"]').disabled = page === 1;
+    viewer.querySelector('[data-deck-step="1"]').disabled = page === count;
+    if (page < count) new Image().src = deckPage(key, page + 1);
+  }
 
   function embedHTML(kind, item, i, count, poster) {
     const isDeck = kind === 'deck';
     const num = count > 1 ? ` ${pad2(i + 1)}` : '';
     const label = item.label || (isDeck ? 'Presentation deck' : 'Film') + num;
-    const out = isDeck ? deckView(item) : item.kind === 'local' ? item.src : item.kind === 'youtube' ? ytWatch(item.id) : driveView(item.id);
-    const host = isDeck ? deckHost(item) : item.kind === 'local' ? 'Video' : item.kind === 'youtube' ? 'YouTube' : 'Google Drive';
+    const out = isDeck || item.kind === 'local' ? '' : item.kind === 'youtube' ? ytWatch(item.id) : driveView(item.id);
+    const host = item.kind === 'youtube' ? 'YouTube' : 'Google Drive';
     const media = isDeck ? pdfFrame(item, label)
       : item.kind === 'local' && /^assets\/video\/[\w.-]+\.mp4$/.test(item.src)
-        ? `<video src="${esc(item.src)}"${poster ? ` poster="${esc(src(poster))}"` : ''} controls playsinline preload="metadata" aria-label="${esc(label)}"></video>`
+        ? `<video src="${esc(item.src)}"${poster ? ` poster="${esc(src(poster))}"` : ''} controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata" draggable="false" aria-label="${esc(label)}"></video>`
         : item.kind === 'youtube' && /^[\w-]{11}$/.test(item.id)
           ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(item.id)}?rel=0" title="${esc(label)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`
           : item.kind === 'drive' && /^[\w-]{10,}$/.test(item.id)
@@ -111,7 +125,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
     return `
       <figure class="embed${isDeck ? ' embed--deck' : item.kind === 'local' ? ' embed--local' : ''}" data-reveal>
         <div class="card">${media}</div>
-        <figcaption class="embed-cap"><span class="mono">${esc(label)}</span><a class="mono" href="${esc(out)}" target="_blank" rel="noopener noreferrer">${item.kind === 'local' ? 'Open video' : `Open ${isDeck && item.src ? 'PDF' : `in ${host}`}`} ↗</a></figcaption>
+        <figcaption class="embed-cap"><span class="mono">${esc(label)}</span>${out ? `<a class="mono" href="${esc(out)}" target="_blank" rel="noopener noreferrer">Open in ${host} ↗</a>` : ''}</figcaption>
       </figure>`;
   }
 
@@ -281,7 +295,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
         <div class="pd-clips">${clipList.map(c => `
           <figure class="pd-clip" data-reveal>
             <button class="pd-clip-toggle" type="button" aria-label="${esc(c.label)} ${t('재생 / 일시정지', 'play / pause')}">
-              <video src="${esc(c.src)}"${c.poster ? ` poster="${esc(src(c.poster))}"` : ''} width="720" height="900" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <video src="${esc(c.src)}"${c.poster ? ` poster="${esc(src(c.poster))}"` : ''} width="720" height="900" muted loop playsinline disablepictureinpicture preload="none" draggable="false" aria-hidden="true"></video>
               <span class="pd-clip-state mono" aria-hidden="true"></span>
             </button>
             <figcaption class="mono dim">${esc(c.label)}</figcaption>
@@ -543,6 +557,11 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
       if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
       return;
     }
+    const step = e.target.closest('[data-deck-step]');
+    if (step) {
+      stepDeck(step.closest('.deck-viewer'), Number(step.dataset.deckStep));
+      return;
+    }
     const tab = e.target.closest('[data-pdf-tab]');
     if (tab) {
       const i = Number(tab.dataset.pdfTab), d = activeProject?.media.decks[i];
@@ -555,6 +574,12 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
 
   // Arrow keys / Home / End move between artist tabs (WAI-ARIA tabs pattern).
   detail.addEventListener('keydown', e => {
+    const viewer = e.target.closest('.deck-viewer');
+    if (viewer && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      e.preventDefault();
+      stepDeck(viewer, e.key === 'ArrowLeft' ? -1 : 1);
+      return;
+    }
     const tab = e.target.closest('[data-artist-tab]');
     if (!tab) return;
     const tabs = $$('[data-artist-tab]', detail), i = tabs.indexOf(tab);
