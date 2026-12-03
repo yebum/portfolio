@@ -144,11 +144,11 @@
       'Game concept and Unity development'
     ),
     JalTayo: P(
-      'JalTayo VR', 'Metaverse Service Developer Competition',
+      'JalTayo VR', 'Dalant Startup Competition',
       'An educational VR experience that lets children practise using a bus safely. They wait, board, tap a transit card, press the stop bell and get off inside a virtual environment.',
       ['Safety lessons need practice', 'Watching instructions alone does not help inexperienced children remember the order of a bus journey.'],
       ['Learn by doing in VR', 'The experience follows the real sequence of a bus trip and lets children repeat each action. The November 2026 development build adds a two-bus mission with a transfer, a look-alike bus for checking route numbers, a priority-seat quiz, a crosswalk with a pedestrian signal, a minimap, and comfort settings for seated or shorter children.'],
-      ['A full bus-ride learning experience', 'The prototype covers the journey from waiting at the stop to leaving the bus safely. The current build ends with a bus-licence stamp board that shows which of nine actions the child managed alone, In December 2026 the visuals were rebuilt in Blender: a neighbourhood by the school, the bus body, eleven people and passing cars. A complete playthrough of this build was recorded as an archive.'],
+      ['A full bus-ride learning experience', 'The prototype covers the journey from waiting at the stop to leaving the bus safely, and the startup plan built on it won the Excellence Award at the Dalant Startup Competition. The current build ends with a bus-licence stamp board that shows which of nine actions the child managed alone, In December 2026 the visuals were rebuilt in Blender: a neighbourhood by the school, the bus body, eleven people and passing cars. A complete playthrough of this build was recorded as an archive.'],
       'Concept and VR development'
     ),
     PiratesStorm: P(
@@ -266,6 +266,7 @@
     '부산국제마케팅광고제 MAD STARS IMMERSIVE MEDIA COMPETITION 2026 · GRAND PRIX': 'MAD STARS IMMERSIVE MEDIA COMPETITION 2026 · GRAND PRIX',
     '학과 우수작 연합PT': 'Outstanding Department Project',
     'COSS 스타트업 경진대회 우수상': 'COSS Startup Competition · Excellence Award',
+    '달란트 창업 경진대회 우수상': 'Dalant Startup Competition · Excellence Award',
     '런케이션 해커톤 장려상': 'Learncation Hackathon · Encouragement Award',
   };
   const hasKorean = value => /[가-힣]/.test(value || '');
@@ -492,6 +493,7 @@
     BioAx: ['Jeju Bio AX Hackathon', 'Yeongyeol', 'Excellence Award', 'Event announcement'],
     TeamPL: ['“Let’s Go!” COSS Startup Competition', 'TeamPL!', 'Excellence Award', 'Money Today article'],
     CITY: ['NextGen Startup Challenge', 'CITY', 'Third Prize', 'Project listing'],
+    JalTayo: ['Dalant Startup Competition', 'JalTayo VR', 'Excellence Award', ''],
     Jeonger: ['Think City Hackathon 2026', 'Jeonger', 'Community Impact Award', 'Devpost project'],
     learncation: ['Jeju Value & Learncation Hackathon', 'Value Jeju, Together Jeju', 'Encouragement Award', 'Jeju press release'],
   };
