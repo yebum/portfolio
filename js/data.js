@@ -1813,7 +1813,7 @@ window.PORTFOLIO = {
           "body": [
             "가상융합서비스개발자경진대회 프로젝트로, 버스 대기부터 탑승, 교통카드 태그, 하차벨 사용과 하차까지 이어지는 과정을 VR 인터랙션으로 구현한 체험형 교육 콘텐츠를 완성했다.",
             "이를 통해 설명 중심 안전교육을 보완하는 반복 체험형 대중교통 교육 콘텐츠의 가능성을 탐구했다.",
-            "2026년 11월에는 체험 흐름을 다시 설계한 개발 버전을 만들고 있다. 손 연습부터 두 번의 버스 이용, 횡단보도, 버스 면허증 결과판까지 이어지는 현재 버전의 전체 체험을 플레이 영상과 장면 이미지로 기록했다."
+            "2026년 11월에 체험 흐름을 다시 설계했고, 12월에는 비주얼을 블렌더로 만든 학교 앞 동네와 버스 차체, 사람 11종, 지나가는 차로 모두 바꿨다. 손 연습부터 두 번의 버스 이용, 횡단보도, 버스 면허증 결과판까지 이어지는 현재 버전의 전체 체험을 플레이 영상과 장면 이미지로 기록했다."
           ]
         }
       },
@@ -1832,15 +1832,15 @@ window.PORTFOLIO = {
         },
         {
           "k": "진행 상태",
-          "v": "2026.11 개발 버전 업데이트 중"
+          "v": "2026.12 개발 버전 업데이트 중"
         }
       ],
       "media": {
         "films": [
           {
             "kind": "local",
-            "src": "assets/video/JalTayo-Playthrough.mp4",
-            "label": "잘타요VR · 2026.11 개발 버전 플레이 영상 (에디터 녹화, 4분 14초)",
+            "src": "assets/video/JalTayo-Playthrough-2026-12.mp4",
+            "label": "잘타요VR · 2026.12 개발 버전 플레이 영상 (에디터 녹화, 4분 15초)",
             "poster": "JalTayo-Playthrough"
           },
           {
@@ -1851,8 +1851,8 @@ window.PORTFOLIO = {
         ],
         "decks": [
           {
-            "id": "1H4IHaQnr6T3gKzR1S486L8atYKDCbjJ2",
-            "label": "2026 · 잘타요VR · Presentation 01"
+            "src": "assets/pdf/JalTayoVR-IR-Deck-2026.pdf",
+            "label": "2026 · 잘타요VR · IR 계획서"
           }
         ],
         "images": [
@@ -1862,11 +1862,13 @@ window.PORTFOLIO = {
           },
           {"src": "JalTayo-Practice", "label": "잘타요VR · 손 연습 (카드 태그와 하차벨)"},
           {"src": "JalTayo-Mission", "label": "잘타요VR · 오늘의 미션 카드"},
+          {"src": "JalTayo-Walk", "label": "잘타요VR · 학교 앞 정류장으로 걸어가기"},
+          {"src": "JalTayo-NumberCheck", "label": "잘타요VR · 번호가 다른 버스 보내기"},
           {"src": "JalTayo-TagIn", "label": "잘타요VR · 버스에 타서 카드 태그"},
           {"src": "JalTayo-Priority", "label": "잘타요VR · 노약자석·임산부 배려석 퀴즈"},
-          {"src": "JalTayo-Announce", "label": "잘타요VR · 정류장 방송과 안내 화면"},
+          {"src": "JalTayo-Announce", "label": "잘타요VR · 정류장 방송 듣고 하차벨 누르기"},
           {"src": "JalTayo-Crosswalk", "label": "잘타요VR · 초록불에 횡단보도 건너기"},
-          {"src": "JalTayo-NumberCheck", "label": "잘타요VR · 번호가 다른 버스 보내기"},
+          {"src": "JalTayo-Transfer", "label": "잘타요VR · 7번 초록 버스 번호 확인"},
           {"src": "JalTayo-Licence", "label": "잘타요VR · 버스 면허증 결과판"}
         ],
         "links": []
