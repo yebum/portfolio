@@ -1,7 +1,7 @@
 import { createWorkIndex } from './components/work-index.js?v=thumbs-16x9-20261128';
 import { createScrollReveal } from './components/scroll-reveal.js';
 import { createRecognition } from './components/recognition.js?v=materials-20261029';
-import { createProjectDetail } from './components/project-detail.js?v=process-no-xmf-20261202';
+import { createProjectDetail } from './components/project-detail.js?v=no-download-20261204';
 
 /* ════════════════════════════════════════════════════════════
    Yebum Ko — Portfolio 2026 · app.js
@@ -269,6 +269,10 @@ import { createProjectDetail } from './components/project-detail.js?v=process-no
   renderIndex();
   renderRecognition();
   observeReveals(document);
+  // Keep the browser's "save image / save video" menu and drag-to-desktop away from site media.
+  const guarded = target => target instanceof Element && target.closest('img, video, picture, .deck-viewer, .showreel');
+  document.addEventListener('contextmenu', e => { if (guarded(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (guarded(e.target)) e.preventDefault(); });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   route();
 })();

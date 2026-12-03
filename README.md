@@ -18,6 +18,7 @@ Open http://localhost:5178. Use a local server instead of opening the file direc
 | `css/style.css` | Design tokens (`:root`), components, responsive rules |
 | `js/data.js` | **All content**: projects, awards, experience, capabilities |
 | `js/image-sizes.js` | Generated intrinsic dimensions for stable image layout and responsive sources |
+| `js/deck-pages.js` | Generated page count and size of each presentation deck (`assets/decks/<key>/NN.webp`) |
 | `js/app.js` | Composition root, hash router (`#/`, `#/index`, `#/process`, `#/work/<id>`), shared navigation and contact interactions |
 | `js/showreel.js` | First-screen reel: scene timeline, autoplay, pointer light and parallax, drag/swipe and arrow-key navigation |
 | `js/components/work-index.js` | Project list component: cards, animated discipline filters and layout control |
@@ -39,6 +40,7 @@ Open http://localhost:5178. Use a local server instead of opening the file direc
 - **Attached PDFs**: Drive file IDs in `media.decks` appear automatically in the panel next to the Overview. The Drive file must be shared as "Anyone with the link" for preview and download to work.
 - **New images**: put the originals in `_source/img/` and run `python _work/opt.py` (it creates WebP files and fixes EXIF rotation).
 - **Image dimensions**: after generating WebP files, run `python _work/generate-image-sizes.py` so cards reserve the correct space before images load.
+- **Decks**: presentation decks are shown as page images, not PDFs, so there is no file to download. After adding a deck to `js/data.js`, run `python _work/render-decks.py` (Drive decks are fetched by id; a local PDF can be deleted once its pages exist).
 - **Project and Process pages**: after editing `js/data.js` or `index.html`, run `node _work/build-project-pages.mjs`. It updates all `/work/<id>/` pages, `/process/`, and `sitemap.xml`. Commit those generated files with the source changes.
 - **Component changes**: edit the matching file in `js/components/`. Each component receives content and shared helpers from `js/app.js` and owns its own rendering and DOM events. The site uses native ES modules, with no runtime framework or bundler. Regenerate the project pages if the HTML shell or script URL changes.
 - **New external services**: update the Content Security Policy in `index.html` only for the domains the service needs.
