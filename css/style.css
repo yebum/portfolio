@@ -2303,3 +2303,13 @@ a.award-source:hover { color: var(--ink); }
 .orbit { margin-bottom: -39vh; margin-bottom: -39svh; }
 .orbit + .intro { position: relative; z-index: 1; background: var(--paper); }
 @media (prefers-reduced-motion: reduce) { .orbit { margin-bottom: -20vh; } }
+
+/* orbit → magic circle → sphere → showreel */
+.orbit { z-index: 2; height: calc(300vh - var(--nav-h, 72px)); height: calc(300svh - var(--nav-h, 72px)); margin-bottom: calc(var(--nav-h, 72px) - 100vh); margin-bottom: calc(var(--nav-h, 72px) - 100svh); }
+.orbit-stick { background: var(--paper); }
+.orbit-center { opacity: var(--orbit-name, 1); }
+.orbit-center strong { font-size: clamp(30px, 3.4vw, 52px); }
+.orbit-standin { position: absolute; top: 0; left: 0; right: 0; margin: 0 auto; visibility: hidden; pointer-events: none; }
+.orbit.is-done .orbit-stick { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .orbit { height: calc(220svh - var(--nav-h, 72px)); margin-bottom: calc(var(--nav-h, 72px) - 100svh); } }
+.orbit { pointer-events: none; } .orbit-stick { pointer-events: auto; }

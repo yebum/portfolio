@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════════
    Orbit intro — the portfolio timeline as tilted rings that turn
-   at their own speeds. Scrolling unwinds every ring back to its
-   place, lays the dial flat and hands over to the showreel.
+   on their own axes. Scrolling spins them flat like a magic circle,
+   folds them into one sphere, and the sphere opens into the showreel.
    One turn = 2025.01 → 2026.12 (24 months).
    ════════════════════════════════════════════════════════════ */
 export function createOrbitIntro() {
@@ -14,7 +14,6 @@ export function createOrbitIntro() {
   const TAU = Math.PI * 2;
   const font = getComputedStyle(document.body).fontFamily;
   const MONTHS = 24;
-  const EN = document.documentElement.lang === 'en';
 
   /* ── data → angles ─────────────────────────────────────── */
   const monthOf = s => {
@@ -71,8 +70,14 @@ export function createOrbitIntro() {
   rings.forEach((ring, i) => {
     ring.phase = i * 1.7;
     [ring.leanX, ring.leanZ, ring.ampX, ring.ampZ, ring.fX, ring.fZ] = AXES[i];
-    ring.rx = ring.rz = 0;
+    ring.rx = ring.rz = ring.ry = 0;
+    ring.rr = ring.r;
+    ring.dir = ring.speed > 0 ? 1 : -1;
+    // its place on the sphere: data rings become meridians, the dotted rings become latitudes
+    ring.meridian = ring.kind === 'dots' ? 0 : (i / 4) * Math.PI;
+    ring.lat = ring.kind === 'dots' ? (i === 4 ? 0.62 : -0.62) : null;
   });
+  const SPHERE = 0.46;
 
   /* ── projection ─────────────────────────────────────────── */
   let W = 0, H = 0, R = 0, dpr = 1, cx = 0, cy = 0;
@@ -84,12 +89,13 @@ export function createOrbitIntro() {
     R = W > H ? Math.min(W * 0.56, H * 0.95) : Math.min(H * 0.46, W * 1.15);
     cx = W / 2; cy = H / 2;
   };
-  const state = { tilt: 0.5, yaw: 0 };
+  const state = { tilt: 0.5, yaw: 0, lift: 1 };
   // world point on ring → screen
   const project = (ring, a, dr = 0, dy = 0) => {
-    let x = Math.cos(a) * (ring.r + dr), z = Math.sin(a) * (ring.r + dr), y = ring.y * Math.cos(state.tilt) + dy, c, s;
+    let x = Math.cos(a) * (ring.rr + dr), z = Math.sin(a) * (ring.rr + dr), y = ring.y * state.lift + (ring.yy || 0) + dy, c, s;
     c = Math.cos(ring.rx); s = Math.sin(ring.rx); [y, z] = [y * c - z * s, y * s + z * c];   // ring's own X axis
     c = Math.cos(ring.rz); s = Math.sin(ring.rz); [x, y] = [x * c - y * s, x * s + y * c];   // ring's own Z axis
+    c = Math.cos(ring.ry); s = Math.sin(ring.ry); [x, z] = [x * c + z * s, -x * s + z * c];   // ring's meridian on the sphere
     c = Math.cos(state.yaw); s = Math.sin(state.yaw); [x, z] = [x * c + z * s, -x * s + z * c]; // whole dial turns
     c = Math.cos(state.tilt); s = Math.sin(state.tilt);
     const y2 = y * c - z * s, z2 = y * s + z * c;
@@ -98,19 +104,20 @@ export function createOrbitIntro() {
   };
 
   // far side fades, near side is solid
-  let baseAlpha = 1;
+  let baseAlpha = 1, textAlpha = 1;
   const depthAlpha = k => baseAlpha * Math.min(1, Math.max(0.22, (k - 0.72) * 1.6));
 
   // text written on the ring plane, flowing along the circle
   const ringText = (ring, a, str, size, dr = 0) => {
-    const rad = R * (ring.r + dr);
+    if (textAlpha <= 0.01) return;
+    const rad = R * (ring.rr + dr);
     let at = a;
     for (const ch of str) {
       const p = project(ring, at, dr), t = project(ring, at + 0.002, dr), o = project(ring, at, dr + 0.002);
-      const tx = (t[0] - p[0]) / (0.002 * R * (ring.r + dr)), ty = (t[1] - p[1]) / (0.002 * R * (ring.r + dr));
+      const tx = (t[0] - p[0]) / (0.002 * rad), ty = (t[1] - p[1]) / (0.002 * rad);
       const ox = (o[0] - p[0]) / (0.002 * R), oy = (o[1] - p[1]) / (0.002 * R);
       ctx.setTransform(dpr * tx, dpr * ty, -dpr * ox, -dpr * oy, dpr * p[0], dpr * p[1]);
-      ctx.globalAlpha = depthAlpha(p[2]);
+      ctx.globalAlpha = depthAlpha(p[2]) * textAlpha;
       ctx.fillText(ch, 0, 0);
       at += (advance(ch) * size + size * 0.04) / rad;
     }
@@ -178,38 +185,50 @@ export function createOrbitIntro() {
     const run = Math.max(1, box.height - stick.offsetHeight);
     progress = Math.min(1, Math.max(0, (top - box.top) / run));
   };
-  const wrap = a => { a %= TAU; if (a > Math.PI) a -= TAU; if (a < -Math.PI) a += TAU; return a; };
-
+  
   const ink = 'rgba(10,10,10,';
   let clock = 0, last = 0;
 
   const draw = now => {
     const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
     if (!reduced) clock += dt;
-    const settle = ease(progress / 0.62);                 // rings unwind to their place
-    const flat = ease((progress - 0.08) / 0.6);           // dial turns to face the viewer
-    const leave = ease((progress - 0.62) / 0.3);         // dial shrinks away
-    state.tilt = 0.48 + (Math.PI / 2 - 0.48) * flat;
-    const free = 1 - settle;
-    state.yaw = Math.sin(clock * 0.09) * 0.5 * free;
+    const magic = ease(progress / 0.34);                   // rings flatten into a turning magic circle
+    const sphere = ease((progress - 0.3) / 0.36);          // and fold up into one sphere
+    const reveal = ease((progress - 0.68) / 0.3);          // the sphere opens into the showreel
+    const free = 1 - magic;
+    state.tilt = (0.48 + (Math.PI / 2 - 0.48) * magic) * (1 - sphere) + 0.3 * sphere;
+    state.lift = Math.cos(state.tilt) * (1 - sphere);
+    state.yaw = Math.sin(clock * 0.09) * 0.5 * free + sphere * (clock * 0.35 + progress * 4);
     for (const ring of rings) {
-      ring.rx = (ring.leanX + ring.ampX * Math.sin(clock * ring.fX + ring.phase)) * free;
+      const sway = (ring.leanX + ring.ampX * Math.sin(clock * ring.fX + ring.phase)) * free;
       ring.rz = (ring.leanZ + ring.ampZ * Math.sin(clock * ring.fZ + ring.phase * 1.3)) * free;
+      if (ring.lat === null) {
+        ring.rx = sway + sphere * Math.PI / 2;
+        ring.ry = sphere * ring.meridian;
+        ring.rr = ring.r + (SPHERE - ring.r) * sphere;
+        ring.yy = 0;
+      } else {
+        ring.rx = sway;
+        ring.ry = 0;
+        ring.rr = ring.r + (SPHERE * Math.cos(ring.lat) - ring.r) * sphere;
+        ring.yy = SPHERE * Math.sin(ring.lat) * sphere;
+      }
     }
-    const zoom = 1 - leave * 0.35;
-    root.style.setProperty('--orbit-fade', String(1 - leave));
-    root.style.setProperty('--orbit-settle', String(settle));
+    textAlpha = 1 - ease((progress - 0.28) / 0.22);
+    const zoom = 1;
+    root.style.setProperty('--orbit-name', String(1 - ease((progress - 0.22) / 0.22)));
+    openInto(reveal);
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    baseAlpha = 1 - leave;
+    baseAlpha = 1 - reveal;
     ctx.globalAlpha = baseAlpha;
     const keepR = R; R = keepR * zoom;
     ctx.textBaseline = 'middle';
     ctx.lineCap = 'round';
 
     for (const ring of rings) {
-      const spin = wrap(ring.phase + clock * ring.speed) * (1 - settle);
+      const spin = ring.phase + clock * ring.speed + ring.dir * progress * 7;   // scrolling winds the circle
       const A = a => a + spin;
       ctx.fillStyle = ink + '.9)'; ctx.strokeStyle = ink + '.85)';
 
@@ -266,18 +285,52 @@ export function createOrbitIntro() {
     ctx.globalAlpha = 1;
   };
 
+  /* ── the sphere opens onto a copy of the showreel that sits exactly where
+        the real one arrives; at the end the copy hands over to the real one ── */
+  let standin = null, standinKey = '';
+  const reel = document.getElementById('reel');
+  const openInto = t => {
+    if (!reel) return;
+    const key = (document.getElementById('showreel-count') || {}).textContent || '';
+    if (t > 0 && (!standin || key !== standinKey)) {
+      if (standin) standin.remove();
+      standin = reel.cloneNode(true);
+      standin.removeAttribute('id');
+      standin.removeAttribute('aria-labelledby');
+      standin.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+      standin.querySelectorAll('[data-slide]').forEach(el => el.removeAttribute('data-slide'));
+      standin.classList.add('orbit-standin');
+      standin.setAttribute('aria-hidden', 'true');
+      standin.inert = true;
+      canvas.before(standin);
+      standinKey = key;
+    }
+    if (!standin) return;
+    if (t <= 0) { standin.remove(); standin = null; return; }   // only in the DOM while it is opening
+    const r0 = R * SPHERE, r1 = Math.hypot(W, H) / 2 + 2;
+    standin.style.clipPath = `circle(${(r0 + (r1 - r0) * t).toFixed(1)}px at ${cx}px ${cy}px)`;
+    standin.style.opacity = String(Math.min(1, t * 4));
+    standin.style.visibility = t > 0 ? 'visible' : 'hidden';
+  };
+
   /* ── loop, only while the intro is on screen ───────────── */
   let raf = 0, visible = true;
-  const loop = now => { readScroll(); draw(now); raf = visible ? requestAnimationFrame(loop) : 0; };
+  let done = false;
+  const loop = now => {
+    readScroll();
+    const end = progress >= 1;
+    if (end !== done) {
+      done = end; root.classList.toggle('is-done', end);
+      if (end && standin) { standin.remove(); standin = null; }   // the real showreel is in place now
+    }
+    if (!end) draw(now);
+    raf = visible ? requestAnimationFrame(loop) : 0;
+  };
   const start = () => { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(root);
   addEventListener('resize', () => { resize(); if (!raf) draw(performance.now()); }, { passive: true });
   if (reduced) addEventListener('scroll', () => { if (!raf) { readScroll(); draw(performance.now()); } }, { passive: true });
   resize();
-  const counts = root.querySelector('[data-orbit-counts]');
-  if (counts) counts.textContent = EN
-    ? `Work ${D.projects.length} · Awards ${D.awards.length} · Experience ${D.experience.length}`
-    : `작업 ${D.projects.length} · 수상 ${D.awards.length} · 경력 ${D.experience.length}`;
   layout();
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { layout(); start(); });
   start();
