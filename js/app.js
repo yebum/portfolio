@@ -83,7 +83,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
   releaseClips = projectDetail.releaseClips;
 
   /* ════════════════════════ ROUTER ════════════════════════ */
-  const SECTIONS = ['top', 'reel', 'selected', 'index', 'about', 'recognition', 'guestbook', 'contact'];
+  const SECTIONS = ['top', 'reel', 'index', 'about', 'recognition', 'guestbook', 'contact'];
   let current = null;          // 'home' | 'detail'
   let homeScroll = 0;          // scroll offset to restore when coming back
   let cameFromHome = false;
@@ -228,10 +228,10 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
     if (current !== 'home') return;
     for (const e of entries) if (e.isIntersecting) {
       const id = e.target.id;
-      setActiveNav(id === 'selected' ? 'index' : id);
+      setActiveNav(id);
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['selected', 'index', 'about', 'recognition', 'guestbook', 'contact'].forEach(id => navIO.observe(document.getElementById(id)));
+  ['index', 'about', 'recognition', 'guestbook', 'contact'].forEach(id => navIO.observe(document.getElementById(id)));
   letterPage.addEventListener('click', e => {
     const a = e.target.closest('[data-letter-jump]');
     if (!a) return;

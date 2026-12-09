@@ -2093,30 +2093,6 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: 
 .deck-count { font-size: 11px; color: var(--mute); }
 .embed--deck .card { aspect-ratio: auto; }
 
-/* ── Selected work (대표작) ───────────────────────────── */
-.selected { padding-top:clamp(70px,8vw,130px); }
-.selected-list { list-style:none; margin:0; padding:0; display:grid; gap:clamp(56px,7vw,110px); }
-.selected-item { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:clamp(24px,3.4vw,60px); align-items:center; }
-.selected-item--flip .selected-media { order:2; }
-.selected-media { display:block; overflow:hidden; border-radius:var(--radius); aspect-ratio:16/10; background:var(--card); }
-.selected-media img { width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease); }
-.selected-media:hover img { transform:scale(1.025); }
-.selected-copy { display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
-.selected-copy h3 { margin:0; font-size:clamp(30px,3.2vw,52px); font-weight:500; letter-spacing:-.05em; line-height:1.05; }
-.selected-tagline { margin:0; font-size:clamp(17px,1.4vw,21px); line-height:1.6; color:var(--ink-2); word-break:keep-all; max-width:30em; }
-.selected-facts { margin:0; display:grid; gap:8px; width:100%; border-top:1px solid var(--line); padding-top:16px; }
-.selected-facts div { display:grid; grid-template-columns:64px 1fr; gap:12px; }
-.selected-facts dt { font-size:12px; padding-top:2px; }
-.selected-facts dd { margin:0; font-size:14px; line-height:1.55; word-break:keep-all; }
-.selected-steps { display:flex; flex-wrap:wrap; gap:8px; }
-.selected-steps a { display:inline-flex; gap:8px; align-items:center; padding:8px 14px; border:1px solid var(--line); border-radius:999px; font-size:13px; transition:background .2s, color .2s; }
-.selected-steps a:hover { background:var(--ink); color:var(--paper); }
-.selected-go { font-size:14px; border-bottom:1px solid currentColor; }
-@media (max-width:900px) {
-  .selected-item { grid-template-columns:1fr; }
-  .selected-item--flip .selected-media { order:0; }
-}
-
 /* ── Making (기획 · 디자인 · 개발) ──────────────────────── */
 .pd-making { padding:clamp(70px,8vw,130px) var(--pad) 0; }
 .making-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:20px clamp(24px,4vw,70px); padding:20px 0 clamp(30px,4vw,56px); border-bottom:1px solid var(--line); }
@@ -2180,5 +2156,3 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: 
 @media (max-width:900px) { .letter-skill { grid-template-columns:1fr; } }
 .intro-after-copy a + a { margin-left:18px; }
 @media (min-width:901px) { .making-step-body--solo { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
-.selected { padding-top:0; }
-.selected .sec-head { grid-template-columns:1fr; padding-top:clamp(48px,6vw,96px); }
