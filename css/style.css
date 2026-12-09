@@ -2178,3 +2178,102 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: 
   .intro .showreel-timeline button strong { display:none; }
   .intro .showreel-timeline button span { display:block; font-size:10px; }
 }
+
+/* ════════ Type scale — one set of sizes and weights for every page ════════
+   Weights: 400 body, 500 headings, 600 emphasis.                          */
+:root {
+  --fs-title: clamp(30px, 2.8vw, 42px);   /* page titles */
+  --fs-h2: clamp(22px, 1.9vw, 28px);      /* section titles */
+  --fs-h3: clamp(18px, 1.4vw, 20px);      /* block titles */
+  --fs-h4: 16px;                          /* card titles */
+  --fs-lead: clamp(16px, 1.2vw, 18px);    /* intro paragraphs */
+  --fs-body: 15px;
+  --fs-small: 13px;
+}
+strong, b { font-weight: 600; }
+
+/* page titles */
+.display, .pd-hero .display,
+.process-page .process-hero h1, .letter-hero h1, .h2.h2--xl {
+  font-size: var(--fs-title); font-weight: 500; line-height: 1.2; letter-spacing: -.045em;
+}
+.pd-hero .display { line-height: 1.1; }
+/* section titles */
+.h2, .making-head h2, .pd-retro-title, .artist-head h2, .letter-end h2,
+.process-page .process-section-head h2, .inquiry-head h2 {
+  font-size: var(--fs-h2); font-weight: 500; line-height: 1.3; letter-spacing: -.035em;
+}
+/* block titles */
+.cs-head h3, .pd-sec h3, .m-head h3, .making-step-head h3, .letter-skill-head h2,
+.process-page .process-project-head h3, .process-page .process-split h3, .process-page .process-rules-head h3,
+.rec-col-head h3, .next-card-title {
+  font-size: var(--fs-h3); font-weight: 500; line-height: 1.35; letter-spacing: -.03em;
+}
+/* card titles */
+.process-page .process-skills h3, .process-page .process-steps h3,
+.process-page .process-rules h4, .process-page .process-role-grid h4, .process-page .process-log h4,
+.pd-retro-list h3, .artist-tab-name, .row-title {
+  font-size: var(--fs-h4); font-weight: 500; letter-spacing: -.02em;
+}
+/* intro paragraphs */
+.pd-lead, .letter-hero p, .process-page .process-hero p, .sec-sub, .pd-ctx, .cs-card p, .cs-sum,
+.process-page .process-case-intro, .process-page .process-project-head p {
+  font-size: var(--fs-lead); line-height: 1.65; letter-spacing: -.025em;
+}
+.cs-card p, .cs-sum { font-weight: 400; }
+.pd-lead { line-height: 1.6; }
+/* body */
+.cs-text > p, .pd-sec p, .pd-retro-list p, .artist-note, .making-text p, .letter-skill-body p,
+.process-page .process-skills p, .process-page .process-steps p, .process-page .process-rules p,
+.process-page .process-role-grid p, .process-page .process-split ul, .process-page .process-log p, .letter-end p {
+  font-size: var(--fs-body); line-height: 1.8; letter-spacing: -.015em;
+}
+.process-page .process-section-head > p, .process-page .process-rules-head p, .cs-points b, .cs-points span,
+.making-ai, .making-table, .letter-proof a { font-size: 14px; }
+@media (max-width: 760px) {
+  .display, .pd-hero .display, .process-page .process-hero h1, .letter-hero h1, .h2.h2--xl { font-size: 30px; }
+  .process-page .process-project-head h3 { font-size: 20px; }
+}
+
+/* ════════ Recognition: awards and experience side by side, compact ════════ */
+.rec-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); margin: 0 var(--inset); align-items: start; }
+.rec-col-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+.rec-col-head h3 { margin: 0; }
+.rec-grid .award-list, .rec-grid .cv-list { margin: 0; padding: 0; list-style: none; border-bottom: 0; }
+.rec-grid .cv { padding: 0; }
+.rec-grid .award-year, .rec-grid .cv-year {
+  display: block; margin: 0; padding: 14px 0 6px; border: 0; color: var(--ink); font-size: 11px; letter-spacing: .08em;
+}
+.rec-grid .award-year:not(:first-child) { margin-top: 0; }
+.rec-grid .award-row {
+  display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 2px 16px; align-items: baseline;
+  min-height: 0; padding: 9px 0; border-top: 1px solid var(--line);
+}
+.rec-grid .award-date { grid-row: auto; padding: 0; font-size: 11px; }
+.rec-grid .award-main { grid-row: auto; display: block; min-width: 0; }
+.award-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.rec-grid .award-project { font-size: 15px; font-weight: 500; letter-spacing: -.02em; line-height: 1.45; }
+a.award-project:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rec-grid .award-prize { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.rec-grid .award-title { display: block; margin-top: 1px; color: var(--mute); font-size: 13px; line-height: 1.5; letter-spacing: -.015em; }
+.award-source { font-size: 12px; color: var(--mute); white-space: nowrap; }
+a.award-source:hover { color: var(--ink); }
+.rec-grid .cv-row {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 2px 16px; align-items: baseline;
+  padding: 9px 0; border-top: 1px solid var(--line);
+}
+.rec-grid .cv-row .mono { font-size: 11px; white-space: nowrap; }
+.rec-grid .cv-name { font-size: 14px; letter-spacing: -.02em; line-height: 1.5; }
+.rec-grid .cv-sub { display: block; grid-column: auto; color: var(--mute); font-size: 13px; line-height: 1.5; }
+@media (max-width: 900px) {
+  .rec-grid { grid-template-columns: 1fr; }
+}
+.making-text .making-ai { font-size: 14px; }
+.recognition .sec-head { padding-top: clamp(40px, 5vw, 80px); padding-bottom: clamp(24px, 3vw, 44px); }
+.rec-grid .award-row { padding: 7px 0; }
+.rec-grid .award-title { line-height: 1.4; }
+.rec-grid .cv-row { padding: 7px 0; }
+.rec-grid .cv-main { display: block; line-height: 1.45; }
+.rec-grid .cv-name, .rec-grid .cv-sub { display: inline; }
+.rec-grid .cv-sub { margin-left: 8px; }
+@media (max-width: 760px) { .rec-grid .cv-row { grid-template-columns: 76px minmax(0, 1fr); gap: 2px 10px; } }
