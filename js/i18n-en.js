@@ -395,7 +395,7 @@
     '#work-empty': 'No projects found in this discipline.',
     '.index-head span:nth-child(3)': 'Discipline',
     '.about-labels .dim': 'Yebum Ko',
-    '#about-h': 'I turn signals into images you can move.',
+    '#about-h': 'I bring technology and art together to design for people.',
     '.about-body .sec-sub': 'I studied telecommunications engineering before moving into digital media design. I work with gestures, sound and brainwave data to make visuals that respond to people, then test them on the screens and in the spaces where they will be shown.',
     '.recognition .sec-head .sec-sub': 'Awards, selections and activities. Each award links to its project and to supporting material where available.',
     '.legend-label': 'Awarded / selected',

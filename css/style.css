@@ -2277,3 +2277,7 @@ a.award-source:hover { color: var(--ink); }
 .rec-grid .cv-name, .rec-grid .cv-sub { display: inline; }
 .rec-grid .cv-sub { margin-left: 8px; }
 @media (max-width: 760px) { .rec-grid .cv-row { grid-template-columns: 76px minmax(0, 1fr); gap: 2px 10px; } }
+/* awards: competition name leads, project name follows */
+.rec-grid .award-title { display: inline; margin: 0; color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1.45; letter-spacing: -.02em; }
+.rec-grid .award-project { display: inline-block; margin-top: 2px; color: var(--mute); font-size: 13px; font-weight: 400; line-height: 1.4; letter-spacing: -.015em; }
+.rec-grid a.award-project:hover { color: var(--ink); text-decoration: none; }
