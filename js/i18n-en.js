@@ -396,7 +396,7 @@
     '.index-head span:nth-child(3)': 'Discipline',
     '.about-labels .dim': 'Yebum Ko',
     '#about-h': 'I bring technology and art together to design for people.',
-    '.about-body .sec-sub': 'I studied telecommunications engineering before moving into digital media design. I work with gestures, sound and brainwave data to make visuals that respond to people, then test them on the screens and in the spaces where they will be shown.',
+    '.about-body .sec-sub': 'I am drawn to interactions that pull people in, making them step closer, reach out and stay. I make screens and spaces respond to the signals people give off, from gestures and sound to brainwaves, and keep extending that work where technology and art meet. I test every piece on the screens and in the spaces where it will be shown.',
     '.recognition .sec-head .sec-sub': 'Awards, selections and activities. Each award links to its project and to supporting material where available.',
     '.legend-label': 'Awarded / selected',
     '#gb-h': 'Leave a note.',
