@@ -2145,8 +2145,7 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: 
 .intro-after-copy a + a { margin-left:18px; }
 @media (min-width:901px) { .making-step-body--solo { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
 
-/* Opening gallery: a small colour window follows the visitor's input. */
-.intro .showreel-stage { --mx:.5; --my:.5; }
+/* Opening gallery: artwork is shown in its original colour from the start. */
 .intro .showreel-slide img,
 .intro .showreel-slide.is-active img,
 .intro .showreel-stage:hover .showreel-slide.is-active img,
@@ -2154,18 +2153,6 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: 
   filter:none;
   translate:none;
   animation:none;
-}
-.showreel-veil {
-  position:absolute;
-  inset:0;
-  z-index:1;
-  pointer-events:none;
-  backdrop-filter:grayscale(1) contrast(1.08);
-  -webkit-backdrop-filter:grayscale(1) contrast(1.08);
-}
-.showreel-stage.is-pointing .showreel-veil {
-  mask-image:radial-gradient(circle 220px at calc(var(--mx) * 100%) calc(var(--my) * 100%),transparent 0 35%,#000 100%);
-  -webkit-mask-image:radial-gradient(circle 220px at calc(var(--mx) * 100%) calc(var(--my) * 100%),transparent 0 35%,#000 100%);
 }
 .intro .showreel-slide::before,
 .intro .showreel-slide::after { z-index:2; }
@@ -2183,29 +2170,8 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: 
 .intro .showreel-timeline button span { font-size:9px; }
 .intro .showreel-timeline button strong { max-width:100%; font-size:10px; }
 .intro .showreel-timeline button.is-active::before { animation:none; transform:scaleX(1); }
-.showreel-hint {
-  left:clamp(24px,3vw,52px);
-  right:auto;
-  bottom:clamp(32px,3vw,52px);
-  color:rgba(255,255,255,.78);
-}
-.showreel-hint span + span { display:none; }
-@media (hover:none), (pointer:coarse) {
-  .intro .showreel-slide img { filter:none; }
-  .showreel-hint { display:block; }
-  .showreel-hint span:first-child { display:none; }
-  .showreel-hint span + span { display:inline; }
-}
 @media (max-width:560px) {
-  .showreel-stage.is-pointing .showreel-veil {
-    mask-image:radial-gradient(circle 140px at calc(var(--mx) * 100%) calc(var(--my) * 100%),transparent 0 35%,#000 100%);
-    -webkit-mask-image:radial-gradient(circle 140px at calc(var(--mx) * 100%) calc(var(--my) * 100%),transparent 0 35%,#000 100%);
-  }
   .intro .showreel-timeline button { height:44px; }
   .intro .showreel-timeline button strong { display:none; }
   .intro .showreel-timeline button span { display:block; font-size:10px; }
-  .showreel-hint { display:block; left:20px; bottom:145px; font-size:9px; }
-}
-@media (prefers-reduced-motion:reduce) {
-  .showreel-veil { transition:none; }
 }
