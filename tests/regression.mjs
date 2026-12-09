@@ -142,13 +142,11 @@ try {
     assert.deepEqual(await page.locator('#awards .award-year').allTextContents(), ['2026', '2025'], 'awards are separated by year');
     assert.equal(await page.locator('#awards').evaluate(el => el.tagName), 'OL', 'awards have list semantics');
     assert.equal(await page.locator('#education').count(), 0, 'education is removed from the site');
-    assert.equal(await page.locator('#about #experience li').count(), 21, 'experience appears directly below the about section');
-    assert.equal(await page.locator('#experience li:visible').count(), 12, 'twelve recent experiences are visible before expansion');
-    assert.ok((await page.locator('#experience').boundingBox()).width > 900, 'experience uses the full desktop content width');
-    await page.locator('#exp-more').click();
-    assert.equal(await page.locator('#experience li:visible').count(), 21, 'the full experience list can be opened');
-    assert.deepEqual(await page.locator('#experience .cv-year:visible').allTextContents(), ['2026', '2025'], 'experience is separated by year');
-    await page.locator('#exp-more').click();
+    assert.equal(await page.locator('#recognition #experience .cv-row').count(), 21, 'experience sits beside the awards in the recognition section');
+    assert.equal(await page.locator('#experience .cv-row:visible').count(), 21, 'every experience is visible without expanding');
+    assert.deepEqual(await page.locator('#experience .cv-year').allTextContents(), ['2026', '2025'], 'experience is separated by year');
+    const recBox = await page.locator('#recognition .rec-grid').boundingBox();
+    assert.ok(recBox.height < 1100, `awards and experience fit in a compact block (${Math.round(recBox.height)}px)`);
     const flatDepthRecognition = page.locator('#awards .award-row').filter({ has: page.locator('.award-project', { hasText: 'Flat Depth' }) });
     assert.equal(await flatDepthRecognition.count(), 1, 'Flat Depth selection appears in recognition');
     assert.match(await flatDepthRecognition.locator('.award-prize').textContent(), language ? /Selected work/ : /선정작/);
