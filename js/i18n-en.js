@@ -397,7 +397,7 @@
     '.about-labels .dim': 'Yebum Ko',
     '#about-h': 'I turn signals into images you can move.',
     '.about-body .sec-sub': 'I studied telecommunications engineering before moving into digital media design. I work with gestures, sound and brainwave data to make visuals that respond to people, then test them on the screens and in the spaces where they will be shown.',
-    '.recognition .sec-head .sec-sub': 'Awards and selections from art festivals, advertising competitions, hackathons and startup projects. Each entry links to the work and supporting material.',
+    '.recognition .sec-head .sec-sub': 'Awards and selections for the work shown here, with links to each project and available supporting material.',
     '.legend-label': 'Awarded / selected',
     '#gb-h': 'Leave a note.',
     '.gb-head .sec-sub': 'Share a thought after browsing the portfolio.',
