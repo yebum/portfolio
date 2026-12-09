@@ -16,7 +16,7 @@
   const form = $('#gb-form'), message = $('#gb-message'), name = $('#gb-name');
   const wall = $('#gb-wall'), more = $('#gb-more'), submit = $('#gb-submit');
   const status = (text, kind = '') => { $('#gb-status').textContent = text; $('#gb-status').dataset.kind = kind; };
-  const PAGE = 9;
+  const PAGE = 5;
   let notes = [], shown = PAGE, total = null, user, api, ref, unsubscribe = null, submitting = false;
   const dateFormat = new Intl.DateTimeFormat(english ? 'en-US' : 'ko-KR', {year:'numeric',month:'2-digit',day:'2-digit'});
   const count = () => { $('#gb-count').textContent = `${message.value.length} / 200`; };
