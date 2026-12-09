@@ -10,8 +10,8 @@ export function createRecognition({ D, t, $, $$, esc, pad2, externalUrl, TOTAL }
       return `${divider}<li class="award-row">
         <span class="award-date mono dim">${esc(a.year)}</span>
         <span class="award-main">
-          <span class="award-line">${a.id ? `<a class="award-project" href="#/work/${esc(a.id)}" aria-label="${esc(a.project)} ${t('프로젝트 보기', 'project')}">${esc(a.project)}</a>` : `<strong class="award-project">${esc(a.project)}</strong>`}<span class="award-prize">${esc(a.prize)}</span></span>
-          <span class="award-title">${esc(a.title)}</span>
+          <span class="award-line"><strong class="award-title">${esc(a.title)}</strong><span class="award-prize">${esc(a.prize)}</span></span>
+          ${a.id ? `<a class="award-project" href="#/work/${esc(a.id)}" aria-label="${esc(a.project)} ${t('프로젝트 보기', 'project')}">${esc(a.project)} ↗</a>` : `<span class="award-project">${esc(a.project)}</span>`}
         </span>
         ${source ? `<a class="award-source" href="${esc(source)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(a.title)} ${t('관련 자료', 'Related materials')}: ${esc(a.sourceLabel)}">${t('자료', 'Source')} ↗</a>` : '<span class="award-source" aria-hidden="true"></span>'}
       </li>`;
