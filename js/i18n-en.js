@@ -64,11 +64,11 @@
       ],
     },
     XMF2026: P(
-      'XMF 2026 — Korean artist stage visuals', 'XMF FESTIVAL · stage visual previews',
+      'XMF 2026 — Korean artist stage visuals', 'XMF FESTIVAL · live stage visuals',
       'At XMF 2026 I led the stage visuals for five Korean acts — Younha, LUCY, HI-FI UN!CORN, HRTZWAV and THE FIX — and produced sound-interactive visuals for each song. The work is organised by artist, with on-site footage, stage-preview mock-ups and audio-reactive videos.',
       ['Five acts, a different screen for every song', 'The festival brought together five artists with different genres and moods. Each song needed its own colour and imagery, and every scene had to read clearly on a wide LED stage and from the audience.'],
       ['A visual direction per artist, driven by sound', 'I set a visual direction for each artist first, then built song-specific scenes as audio-reactive visuals in TouchDesigner and checked them in stage previews showing the full stage and individual screens.'],
-      ['Five stages, recorded live and in preview', 'Choose an artist below to see on-site footage stacked over the stage-preview mock-up (live on top, preview below), along with the audio-reactive videos.'],
+      ['Five artists on stage', 'Choose an artist below to watch footage from the show and see the screen studies made for each song.'],
       'Visual lead for Korean artists · sound-interactive visual production'
     ),
     MATMI: P(
@@ -396,9 +396,9 @@
     '#work-empty': 'No projects found in this discipline.',
     '.index-head span:nth-child(3)': 'Discipline',
     '.about-labels .dim': 'Yebum Ko',
-    '#about-h': 'Every project has a language of its own.',
-    '.about-body .sec-sub': 'I create at the intersection of art and technology. My background in telecommunications engineering shapes how I work with signals, systems and interaction; digital media design gives those ideas a visual language. I develop live visuals, immersive experiences and digital services, from the first concept to a working prototype.',
-    '.recognition .sec-head .sec-sub': 'Awards and selected work from art festivals, advertising, hackathons, startup competitions and digital-art projects, with links to the related work and public sources.',
+    '#about-h': 'I turn signals into images you can move.',
+    '.about-body .sec-sub': 'I studied telecommunications engineering before moving into digital media design. I work with gestures, sound and brainwave data to make visuals that respond to people, then test them on the screens and in the spaces where they will be shown.',
+    '.recognition .sec-head .sec-sub': 'Awards and selections from art festivals, advertising competitions, hackathons and startup projects. Each entry links to the work and supporting material.',
     '.legend-label': 'Awarded / selected',
     '#gb-h': 'Leave a note.',
     '.gb-head .sec-sub': 'Share a thought after browsing the portfolio.',
@@ -422,7 +422,7 @@
     '#inquiry-form label:nth-of-type(9) span': 'Reference file (optional, one PNG/JPG/PDF, up to 10 MB)',
     '#copy-inquiry': 'Copy details',
     '#inquiry-submit': 'Send inquiry ↗',
-    '.footer-line': 'Made by hand, between art and technology.',
+    '.footer-line': 'Yebum Ko · interactive content and media art.',
     '.to-top': 'Back to top ↑',
     '[data-close]': 'Close',
   };
