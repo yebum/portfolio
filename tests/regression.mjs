@@ -49,16 +49,14 @@ try {
   await page.unroute('**/js/app.js*');
   assert.equal(await page.locator('#nav').evaluate(el => getComputedStyle(el).opacity), '1', 'header stays visible after initialization');
   assert.ok(await page.locator('.showreel-stage').evaluate(el => el.getBoundingClientRect().top < innerHeight / 3), 'reel is the first screen');
+  assert.equal(await page.locator('.showreel-veil, .showreel-slogan, .showreel-hint').count(), 0, 'cover has no reveal overlay or decorative instructions');
+  assert.equal(await page.locator('.showreel-slide.is-active img').first().evaluate(el => getComputedStyle(el).filter), 'none', 'first artwork starts in colour');
   const stageBox = await page.locator('.showreel-stage').boundingBox();
   await page.mouse.move(stageBox.x + stageBox.width * .75, stageBox.y + stageBox.height * .3);
-  await page.waitForFunction(() => document.querySelector('.showreel-stage').classList.contains('is-pointing'));
-  assert.equal(await page.locator('.showreel-stage').evaluate(el => el.style.getPropertyValue('--mx')), '0.750', 'pointer moves the colour reveal');
-  assert.match(await page.locator('.showreel-slide.is-active .showreel-veil').evaluate(el => getComputedStyle(el).maskImage), /radial-gradient/, 'colour reveal follows the pointer');
-  await page.mouse.down();
-  await page.mouse.move(stageBox.x + stageBox.width * .35, stageBox.y + stageBox.height * .3, { steps: 6 });
-  await page.mouse.up();
-  assert.equal(await page.locator('#showreel-count').textContent(), '01 / 05', 'dragging explores the image without switching projects');
-  assert.equal(await page.evaluate(() => location.hash.includes('/work/')), false, 'dragging does not open a project');
+  assert.equal(await page.locator('#showreel-count').textContent(), '01 / 05', 'moving over the image does not change projects');
+  await page.locator('[data-slide="1"]').hover();
+  await page.waitForFunction(() => document.querySelector('#showreel-count').textContent === '02 / 05');
+  assert.equal(await page.locator('.showreel-slide.is-active img').first().evaluate(el => getComputedStyle(el).filter), 'none', 'selected artwork also stays in colour');
   await page.mouse.move(stageBox.x + stageBox.width * .5, stageBox.y - 40);
   await page.waitForTimeout(700);
   for (const viewport of [{width:1440,height:1000},{width:768,height:1024},{width:375,height:812}]) {
@@ -117,8 +115,8 @@ try {
     assert.equal(await page.locator('#index-list [data-reveal]').last().evaluate(el => el.classList.contains('in')), false, 'offscreen cards wait for scrolling');
     assert.equal(await page.locator('.ascii-background, .ascii-toggle').count(), 0, 'ASCII logo background is removed');
     if (process.env.UI_SCREENSHOT_DIR) await page.screenshot({ path: resolve(process.env.UI_SCREENSHOT_DIR, language ? 'reel-en.png' : 'reel-ko.png') });
-    assert.equal(await page.locator('.showreel-slogan').count(), 1, 'reel presents the slogan');
-    assert.ok((await page.locator('.showreel-slogan-line').textContent()).includes(language ? 'connecting art and technology' : '기술과 예술을 연결'), 'slogan is translated');
+    assert.equal(await page.locator('#intro-title').textContent(), 'Yebum Ko Portfolio', 'reel keeps a screen-reader heading');
+    assert.equal(await page.locator('.showreel-slogan, .showreel-hint').count(), 0, 'reel has no overlaid slogan or instruction');
     assert.equal(await page.locator('#landing').count(), 0, 'separate intro screen is removed');
     assert.equal(await page.locator('#home h1').count(), 1, 'home keeps a single page heading');
     if (language) {
@@ -393,17 +391,9 @@ try {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.waitForTimeout(100);
   assert.equal(await page.locator('.showreel-timeline button.is-active').evaluate(el => getComputedStyle(el, '::before').animationName), 'none', 'reel navigation is not an autoplay timer');
-  const revealGestureCanceledClick = await page.evaluate(() => {
-    const stage = document.querySelector('.showreel-stage');
-    const point = (type, x) => stage.dispatchEvent(new PointerEvent(type, { bubbles:true, pointerType:'touch', pointerId:1, clientX:x, clientY:300 }));
-    point('pointerdown', 300);
-    point('pointermove', 180);
-    point('pointerup', 180);
-    return !document.querySelector('.showreel-slide.is-active').dispatchEvent(new MouseEvent('click', { bubbles:true, cancelable:true }));
-  });
-  assert.equal(await page.locator('#showreel-count').textContent(), '01 / 05', 'touch movement reveals colour without switching projects');
-  assert.match(await page.locator('.showreel-slide.is-active .showreel-veil').evaluate(el => getComputedStyle(el).maskImage), /radial-gradient/, 'touch movement opens the colour window');
-  assert.equal(revealGestureCanceledClick, true, 'a reveal gesture does not accidentally open a project');
+  await page.locator('[data-slide="1"]').dispatchEvent('click');
+  await page.waitForFunction(() => document.querySelector('#showreel-count').textContent === '02 / 05');
+  assert.equal(await page.locator('.showreel-slide.is-active img').first().evaluate(el => getComputedStyle(el).filter), 'none', 'touch navigation keeps the artwork in colour');
   await page.locator('[data-filter]').nth(1).evaluate(button => button.click());
   assert.equal(await page.locator('#index-list').evaluate(list => list.getAnimations({ subtree: true }).length), 0, 'reduced motion disables filter animation');
   await page.goto(base + '/#/work/FEELD');
