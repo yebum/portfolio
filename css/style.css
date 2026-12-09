@@ -2281,3 +2281,25 @@ a.award-source:hover { color: var(--ink); }
 .rec-grid .award-title { display: inline; margin: 0; color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1.45; letter-spacing: -.02em; }
 .rec-grid .award-project { display: inline-block; margin-top: 2px; color: var(--mute); font-size: 13px; font-weight: 400; line-height: 1.4; letter-spacing: -.015em; }
 .rec-grid a.award-project:hover { color: var(--ink); text-decoration: none; }
+
+/* ════════ Orbit intro — timeline rings before the showreel ════════ */
+.orbit { position: relative; height: 230vh; height: 230svh; --orbit-fade: 1; --orbit-settle: 0; }
+.orbit-stick { position: sticky; top: var(--nav-h, 72px); height: calc(100vh - var(--nav-h, 72px)); height: calc(100svh - var(--nav-h, 72px)); overflow: hidden; }
+.orbit-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.orbit-center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; justify-items: center; gap: 8px; text-align: center; pointer-events: none;
+  opacity: calc((.35 + var(--orbit-settle) * .65) * var(--orbit-fade));
+}
+.orbit-center .mono { font-size: 11px; letter-spacing: .1em; color: var(--mute); text-transform: uppercase; }
+.orbit-center strong { font-size: var(--fs-title); font-weight: 500; letter-spacing: -.045em; line-height: 1.1; }
+.orbit-hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); font-size: 10px; letter-spacing: .14em; color: var(--mute); text-transform: uppercase; opacity: calc((1 - var(--orbit-settle)) * var(--orbit-fade)); }
+@media (prefers-reduced-motion: reduce) { .orbit { height: 170vh; height: 170svh; } }
+/* slimmer header: four links on the right */
+@media (min-width: 821px) {
+  .nav-links { justify-content: flex-end; gap: clamp(26px, 3vw, 52px); }
+}
+/* the showreel rises over the dial while it settles */
+.orbit { margin-bottom: -39vh; margin-bottom: -39svh; }
+.orbit + .intro { position: relative; z-index: 1; background: var(--paper); }
+@media (prefers-reduced-motion: reduce) { .orbit { margin-bottom: -20vh; } }

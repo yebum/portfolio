@@ -1,6 +1,7 @@
 import { createWorkIndex } from './components/work-index.js?v=thumbs-16x9-20261128';
 import { createScrollReveal } from './components/scroll-reveal.js';
 import { createRecognition } from './components/recognition.js?v=awards-20261209';
+import { createOrbitIntro } from './components/orbit-intro.js?v=orbit-20261209';
 import { createProjectDetail } from './components/project-detail.js?v=no-download-20261204';
 
 /* ════════════════════════════════════════════════════════════
@@ -54,6 +55,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
   const letterPage = $('#letter');
 
   /* ── reveal on scroll ─────────────────────────────── */
+  createOrbitIntro();
   const reveals = createScrollReveal();
   let releaseClips = () => {};
   const clearDetail = () => {

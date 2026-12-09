@@ -48,7 +48,12 @@ try {
   await page.waitForLoadState('load');
   await page.unroute('**/js/app.js*');
   assert.equal(await page.locator('#nav').evaluate(el => getComputedStyle(el).opacity), '1', 'header stays visible after initialization');
-  assert.ok(await page.locator('.showreel-stage').evaluate(el => el.getBoundingClientRect().top < innerHeight / 3), 'reel is the first screen');
+  assert.ok(await page.locator('#orbit .orbit-stick').evaluate(el => { const r = el.getBoundingClientRect(); return r.top < 120 && Math.abs(r.bottom - innerHeight) <= 2; }), 'timeline orbit is the first screen');
+  assert.ok(await page.locator('#orbit canvas').evaluate(c => c.width > 0 && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0)), 'orbit draws the timeline');
+  assert.equal(await page.locator('#nav-links a').count(), 4, 'header keeps four links');
+  await page.locator('#showreel').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await page.waitForTimeout(200);
+  assert.ok(await page.locator('.showreel-stage').evaluate(el => el.getBoundingClientRect().top < innerHeight / 3), 'scrolling on reaches the reel');
   assert.equal(await page.locator('.showreel-veil, .showreel-slogan, .showreel-hint').count(), 0, 'cover has no reveal overlay or decorative instructions');
   assert.equal(await page.locator('.showreel-slide.is-active img').first().evaluate(el => getComputedStyle(el).filter), 'none', 'first artwork starts in colour');
   const stageBox = await page.locator('.showreel-stage').boundingBox();
