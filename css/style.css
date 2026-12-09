@@ -2180,3 +2180,5 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: 
 @media (max-width:900px) { .letter-skill { grid-template-columns:1fr; } }
 .intro-after-copy a + a { margin-left:18px; }
 @media (min-width:901px) { .making-step-body--solo { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+.selected { padding-top:0; }
+.selected .sec-head { grid-template-columns:1fr; padding-top:clamp(48px,6vw,96px); }
