@@ -1,55 +1,49 @@
-/* Full-screen portfolio reel with direct scene navigation. */
+/* A quiet, pointer-driven reveal for the opening work gallery. */
 (() => {
   'use strict';
   const reel = document.querySelector('.showreel');
   if (!reel) return;
 
+  const stage = reel.querySelector('.showreel-stage');
   const slides = [...reel.querySelectorAll('.showreel-slide')];
-  const timeline = reel.querySelector('.showreel-timeline');
-  const marks = [...timeline.querySelectorAll('button[data-slide]')];
+  const marks = [...reel.querySelectorAll('.showreel-timeline button[data-slide]')];
   const count = reel.querySelector('#showreel-count');
   const nowTitle = reel.querySelector('#showreel-now-title');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const images = slides.map(slide => [...slide.querySelectorAll('img')]);
   const titles = slides.map(slide => slide.querySelector('.showreel-caption strong').textContent);
-  const duration = 6000;
-  let index = 0;
-  let requestedIndex = 0;
-  let timer = 0;
-  let visible = !reel.closest('[hidden]') && reel.getBoundingClientRect().top < innerHeight;
-  let focused = false;
-  let request = 0;
   const loads = new WeakMap();
-  const load = i => {
-    return Promise.all(images[i].map(img => {
-      if (!loads.has(img)) {
-        img.loading = 'eager';
-        if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; }
-        if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
-        loads.set(img, img.decode().catch(() => {}));
-      }
-      return loads.get(img);
-    }));
-  };
+  let index = 0;
+  let request = 0;
+  let suppressClick = false;
+  let pointerStart = null;
 
-  const schedule = () => {
-    clearTimeout(timer);
-    const playing = !motion.matches && visible && !document.hidden && !focused;
-    timeline.classList.toggle('is-paused', !playing);
-    if (!playing) return;
-    timer = setTimeout(() => {
-      show((index + 1) % slides.length);
-    }, duration);
-  };
+  // A backdrop veil keeps the original image single-loaded. Moving the hole
+  // exposes its colour while the rest of the frame stays monochrome.
+  slides.forEach(slide => {
+    const veil = document.createElement('span');
+    veil.className = 'showreel-veil';
+    veil.setAttribute('aria-hidden', 'true');
+    slide.insertBefore(veil, slide.querySelector('.showreel-caption'));
+  });
+
+  const load = i => Promise.all(images[i].map(img => {
+    if (!loads.has(img)) {
+      img.loading = 'eager';
+      if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; }
+      if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+      loads.set(img, img.decode().catch(() => {}));
+    }
+    return loads.get(img);
+  }));
 
   const show = async next => {
-    clearTimeout(timer);
     const ticket = ++request;
     const target = (next + slides.length) % slides.length;
-    requestedIndex = target;
     await load(target);
     if (ticket !== request) return;
     index = target;
+    stage.classList.remove('is-pointing');
     slides.forEach((slide, i) => {
       const active = i === index;
       slide.classList.toggle('is-active', active);
@@ -57,24 +51,17 @@
       slide.tabIndex = active ? 0 : -1;
     });
     marks.forEach((mark, i) => {
-      mark.classList.remove('is-active');
-      mark.classList.toggle('is-past', i < index);
+      mark.classList.toggle('is-active', i === index);
       mark.setAttribute('aria-pressed', String(i === index));
     });
-    // Restart the progress line even when the current scene is chosen again.
-    void timeline.offsetWidth;
-    marks[index].classList.add('is-active');
     count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     nowTitle.textContent = titles[index];
-    if (!motion.matches && visible && !document.hidden) load((index + 1) % slides.length);
-    schedule();
+    load((index + 1) % slides.length);
   };
 
   marks.forEach((mark, i) => {
-    mark.dataset.title = titles[i];
-    mark.addEventListener('click', () => {
-      if (requestedIndex !== i) show(i);
-    });
+    mark.addEventListener('click', () => show(i));
+    mark.addEventListener('pointerenter', () => { if (fine.matches) show(i); });
     mark.addEventListener('keydown', event => {
       if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
       event.preventDefault();
@@ -83,99 +70,58 @@
       show(next);
     });
   });
-  reel.addEventListener('focusin', () => { focused = true; schedule(); });
-  reel.addEventListener('focusout', event => {
-    if (!reel.contains(event.relatedTarget)) { focused = false; schedule(); }
-  });
-  let touchStart = null, suppressClick = false;
-  const stage = reel.querySelector('.showreel-stage');
-  stage.addEventListener('touchstart', event => {
-    suppressClick = false;
-    const touch = event.touches[0];
-    touchStart = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
-  }, { passive: true });
-  stage.addEventListener('touchend', event => {
-    if (!touchStart) return;
-    const touch = event.changedTouches[0];
-    const dx = touch.clientX - touchStart.x, dy = touch.clientY - touchStart.y;
-    touchStart = null;
-    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    suppressClick = true;
-    show(requestedIndex + (dx < 0 ? 1 : -1));
-  }, { passive: true });
-  stage.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
-  stage.addEventListener('click', event => {
-    if (suppressClick) { event.preventDefault(); event.stopPropagation(); suppressClick = false; }
-  }, true);
-  /* Pointer response: light and parallax follow the pointer, a cursor ring
-     follows with easing, and a horizontal mouse drag changes the scene. */
-  const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  const cursor = stage.querySelector('.showreel-cursor');
-  const cursorLabel = stage.querySelector('.showreel-cursor-label');
-  const controls = reel.querySelector('.showreel-controls');
-  let tx = 0, ty = 0, cx = 0, cy = 0, ease = 0, drag = null;
-  const follow = () => {
-    ease = 0;
-    const k = motion.matches ? 1 : .22;
-    cx += (tx - cx) * k; cy += (ty - cy) * k;
-    cursor.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
-    if (Math.abs(tx - cx) > .3 || Math.abs(ty - cy) > .3) ease = requestAnimationFrame(follow);
-  };
-  const point = event => {
-    const box = stage.getBoundingClientRect();
-    tx = event.clientX - box.left; ty = event.clientY - box.top;
-    if (!stage.classList.contains('is-pointing')) { cx = tx; cy = ty; }
-    stage.classList.add('is-pointing');
-    stage.classList.toggle('on-controls', !!event.target.closest('.showreel-controls'));
-    if (!motion.matches) {
-      stage.style.setProperty('--mx', (tx / box.width).toFixed(3));
-      stage.style.setProperty('--my', (ty / box.height).toFixed(3));
-    }
-    if (!ease) ease = requestAnimationFrame(follow);
-  };
-  stage.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !fine.matches) return;
-    point(event);
-    if (drag && Math.abs(event.clientX - drag.x) > 8) {
-      drag.moved = true;
-      stage.classList.add('is-dragging');
-      cursorLabel.textContent = '← DRAG →';
-    }
-  }, { passive: true });
-  stage.addEventListener('pointerleave', () => {
-    stage.classList.remove('is-pointing', 'is-dragging', 'on-controls');
-    stage.style.setProperty('--mx', .5); stage.style.setProperty('--my', .5);
-    drag = null; cursorLabel.textContent = 'VIEW ↗';
-  });
-  stage.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' || event.button !== 0 || controls.contains(event.target)) return;
-    drag = { x: event.clientX, moved: false };
-  });
-  stage.addEventListener('pointerup', event => {
-    if (!drag) return;
-    const dx = event.clientX - drag.x, moved = drag.moved;
-    drag = null;
-    stage.classList.remove('is-dragging');
-    cursorLabel.textContent = 'VIEW ↗';
-    if (!moved) return;
-    suppressClick = true;
-    if (Math.abs(dx) >= 60) show(requestedIndex + (dx < 0 ? 1 : -1));
-  });
-  stage.addEventListener('dragstart', event => event.preventDefault());
+
   slides.forEach(slide => slide.addEventListener('keydown', event => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
     event.preventDefault();
-    show(requestedIndex + (event.key === 'ArrowRight' ? 1 : -1)).then(() => slides[index].focus());
+    show(index + (event.key === 'ArrowRight' ? 1 : -1)).then(() => slides[index].focus());
   }));
+
+  const point = event => {
+    const box = stage.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - box.left) / box.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - box.top) / box.height));
+    stage.style.setProperty('--mx', x.toFixed(3));
+    stage.style.setProperty('--my', y.toFixed(3));
+    stage.classList.add('is-pointing');
+  };
+  stage.addEventListener('pointerdown', event => {
+    if (event.target.closest('.showreel-controls')) return;
+    pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    if (event.pointerType !== 'mouse') point(event);
+  });
+  stage.addEventListener('pointermove', event => {
+    if (event.target.closest('.showreel-controls')) {
+      if (event.pointerType === 'mouse') stage.classList.remove('is-pointing');
+      return;
+    }
+    if (event.pointerType === 'mouse' && !fine.matches) return;
+    point(event);
+    if (pointerStart?.id === event.pointerId &&
+        Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 10) {
+      suppressClick = true;
+    }
+  }, { passive: true });
+  stage.addEventListener('pointerup', () => {
+    pointerStart = null;
+    if (suppressClick) setTimeout(() => { suppressClick = false; }, 0);
+  });
+  stage.addEventListener('pointercancel', () => { pointerStart = null; });
+  stage.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') stage.classList.remove('is-pointing');
+  });
+  stage.addEventListener('click', event => {
+    if (!suppressClick) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressClick = false;
+  }, true);
+  stage.addEventListener('dragstart', event => event.preventDefault());
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible && images[index].some(img => !loads.has(img))) { show(index); return; }
-      schedule();
-    }, { threshold: 0.2 }).observe(reel);
+      if (entry.isIntersecting) load(index);
+    }, { threshold: .2 }).observe(reel);
   }
-  document.addEventListener('visibilitychange', schedule);
-  motion.addEventListener('change', schedule);
-  if (visible) show(0);
+  show(0);
 })();

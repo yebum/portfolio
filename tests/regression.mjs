@@ -52,12 +52,13 @@ try {
   const stageBox = await page.locator('.showreel-stage').boundingBox();
   await page.mouse.move(stageBox.x + stageBox.width * .75, stageBox.y + stageBox.height * .3);
   await page.waitForFunction(() => document.querySelector('.showreel-stage').classList.contains('is-pointing'));
-  assert.equal(await page.locator('.showreel-stage').evaluate(el => el.style.getPropertyValue('--mx')), '0.750', 'pointer drives the reel light and parallax');
+  assert.equal(await page.locator('.showreel-stage').evaluate(el => el.style.getPropertyValue('--mx')), '0.750', 'pointer moves the colour reveal');
+  assert.match(await page.locator('.showreel-slide.is-active .showreel-veil').evaluate(el => getComputedStyle(el).maskImage), /radial-gradient/, 'colour reveal follows the pointer');
   await page.mouse.down();
   await page.mouse.move(stageBox.x + stageBox.width * .35, stageBox.y + stageBox.height * .3, { steps: 6 });
   await page.mouse.up();
-  await page.waitForFunction(() => document.querySelector('#showreel-count').textContent.startsWith('02'));
-  assert.equal(await page.evaluate(() => location.hash.includes('/work/')), false, 'dragging changes the scene without opening the project');
+  assert.equal(await page.locator('#showreel-count').textContent(), '01 / 05', 'dragging explores the image without switching projects');
+  assert.equal(await page.evaluate(() => location.hash.includes('/work/')), false, 'dragging does not open a project');
   await page.mouse.move(stageBox.x + stageBox.width * .5, stageBox.y - 40);
   await page.waitForTimeout(700);
   for (const viewport of [{width:1440,height:1000},{width:768,height:1024},{width:375,height:812}]) {
@@ -125,8 +126,9 @@ try {
       assert.ok(feeld.details.some(d => d.k === 'Tools & technology' && d.v.includes('Unity')), 'English retains technical information');
       assert.equal(feeld.media.images.find(image => image.src === 'FEELD-Forest').label, 'FEELD · Reconstructed forest', 'English gallery descriptions retain their meaning');
     }
-    await page.locator('[data-slide="2"]').dispatchEvent('mouseenter');
-    assert.equal(await page.locator('#showreel-count').textContent(), '01 / 05', 'hover previews a scene name without changing the reel');
+    await page.locator('[data-slide="2"]').hover();
+    await page.waitForFunction(() => document.querySelector('#showreel-count').textContent === '03 / 05');
+    assert.equal(await page.locator('#showreel-count').textContent(), '03 / 05', 'hover selects a project without autoplay');
     if (!language) {
       const prize = page.locator('#awards .award-prize').first();
       const prizeStyle = await prize.evaluate(el => ({ color: getComputedStyle(el).color, background: getComputedStyle(el).backgroundColor }));
@@ -147,7 +149,7 @@ try {
     await page.waitForTimeout(300);
     await page.locator('#showreel').evaluate(el => el.scrollIntoView({block:'start',behavior:'instant'}));
     await page.waitForFunction(() => document.querySelectorAll('.showreel-slide img[src]').length >= 2);
-    assert.equal(await page.locator('.showreel-slide img[src]').count(), 2, 'visible reel prepares current and next images');
+    assert.ok(await page.locator('.showreel-slide img[src]').count() >= 2, 'reel prepares the selected image and nearby images');
     assert.deepEqual(await page.locator('.showreel-slide').evaluateAll(slides => slides.map(slide => slide.getAttribute('href').split('/').pop())),
       ['Neuroscape', 'FEELD', 'YOUNHA', 'MATMI', 'GetTheOceanSummerReady'],
       'featured reel covers recent, documented work across disciplines without repeating XMF artists');
@@ -390,15 +392,18 @@ try {
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.waitForTimeout(100);
-  assert.equal(await page.locator('.showreel-timeline').evaluate(el => el.classList.contains('is-paused')), true);
-  await page.evaluate(() => {
+  assert.equal(await page.locator('.showreel-timeline button.is-active').evaluate(el => getComputedStyle(el, '::before').animationName), 'none', 'reel navigation is not an autoplay timer');
+  const revealGestureCanceledClick = await page.evaluate(() => {
     const stage = document.querySelector('.showreel-stage');
-    const point = x => new Touch({ identifier: 1, target: stage, clientX: x, clientY: 300 });
-    stage.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [point(300)] }));
-    stage.dispatchEvent(new TouchEvent('touchend', { bubbles: true, changedTouches: [point(180)] }));
+    const point = (type, x) => stage.dispatchEvent(new PointerEvent(type, { bubbles:true, pointerType:'touch', pointerId:1, clientX:x, clientY:300 }));
+    point('pointerdown', 300);
+    point('pointermove', 180);
+    point('pointerup', 180);
+    return !document.querySelector('.showreel-slide.is-active').dispatchEvent(new MouseEvent('click', { bubbles:true, cancelable:true }));
   });
-  await page.waitForFunction(() => document.querySelector('#showreel-count').textContent === '02 / 05');
-  assert.equal(await page.locator('.showreel-slide.is-active').evaluate(el => el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))), false, 'a swipe does not accidentally open a project');
+  assert.equal(await page.locator('#showreel-count').textContent(), '01 / 05', 'touch movement reveals colour without switching projects');
+  assert.match(await page.locator('.showreel-slide.is-active .showreel-veil').evaluate(el => getComputedStyle(el).maskImage), /radial-gradient/, 'touch movement opens the colour window');
+  assert.equal(revealGestureCanceledClick, true, 'a reveal gesture does not accidentally open a project');
   await page.locator('[data-filter]').nth(1).evaluate(button => button.click());
   assert.equal(await page.locator('#index-list').evaluate(list => list.getAnimations({ subtree: true }).length), 0, 'reduced motion disables filter animation');
   await page.goto(base + '/#/work/FEELD');
