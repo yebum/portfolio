@@ -19,6 +19,7 @@ Open http://localhost:5178. Use a local server instead of opening the file direc
 | `js/data.js` | **All content**: projects, awards, experience, capabilities |
 | `js/image-sizes.js` | Generated intrinsic dimensions for stable image layout and responsive sources |
 | `js/deck-pages.js` | Generated page count and size of each presentation deck (`assets/decks/<key>/NN.webp`) |
+| `js/making.js` | Making-of steps (planning, design, development) with intermediate results for the featured projects; `D.featured` in `data.js` picks the selected work |
 | `js/app.js` | Composition root, hash router (`#/`, `#/index`, `#/process`, `#/work/<id>`), shared navigation and contact interactions |
 | `js/showreel.js` | First-screen reel: scene timeline, autoplay, pointer light and parallax, drag/swipe and arrow-key navigation |
 | `js/components/work-index.js` | Project list component: cards, animated discipline filters and layout control |

@@ -133,7 +133,9 @@ try {
       await prize.hover();
       assert.deepEqual(await prize.evaluate(el => ({ color: getComputedStyle(el).color, background: getComputedStyle(el).backgroundColor })), prizeStyle, 'noninteractive prize badges do not change on hover');
     }
-    assert.equal(await page.locator('#index-list a[href="#/work/FEELD"]').count(), 1, 'FEELD appears in the project index');
+    assert.deepEqual(await page.locator('#selected-list .selected-media').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['#/work/FEELD', '#/work/Neuroscape', '#/work/JalTayo', '#/work/MATMI'], 'selected work lists the four featured projects');
+    assert.equal(await page.locator('#index-list a[href="#/work/FEELD"]').count(), 0, 'featured projects are not repeated in the other-work index');
+    assert.equal(await page.locator('#selected-list a[href="#/work/FEELD/dev"]').count(), 1, 'selected work links straight to the making steps');
     assert.equal(await page.locator('#index-list a[href="#/work/FlatDepth"]').count(), 1, 'Flat Depth appears in the project index');
     assert.equal(await page.locator('#index-list a[href="#/work/FlatDepth"] .row-award .award-icon').count(), 1, 'selected Flat Depth has the recognition icon');
     assert.equal(await page.locator('.legend .award-icon').count(), 1, 'the index legend uses the same recognition icon');
@@ -201,7 +203,7 @@ try {
     for (const filter of await page.locator('[data-filter]').all()) {
       const key = await filter.getAttribute('data-filter');
       await filter.click();
-      const expected = await page.evaluate(key => window.PORTFOLIO.projects.filter(p => key === 'all' || p.disciplines.includes(key)).length, key);
+      const expected = await page.evaluate(key => window.PORTFOLIO.projects.filter(p => !window.PORTFOLIO.featured.includes(p.id) && (key === 'all' || p.disciplines.includes(key))).length, key);
       await page.waitForFunction(({ key, expected }) => document.querySelector(`[data-filter="${key}"]`)?.getAttribute('aria-selected') === 'true' && document.querySelectorAll('#index-list > li:not([hidden])').length === expected, { key, expected });
       assert.equal(await page.locator('#index-list > li:not([hidden])').count(), expected);
       if (!language && key !== 'all' && !checkedFilterMotion) {
@@ -213,18 +215,18 @@ try {
       const filters = [...document.querySelectorAll('[data-filter]')];
       filters[1].click(); filters[2].click(); filters[3].click();
     });
-    await page.waitForFunction(() => document.querySelectorAll('#index-list > li:not([hidden])').length === 8 && !document.querySelector('#filters').hasAttribute('aria-busy'));
+    await page.waitForFunction(() => document.querySelectorAll('#index-list > li:not([hidden])').length === window.PORTFOLIO.projects.filter(p => !window.PORTFOLIO.featured.includes(p.id) && p.disciplines.includes(document.querySelectorAll('[data-filter]')[3].dataset.filter)).length && !document.querySelector('#filters').hasAttribute('aria-busy'));
     assert.equal(await page.locator('#index > .row-link').count(), 0, 'filtering does not duplicate cards');
     assert.equal(await page.locator('#index-list > li:not([hidden])').evaluateAll(items => items.every(item => getComputedStyle(item).opacity === '1')), true, 'cards finish fully visible');
     await page.locator('[data-filter="all"]').click();
-    await page.waitForFunction(() => document.querySelectorAll('#index-list > li:not([hidden])').length === window.PORTFOLIO.projects.length && !document.querySelector('#filters').hasAttribute('aria-busy'));
+    await page.waitForFunction(() => document.querySelectorAll('#index-list > li:not([hidden])').length === window.PORTFOLIO.projects.length - window.PORTFOLIO.featured.length && !document.querySelector('#filters').hasAttribute('aria-busy'));
     await page.locator('[data-view="list"]').click();
     await page.locator('[data-filter]').nth(1).click();
-    await page.waitForFunction(() => document.querySelectorAll('#index-list > li:not([hidden])').length === window.PORTFOLIO.projects.filter(p => p.disciplines.includes('media')).length && !document.querySelector('#filters').hasAttribute('aria-busy'));
+    await page.waitForFunction(() => document.querySelectorAll('#index-list > li:not([hidden])').length === window.PORTFOLIO.projects.filter(p => !window.PORTFOLIO.featured.includes(p.id) && p.disciplines.includes('media')).length && !document.querySelector('#filters').hasAttribute('aria-busy'));
     await page.locator('[data-filter="all"]').click();
-    await page.waitForFunction(() => document.querySelectorAll('#index-list > li:not([hidden])').length === window.PORTFOLIO.projects.length && !document.querySelector('#filters').hasAttribute('aria-busy'));
+    await page.waitForFunction(() => document.querySelectorAll('#index-list > li:not([hidden])').length === window.PORTFOLIO.projects.length - window.PORTFOLIO.featured.length && !document.querySelector('#filters').hasAttribute('aria-busy'));
     await page.locator('[data-view="grid"]').click();
-    await page.locator('#index-list a[href="#/work/Neuroscape"]').click();
+    await page.locator('#selected-list .selected-media[href="#/work/Neuroscape"]').click();
     await page.waitForFunction(() => !document.querySelector('#detail').hidden);
     assert.ok(await page.locator('.pd-hero img').getAttribute('srcset'));
     await page.locator('.pd-step a').last().click();
@@ -286,16 +288,20 @@ try {
         assert.equal(await page.locator('.pdf-view .deck-img').getAttribute('src'), 'assets/decks/FEELD/02.webp');
         assert.equal(await page.locator('.embed video[controlslist*="nodownload"]').count(), 1, 'video player hides its download menu');
         assert.equal(await page.evaluate(() => { const ev = new MouseEvent('contextmenu', { bubbles: true, cancelable: true }); document.querySelector('.pd-gallery img').dispatchEvent(ev); return ev.defaultPrevented; }), true, 'image context menu is blocked');
-        await page.locator('.pd-gallery-open').first().click();
+        await page.locator('.pd-gallery .pd-gallery-open').first().click();
         await page.waitForFunction(() => document.querySelector('#gallery-viewer').open && document.querySelector('#gallery-viewer-image').naturalWidth > 0);
-        assert.equal(await page.locator('#gallery-viewer-count').textContent(), '01 / 09');
+        assert.equal(await page.locator('#gallery-viewer-count').textContent(), '01 / 15', 'gallery viewer also steps through the making figures');
+        assert.equal(await page.locator('#making-dev .making-code code').count(), 1, 'making section shows a real code excerpt');
+        assert.equal(await page.locator('#making .making-step').count(), 3, 'making section has planning, design and development steps');
         if (process.env.GALLERY_SCREENSHOT_DIR && !language) {
           await page.screenshot({ path: resolve(process.env.GALLERY_SCREENSHOT_DIR, 'project-gallery-viewer.png') });
         }
         await page.locator('[data-gallery-next]').click();
-        assert.equal(await page.locator('#gallery-viewer-count').textContent(), '02 / 09');
+        assert.equal(await page.locator('#gallery-viewer-count').textContent(), '02 / 15');
         await page.keyboard.press('ArrowLeft');
-        assert.equal(await page.locator('#gallery-viewer-count').textContent(), '01 / 09');
+        assert.equal(await page.locator('#gallery-viewer-count').textContent(), '01 / 15', 'gallery viewer also steps through the making figures');
+        assert.equal(await page.locator('#making-dev .making-code code').count(), 1, 'making section shows a real code excerpt');
+        assert.equal(await page.locator('#making .making-step').count(), 3, 'making section has planning, design and development steps');
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('#gallery-viewer').evaluate(el => el.open), false);
       }
@@ -398,7 +404,7 @@ try {
   await page.locator('[data-filter]').nth(1).evaluate(button => button.click());
   assert.equal(await page.locator('#index-list').evaluate(list => list.getAnimations({ subtree: true }).length), 0, 'reduced motion disables filter animation');
   await page.goto(base + '/#/work/FEELD');
-  await page.locator('.pd-gallery-open').first().click();
+  await page.locator('.pd-gallery .pd-gallery-open').first().click();
   await page.waitForFunction(() => document.querySelector('#gallery-viewer-image').naturalWidth > 0);
   await page.locator('#gallery-viewer-image').evaluate(img => img.decode());
   if (process.env.GALLERY_SCREENSHOT_DIR) {
@@ -410,7 +416,7 @@ try {
     stage.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [point(300)] }));
     stage.dispatchEvent(new TouchEvent('touchend', { bubbles: true, changedTouches: [point(180)] }));
   });
-  assert.equal(await page.locator('#gallery-viewer-count').textContent(), '02 / 09', 'mobile swipe moves to the next image');
+  assert.equal(await page.locator('#gallery-viewer-count').textContent(), '02 / 15', 'mobile swipe moves to the next image');
   await page.keyboard.press('Escape');
   assert.deepEqual(errors, []);
   console.log('PASS: KO/EN, project pages and metadata, intercepted FormSubmit POST, file validation, filters, image gallery, mobile layout, reduced motion; no runtime or CSP errors.');

@@ -56,6 +56,58 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
       </section>`;
   }
 
+  // Making-of: planning, design and development steps with intermediate results (js/making.js).
+  const MAKING = window.PORTFOLIO_MAKING || {};
+  const MAKING_STEPS = { plan: ['기획', 'Planning'], design: ['디자인', 'Design'], dev: ['개발', 'Development'] };
+  const tt = pair => Array.isArray(pair) ? t(pair[0], pair[1]) : (pair || '');
+  function makingFigures(p) {
+    const mk = MAKING[p.id];
+    return mk ? mk.steps.flatMap(s => (s.figures || []).map(f => ({ src: f.src, w: f.w, h: f.h, label: tt(f.label) }))) : [];
+  }
+  function makingHTML(p, offset) {
+    const mk = MAKING[p.id];
+    if (!mk) return '';
+    let fig = offset;
+    const figure = f => {
+      const i = fig++;
+      const dims = f.w ? ` width="${f.w}" height="${f.h}"` : imageDimensions(f.src);
+      return `<figure class="making-fig"><button class="pd-gallery-open" type="button" data-gallery-index="${i}" aria-label="${esc(tt(f.label))} ${t('크게 보기', 'view enlarged')}"><img src="${src(f.src)}"${dims}${f.w ? '' : responsive(f.src, '(max-width: 900px) 100vw, 40vw')} alt="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></button><figcaption class="mono dim">${esc(tt(f.label))}</figcaption></figure>`;
+    };
+    const steps = mk.steps.map((s, i) => {
+      const [ko, en] = MAKING_STEPS[s.key];
+      const table = s.table ? `
+            <table class="making-table">
+              <thead><tr>${s.table.head.map(h => `<th scope="col">${esc(tt(h))}</th>`).join('')}</tr></thead>
+              <tbody>${s.table.rows.map(([k, v]) => `<tr><td>${esc(tt(k))}</td><td class="mono">${esc(v)}</td></tr>`).join('')}</tbody>
+              <caption class="mono dim">${esc(tt(s.table.note))}</caption>
+            </table>` : '';
+      const ai = s.ai ? `<p class="making-ai"><span class="mono">AI</span><span>${esc(tt(s.ai))}${s.aiLink ? ` <a href="${esc(s.aiLink)}">${t('수정 기록 보기', 'See the log')} ↗</a>` : ''}</span></p>` : '';
+      const code = s.code ? `
+          <figure class="making-code">
+            <figcaption><span class="mono">${esc(s.code.file)}</span><span class="mono dim">${esc(s.code.lang)} · ${esc(tt(s.code.label))}</span></figcaption>
+            <pre tabindex="0"><code>${esc(s.code.text)}</code></pre>
+          </figure>` : '';
+      return `
+        <article class="making-step" id="making-${s.key}" data-reveal>
+          <header class="making-step-head"><span class="mono dim">${pad2(i + 1)} / ${en.toUpperCase()}</span><span class="making-step-tag">${t(ko, en)}</span><h3>${esc(tt(s.title))}</h3></header>
+          <div class="making-step-body${(s.figures || []).length ? '' : ' making-step-body--solo'}">
+            <div class="making-text">${s.body.map(b => `<p>${esc(tt(b))}</p>`).join('')}${(s.figures || []).length ? `${table}${ai}` : ''}</div>
+            ${(s.figures || []).length ? `<div class="making-figs${s.figures.length > 1 ? ' making-figs--2' : ''}">${s.figures.map(figure).join('')}</div>` : `<div class="making-text">${table}${ai}</div>`}
+          </div>${code}
+        </article>`;
+    }).join('');
+    return `
+      <section class="pd-making" id="making" aria-labelledby="making-title">
+        <div class="sec-label"><span class="mono">Making</span><span class="mono dim">Plan · Design · Develop</span></div>
+        <div class="making-head">
+          <h2 id="making-title" data-reveal>${t('제작 과정', 'How it was made')}</h2>
+          <p data-reveal>${esc(tt(mk.intro))}</p>
+          <nav class="making-nav" aria-label="${t('제작 단계', 'Making steps')}">${mk.steps.map((s, i) => `<a href="#making-${s.key}" data-jump="making-${s.key}"><span class="mono dim">${pad2(i + 1)}</span>${t(...MAKING_STEPS[s.key])}<span aria-hidden="true">↓</span></a>`).join('')}</nav>
+        </div>
+        ${steps}
+      </section>`;
+  }
+
   // Results in numbers — only for projects whose decks carry verified figures
   function metricsHTML(p) {
     const M = p.metrics;
@@ -375,13 +427,15 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
     const prevP = byId[D.projects[(p.n - 2 + TOTAL) % TOTAL].id], nextP = byId[D.projects[p.n % TOTAL].id];
     const m = p.media;
     const gallery = m.images.filter(im => im.src !== p.cover);
-    galleryItems = gallery;
+    const makingFigs = makingFigures(p);
+    galleryItems = [...gallery, ...makingFigs];
     galleryProject = p.fullTitle;
 
     const facts = [
       ['Year', esc(p.year)],
       ['Discipline', esc(projectDiscs(p).map(d => d.ko).join(' / '))],
       ...p.details.map(d => [esc(d.k), esc(d.v)]),
+      ...(MAKING[p.id] ? [['Making', `<a class="fact-link" href="#making" data-jump="making">${t('기획 · 디자인 · 개발 과정 보기', 'Planning, design and development')} ↓</a>`]] : []),
       ...((p.media.live || []).length ? [['Live', `<a class="fact-link" href="#live" data-jump="live">${t('웹사이트 · 데모 바로 보기', 'See the website and demo')} ↓</a>`]] : []),
       ...(p.media.decks.length ? [['Attachment', `<a class="fact-link" href="#cs-pdf" data-jump="cs-pdf">PDF ${pad2(p.media.decks.length)} — ${t('발표 자료 보기', 'View presentation')}</a>`]] : []),
       ...(p.awards.length ? [['Recognition', `<div class="chips">${p.awards.map(a => `<a class="chip chip--award" href="#/recognition" aria-label="${esc(a)} ${t('수상·선정 이력 보기', 'recognition details')}">${esc(a)}</a>`).join('')}</div>`]] : []),
@@ -505,6 +559,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
               <p>${esc(s.body)}</p>
             </div>`).join('')}
         </section>${decks}`}
+        ${makingHTML(p, gallery.length)}
         ${retro}
         ${artists}
         ${clips}
@@ -521,6 +576,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
     observeReveals(detail);
     watchClips();
     watchLive();
+    if (sub && MAKING[p.id] && (sub === 'making' || Object.hasOwn(MAKING_STEPS, sub))) return sub === 'making' ? 'making' : `making-${sub}`;
     return sub ? selectArtist(sub, { updateUrl: false }) : false;
   }
 
