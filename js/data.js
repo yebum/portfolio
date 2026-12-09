@@ -3261,7 +3261,8 @@ window.PORTFOLIO = {
       "prize": "우수상",
       "project": "잘타요VR",
       "id": "JalTayo",
-      "sourceKind": "none"
+      "source": "https://ket.kr/news/article.html?no=42605",
+      "sourceLabel": "달란트 경진대회 결과 기사"
     },
     {
       "year": "2026.11",
@@ -3278,7 +3279,8 @@ window.PORTFOLIO = {
       "prize": "최우수상 · 한국연구재단 이사장상",
       "project": "Neuroscape",
       "id": "Neuroscape",
-      "sourceKind": "none"
+      "source": "https://dhnews.co.kr/news/view/1065594454313052",
+      "sourceLabel": "실감미디어 경진대회 결과 기사"
     },
     {
       "year": "2026.11",

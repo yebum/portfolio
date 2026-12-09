@@ -483,7 +483,7 @@
     BioAx: ['Jeju Bio AX Hackathon', 'Yeongyeol', 'Excellence Award', 'Event announcement'],
     TeamPL: ['“Let’s Go!” COSS Startup Competition', 'TeamPL!', 'Excellence Award', 'Money Today article'],
     CITY: ['NextGen Startup Challenge', 'CITY', 'Third Prize', 'Project listing'],
-    JalTayo: ['Dalant Startup Competition', 'JalTayo VR', 'Excellence Award', ''],
+    JalTayo: ['Dalant Startup Competition', 'JalTayo VR', 'Excellence Award', 'News article on the results'],
     Jeonger: ['Think City Hackathon 2026', 'Jeonger', 'Community Impact Award', 'Devpost project'],
     learncation: ['Jeju Value & Learncation Hackathon', 'Value Jeju, Together Jeju', 'Encouragement Award', 'Jeju press release'],
   };
@@ -494,7 +494,7 @@
     if (a.id === 'MATMI' && a.title.includes('GLOBAL STARTUP COMPETITION')) copy =
       ['2026 Global Startup Competition', 'MATMI', 'Dean’s Award, Chung-Ang University College of Virtual Convergence', 'Chung-Ang University article'];
     if (a.id === 'Neuroscape') copy = a.title.includes('실감미디어 경진대회')
-      ? ['2026 Immersive Media Competition', 'Neuroscape', 'Top Prize · National Research Foundation of Korea Chairperson’s Award', '']
+      ? ['2026 Immersive Media Competition', 'Neuroscape', 'Top Prize · National Research Foundation of Korea Chairperson’s Award', 'News article on the results']
       : a.title.includes('MAD STARS')
         ? ['MAD STARS IMMERSIVE MEDIA COMPETITION 2026', 'Neuroscape', 'GRAND PRIX', 'MAD STARS website']
         : ['2026 BCM Academy AI X Media Startup Project', 'Neuroscape', 'Creativity Award', 'BCM Academy post'];
