@@ -14,19 +14,17 @@ export function createRecognition({ D, t, $, $$, esc, pad2, externalUrl, TOTAL }
       </div>`;
     }).join('');
 
-    const SHOW = 8, exp = $('#experience'), more = $('#exp-more');
+    const SHOW = 12, exp = $('#experience'), more = $('#exp-more');
     exp.innerHTML = D.experience.map(([y, name, sub], i) =>
       `<li${i >= SHOW ? ' hidden' : ''}><span class="mono dim">${esc(y)}</span><span class="cv-name">${esc(name)}</span>${sub ? `<span class="cv-sub">${esc(sub)}</span>` : ''}</li>`).join('');
     $('#exp-count').textContent = pad2(D.experience.length);
-    more.textContent = `Show all ${D.experience.length}`;
+    more.textContent = `${t('전체 보기', 'Show all')} ${D.experience.length}`;
     more.addEventListener('click', () => {
       const open = more.getAttribute('aria-expanded') !== 'true';
       $$('li', exp).forEach((li, i) => { if (i >= SHOW) li.hidden = !open; });
       more.setAttribute('aria-expanded', open);
-      more.textContent = open ? 'Show less' : `Show all ${D.experience.length}`;
+      more.textContent = open ? t('접기', 'Show less') : `${t('전체 보기', 'Show all')} ${D.experience.length}`;
     });
-    $('#education').innerHTML = D.education.map(([y, name, sub]) =>
-      `<li><span class="mono dim">${esc(y)}</span><span class="cv-name">${esc(name)}</span>${sub ? `<span class="cv-sub">${esc(sub)}</span>` : ''}</li>`).join('');
 
     $('#stat-projects').textContent = TOTAL;
     $('#stat-awards').textContent = D.awards.length;
