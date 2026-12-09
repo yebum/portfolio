@@ -1,0 +1,284 @@
+/* ════════════════════════════════════════════════════════════
+   Orbit intro — the portfolio timeline as tilted rings that turn
+   at their own speeds. Scrolling unwinds every ring back to its
+   place, lays the dial flat and hands over to the showreel.
+   One turn = 2025.01 → 2026.12 (24 months).
+   ════════════════════════════════════════════════════════════ */
+export function createOrbitIntro() {
+  const root = document.getElementById('orbit');
+  const canvas = root && root.querySelector('.orbit-canvas');
+  if (!canvas || !canvas.getContext) return;
+  const D = window.PORTFOLIO;
+  const ctx = canvas.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TAU = Math.PI * 2;
+  const font = getComputedStyle(document.body).fontFamily;
+  const MONTHS = 24;
+  const EN = document.documentElement.lang === 'en';
+
+  /* ── data → angles ─────────────────────────────────────── */
+  const monthOf = s => {
+    const m = String(s).match(/(\d{4})(?:\.(\d{1,2}))?/);
+    if (!m) return 18;
+    return (Number(m[1]) - 2025) * 12 + (m[2] ? Number(m[2]) - 1 : 5);
+  };
+  const rangeOf = s => {
+    const str = String(s);
+    const start = monthOf(str);
+    const tail = str.split(/[–-]/)[1];
+    if (!tail) return [start, start];
+    if (/\d{4}/.test(tail)) return [start, monthOf(tail)];
+    const m = tail.match(/^\s*(\d{1,2})/);
+    return [start, m ? Math.floor(start / 12) * 12 + Number(m[1]) - 1 : 23];
+  };
+  const ang = m => ((m + 0.5) / MONTHS) * TAU;
+  const short = (s, n) => { s = String(s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+
+  const projects = D.projects.slice();
+  const byYear = {};
+  projects.forEach(p => (byYear[p.year] = byYear[p.year] || []).push(p));
+  const projectItems = [];
+  Object.entries(byYear).forEach(([y, list]) => {
+    const base = (Number(y) - 2025) * 12;
+    list.slice().reverse().forEach((p, i) => projectItems.push({ a: ((base + (i + 0.5) * 12 / list.length) / MONTHS) * TAU, label: short(p.title, 16) }));
+  });
+  const awardItems = D.awards.map(a => ({ a: ang(monthOf(a.year)), label: short(a.project, 14) }));
+  const expItems = D.experience.map(([y, name]) => {
+    const [s, e] = rangeOf(y);
+    return { a: ang(s), a2: ang(Math.max(s, e)), label: short(name, 15) };
+  });
+
+
+  /* ── rings (outer → inner), radius as a share of R ─────── */
+  const monthNames = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const rings = [
+    { r: 1.00, y: 0.00, speed: 0.020, kind: 'months' },
+    { r: 0.86, y: 0.02, speed: -0.034, kind: 'exp', items: expItems, title: `EXPERIENCE ${D.experience.length}` },
+    { r: 0.71, y: 0.04, speed: 0.046, kind: 'award', items: awardItems, title: `AWARDS ${D.awards.length}` },
+    { r: 0.57, y: 0.06, speed: -0.06, kind: 'work', items: projectItems, title: `WORK ${D.projects.length}` },
+    { r: 0.44, y: 0.10, speed: 0.09, kind: 'dots', n: 120 },
+    { r: 0.41, y: 0.16, speed: -0.07, kind: 'dots', n: 72 },
+  ];
+  // every ring has its own axis: a resting lean plus a slow sway on two axes
+  const AXES = [
+    [0.05, -0.03, 0.04, 0.03, 0.11, 0.07],
+    [0.22, 0.10, 0.16, 0.12, 0.17, 0.13],
+    [-0.18, 0.24, 0.20, 0.15, 0.13, 0.19],
+    [0.30, -0.20, 0.22, 0.18, 0.21, 0.15],
+    [-0.42, -0.12, 0.30, 0.26, 0.16, 0.23],
+    [0.55, 0.35, 0.34, 0.30, 0.25, 0.18],
+  ];
+  rings.forEach((ring, i) => {
+    ring.phase = i * 1.7;
+    [ring.leanX, ring.leanZ, ring.ampX, ring.ampZ, ring.fX, ring.fZ] = AXES[i];
+    ring.rx = ring.rz = 0;
+  });
+
+  /* ── projection ─────────────────────────────────────────── */
+  let W = 0, H = 0, R = 0, dpr = 1, cx = 0, cy = 0;
+  const cam = 3.2;
+  const resize = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    R = W > H ? Math.min(W * 0.56, H * 0.95) : Math.min(H * 0.46, W * 1.15);
+    cx = W / 2; cy = H / 2;
+  };
+  const state = { tilt: 0.5, yaw: 0 };
+  // world point on ring → screen
+  const project = (ring, a, dr = 0, dy = 0) => {
+    let x = Math.cos(a) * (ring.r + dr), z = Math.sin(a) * (ring.r + dr), y = ring.y * Math.cos(state.tilt) + dy, c, s;
+    c = Math.cos(ring.rx); s = Math.sin(ring.rx); [y, z] = [y * c - z * s, y * s + z * c];   // ring's own X axis
+    c = Math.cos(ring.rz); s = Math.sin(ring.rz); [x, y] = [x * c - y * s, x * s + y * c];   // ring's own Z axis
+    c = Math.cos(state.yaw); s = Math.sin(state.yaw); [x, z] = [x * c + z * s, -x * s + z * c]; // whole dial turns
+    c = Math.cos(state.tilt); s = Math.sin(state.tilt);
+    const y2 = y * c - z * s, z2 = y * s + z * c;
+    const k = cam / (cam - z2);
+    return [cx + x * R * k, cy - y2 * R * k, k];
+  };
+
+  // far side fades, near side is solid
+  let baseAlpha = 1;
+  const depthAlpha = k => baseAlpha * Math.min(1, Math.max(0.22, (k - 0.72) * 1.6));
+
+  // text written on the ring plane, flowing along the circle
+  const ringText = (ring, a, str, size, dr = 0) => {
+    const rad = R * (ring.r + dr);
+    let at = a;
+    for (const ch of str) {
+      const p = project(ring, at, dr), t = project(ring, at + 0.002, dr), o = project(ring, at, dr + 0.002);
+      const tx = (t[0] - p[0]) / (0.002 * R * (ring.r + dr)), ty = (t[1] - p[1]) / (0.002 * R * (ring.r + dr));
+      const ox = (o[0] - p[0]) / (0.002 * R), oy = (o[1] - p[1]) / (0.002 * R);
+      ctx.setTransform(dpr * tx, dpr * ty, -dpr * ox, -dpr * oy, dpr * p[0], dpr * p[1]);
+      ctx.globalAlpha = depthAlpha(p[2]);
+      ctx.fillText(ch, 0, 0);
+      at += (advance(ch) * size + size * 0.04) / rad;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = baseAlpha;
+  };
+  const dot = (ring, a, rad, dr = 0) => {
+    const p = project(ring, a, dr);
+    ctx.globalAlpha = depthAlpha(p[2]);
+    ctx.beginPath(); ctx.arc(p[0], p[1], rad * p[2], 0, TAU); ctx.fill();
+    ctx.globalAlpha = baseAlpha;
+  };
+  const tri = (ring, a, size, dr = 0) => {
+    const p = project(ring, a, dr), q = project(ring, a - 0.025, dr), r = project(ring, a + 0.025, dr), o = project(ring, a, dr + 0.045);
+    ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(q[0], q[1]); ctx.lineTo(r[0], r[1]); ctx.closePath(); ctx.fill();
+  };
+  const arc = (ring, a1, a2, dr = 0, segs = 90) => {
+    ctx.beginPath();
+    const n = Math.max(2, Math.ceil(segs * Math.abs(a2 - a1) / TAU));
+    for (let i = 0; i <= n; i++) {
+      const p = project(ring, a1 + (a2 - a1) * i / n, dr);
+      i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
+    }
+    ctx.stroke();
+  };
+
+  /* ── glyph widths and label lanes (angles scale with R, so measure once) ── */
+  const widths = new Map();
+  const advance = ch => {
+    if (!widths.has(ch)) { const f = ctx.font; ctx.font = `400 100px ${font}`; widths.set(ch, ctx.measureText(ch).width / 100); ctx.font = f; }
+    return widths.get(ch);
+  };
+  const LABEL = 0.02, LANES = [0.016, -0.058];
+  const span = (str, r) => [...str].reduce((w, ch) => w + advance(ch) + 0.04, 0) * LABEL / r;
+  const layout = () => {
+    widths.clear();
+    for (const ring of rings) {
+      if (!ring.items) continue;
+      const ends = LANES.map(() => -Infinity), starts = LANES.map(() => null);
+      ring.items.sort((p, q) => p.a - q.a);
+      // the ring's own name opens the turn, at 2025.01
+      ring.laid = [{ a: 0.02, label: ring.title, title: true }, ...ring.items];
+      for (const it of ring.laid) {
+        it.text = it.label;
+        const w = span(it.label, ring.r) + 0.03;
+        let lane = ends.findIndex(e => it.a >= e);
+        if (lane < 0) lane = ends.indexOf(Math.min(...ends));
+        it.at = Math.max(it.a, ends[lane]);
+        it.lane = LANES[lane];
+        // a full turn is the whole timeline: never let a label run into the start of its lane
+        if (starts[lane] !== null && it.at + w > starts[lane] + TAU - 0.02) { it.text = ''; it.at = it.a; continue; }
+        if (starts[lane] === null) starts[lane] = it.at;
+        ends[lane] = it.at + w;
+      }
+    }
+  };
+
+  /* ── scroll handoff ─────────────────────────────────────── */
+  let progress = 0;
+  const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+  const readScroll = () => {
+    const box = root.getBoundingClientRect();
+    const stick = canvas.parentElement;
+    const top = parseFloat(getComputedStyle(stick).top) || 0;
+    const run = Math.max(1, box.height - stick.offsetHeight);
+    progress = Math.min(1, Math.max(0, (top - box.top) / run));
+  };
+  const wrap = a => { a %= TAU; if (a > Math.PI) a -= TAU; if (a < -Math.PI) a += TAU; return a; };
+
+  const ink = 'rgba(10,10,10,';
+  let clock = 0, last = 0;
+
+  const draw = now => {
+    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+    if (!reduced) clock += dt;
+    const settle = ease(progress / 0.62);                 // rings unwind to their place
+    const flat = ease((progress - 0.08) / 0.6);           // dial turns to face the viewer
+    const leave = ease((progress - 0.62) / 0.3);         // dial shrinks away
+    state.tilt = 0.48 + (Math.PI / 2 - 0.48) * flat;
+    const free = 1 - settle;
+    state.yaw = Math.sin(clock * 0.09) * 0.5 * free;
+    for (const ring of rings) {
+      ring.rx = (ring.leanX + ring.ampX * Math.sin(clock * ring.fX + ring.phase)) * free;
+      ring.rz = (ring.leanZ + ring.ampZ * Math.sin(clock * ring.fZ + ring.phase * 1.3)) * free;
+    }
+    const zoom = 1 - leave * 0.35;
+    root.style.setProperty('--orbit-fade', String(1 - leave));
+    root.style.setProperty('--orbit-settle', String(settle));
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    baseAlpha = 1 - leave;
+    ctx.globalAlpha = baseAlpha;
+    const keepR = R; R = keepR * zoom;
+    ctx.textBaseline = 'middle';
+    ctx.lineCap = 'round';
+
+    for (const ring of rings) {
+      const spin = wrap(ring.phase + clock * ring.speed) * (1 - settle);
+      const A = a => a + spin;
+      ctx.fillStyle = ink + '.9)'; ctx.strokeStyle = ink + '.85)';
+
+      if (ring.kind === 'months') {
+        ctx.lineWidth = 0.6; ctx.strokeStyle = ink + '.35)';
+        arc(ring, A(0), A(TAU), -0.035, 220);
+        for (let m = 0; m < MONTHS * 4; m++) {
+          const a = A(m / (MONTHS * 4) * TAU), big = m % 4 === 0;
+          const p = project(ring, a, -0.035), q = project(ring, a, big ? -0.07 : -0.05);
+          ctx.lineWidth = big ? 1.1 : 0.6; ctx.strokeStyle = ink + (big ? '.85)' : '.35)');
+          ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+        }
+        ctx.font = `500 ${Math.max(9, R * 0.022)}px ${font}`;
+        for (let m = 0; m < MONTHS; m++) ringText(ring, A(ang(m) - 0.05), monthNames[m % 12], Math.max(9, R * 0.022), 0.01);
+        ctx.font = `600 ${Math.max(12, R * 0.04)}px ${font}`;
+        ringText(ring, A(0.04), '2025', Math.max(12, R * 0.04), 0.07);
+        ringText(ring, A(Math.PI + 0.04), '2026', Math.max(12, R * 0.04), 0.07);
+        continue;
+      }
+      if (ring.kind === 'dots') {
+        for (let i = 0; i < ring.n; i++) dot(ring, A(i / ring.n * TAU), i % 6 ? 0.9 : 1.8);
+        continue;
+      }
+      // data rings
+      ctx.lineWidth = 0.5; ctx.strokeStyle = ink + '.18)';
+      arc(ring, A(0), A(TAU), 0, 200);
+      const size = R * LABEL;
+      ctx.font = `500 ${Math.max(9, R * 0.019)}px ${font}`;
+      ctx.fillStyle = ink + '.45)';
+      ctx.font = `400 ${size}px ${font}`;
+      for (const it of ring.laid) {
+        if (it.title) {
+          if (!it.text) continue;
+          ctx.font = `500 ${size}px ${font}`; ctx.fillStyle = ink + '.42)';
+          ringText(ring, A(it.at), it.text, size, it.lane);
+          ctx.font = `400 ${size}px ${font}`;
+          continue;
+        }
+        ctx.fillStyle = ink + '.92)'; ctx.strokeStyle = ink + '.92)';
+        if (ring.kind === 'exp') {
+          if (it.a2 > it.a + 0.01) { ctx.lineWidth = 2.4; arc(ring, A(it.a), A(it.a2), -0.02); }
+          dot(ring, A(it.a), 2.2, -0.02);
+        } else if (ring.kind === 'award') tri(ring, A(it.a), 1, -0.035);
+        else dot(ring, A(it.a), 1.8, -0.02);
+        ctx.fillStyle = ink + '.78)';
+        if (!it.text) continue;
+        if (it.at - it.a > 0.02) {                         // a thin leader when the label had to move along
+          ctx.lineWidth = 0.5; ctx.strokeStyle = ink + '.3)'; arc(ring, A(it.a), A(it.at), it.lane > 0 ? 0.008 : -0.045);
+        }
+        ringText(ring, A(it.at + 0.006), it.text, size, it.lane);
+      }
+    }
+    R = keepR;
+    ctx.globalAlpha = 1;
+  };
+
+  /* ── loop, only while the intro is on screen ───────────── */
+  let raf = 0, visible = true;
+  const loop = now => { readScroll(); draw(now); raf = visible ? requestAnimationFrame(loop) : 0; };
+  const start = () => { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(root);
+  addEventListener('resize', () => { resize(); if (!raf) draw(performance.now()); }, { passive: true });
+  if (reduced) addEventListener('scroll', () => { if (!raf) { readScroll(); draw(performance.now()); } }, { passive: true });
+  resize();
+  const counts = root.querySelector('[data-orbit-counts]');
+  if (counts) counts.textContent = EN
+    ? `Work ${D.projects.length} · Awards ${D.awards.length} · Experience ${D.experience.length}`
+    : `작업 ${D.projects.length} · 수상 ${D.awards.length} · 경력 ${D.experience.length}`;
+  layout();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { layout(); start(); });
+  start();
+}

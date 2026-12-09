@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=awards-20261209">
+  <link rel="stylesheet" href="css/style.css?v=orbit-20261209">
 </head>
 <body>
   <a class="skip" href="#/index">Skip to content</a>
@@ -44,10 +44,7 @@
     <nav class="nav-links" id="nav-links" aria-label="Primary">
       <a href="#/index" data-nav="index">Work</a>
       <a href="#/about" data-nav="about">About</a>
-      <a href="#/letter" data-nav="letter">Letter</a>
       <a href="#/process" data-nav="process">Process</a>
-      <a href="#/recognition" data-nav="recognition">Recognition</a>
-      <a href="#/guestbook" data-nav="guestbook">Guestbook</a>
       <a href="#/contact" data-nav="contact" class="nav-contact">Contact</a>
     </nav>
     <a class="lang-toggle" id="lang-toggle" href="?lang=en#/" aria-label="Switch to English"><span lang="ko">KO</span><span aria-hidden="true">/</span><span lang="en">EN</span></a>
@@ -58,6 +55,18 @@
 
   <!-- ─────────────────────────── HOME ─────────────────────────── -->
   <main id="home" class="view" hidden>
+
+    <section class="orbit" id="orbit" aria-label="포트폴리오 타임라인 2025–2026">
+      <div class="orbit-stick">
+        <canvas class="orbit-canvas" aria-hidden="true"></canvas>
+        <div class="orbit-center">
+          <span class="mono">Portfolio 2025 — 2026</span>
+          <strong>Yebum Ko</strong>
+          <span class="orbit-counts mono" data-orbit-counts></span>
+        </div>
+        <span class="orbit-hint mono" aria-hidden="true">Scroll</span>
+      </div>
+    </section>
 
     <section class="intro" id="reel" aria-labelledby="intro-title">
       <div class="showreel" id="showreel" aria-label="대표 프로젝트 쇼릴">
@@ -404,12 +413,12 @@
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/data.js?v=experience-20261209"></script>
-  <script src="js/image-sizes.js?v=award-title-20261209"></script>
-  <script src="js/deck-pages.js?v=award-title-20261209"></script>
-  <script src="js/making.js?v=award-title-20261209"></script>
-  <script src="js/i18n-en.js?v=awards-20261209"></script>
+  <script src="js/image-sizes.js?v=orbit-20261209"></script>
+  <script src="js/deck-pages.js?v=orbit-20261209"></script>
+  <script src="js/making.js?v=orbit-20261209"></script>
+  <script src="js/i18n-en.js?v=orbit-20261209"></script>
   <script src="js/showreel.js?v=full-color-20261209"></script>
-  <script type="module" src="js/app.js?v=awards-20261209"></script>
+  <script type="module" src="js/app.js?v=orbit-20261209"></script>
   <script src="js/inquiry.js?v=direct-send-20261026"></script>
   <script src="js/guestbook.js?v=paged-auth-20261122"></script>
 </body>
