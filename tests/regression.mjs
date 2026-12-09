@@ -138,12 +138,16 @@ try {
     assert.equal(await page.locator('#index-list a[href="#/work/FlatDepth"] .row-award .award-icon').count(), 1, 'selected Flat Depth has the recognition icon');
     assert.equal(await page.locator('.legend .award-icon').count(), 1, 'the index legend uses the same recognition icon');
     assert.equal(await page.locator('#stat-awards').textContent(), '14', 'recognition count includes the museum selection and Dalant award');
+    assert.equal(await page.locator('#awards .award-row').count(), 14, 'all awards remain in the redesigned list');
+    assert.deepEqual(await page.locator('#awards .award-year').allTextContents(), ['2026', '2025'], 'awards are separated by year');
+    assert.equal(await page.locator('#awards').evaluate(el => el.tagName), 'OL', 'awards have list semantics');
     assert.equal(await page.locator('#education').count(), 0, 'education is removed from the site');
     assert.equal(await page.locator('#about #experience li').count(), 21, 'experience appears directly below the about section');
     assert.equal(await page.locator('#experience li:visible').count(), 12, 'twelve recent experiences are visible before expansion');
     assert.ok((await page.locator('#experience').boundingBox()).width > 900, 'experience uses the full desktop content width');
     await page.locator('#exp-more').click();
     assert.equal(await page.locator('#experience li:visible').count(), 21, 'the full experience list can be opened');
+    assert.deepEqual(await page.locator('#experience .cv-year:visible').allTextContents(), ['2026', '2025'], 'experience is separated by year');
     await page.locator('#exp-more').click();
     const flatDepthRecognition = page.locator('#awards .award-row').filter({ has: page.locator('.award-project', { hasText: 'Flat Depth' }) });
     assert.equal(await flatDepthRecognition.count(), 1, 'Flat Depth selection appears in recognition');
