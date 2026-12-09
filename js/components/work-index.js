@@ -1,17 +1,49 @@
 // createWorkIndex owns its markup and DOM interactions.
 export function createWorkIndex({ D, t, $, $$, esc, pad2, src, imageDimensions, responsive, projectDiscs, TOTAL, settleReveals }) {
   const awardIcon = '<svg class="award-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v2a4 4 0 0 0 4 4m7-6h3v2a4 4 0 0 1-4 4M12 13v5m-4 2h8"/></svg>';
+  const MAKING = window.PORTFOLIO_MAKING || {};
+  const featured = (D.featured || []).filter(id => D.projects.some(p => p.id === id));
+  const pair = v => Array.isArray(v) ? t(v[0], v[1]) : (v || '');
+  function renderSelected() {
+    const list = $('#selected-list');
+    if (!list) return;
+    list.innerHTML = featured.map((id, i) => {
+      const p = D.projects.find(q => q.id === id), mk = MAKING[id] || {};
+      const steps = (mk.steps || []).map(s => s.key);
+      const stepName = { plan: t('기획', 'Planning'), design: t('디자인', 'Design'), dev: t('개발', 'Development') };
+      return `
+      <li class="selected-item${i % 2 ? ' selected-item--flip' : ''}" data-reveal>
+        <a class="selected-media card" href="#/work/${p.id}" aria-label="${esc(p.fullTitle)} ${t('프로젝트 보기', 'view project')}">
+          <img src="${src(p.cover)}"${imageDimensions(p.cover)}${responsive(p.cover, '(max-width: 900px) 100vw, 60vw')} alt="" loading="lazy" decoding="async">
+        </a>
+        <div class="selected-copy">
+          <span class="mono dim">${pad2(i + 1)} / ${esc(projectDiscs(p).map(d => d.label).join(' / '))} · ${esc(p.year)}</span>
+          <h3><a href="#/work/${p.id}">${esc(p.fullTitle)}</a></h3>
+          <p class="selected-tagline">${esc(pair(mk.tagline) || p.context)}</p>
+          <dl class="selected-facts">
+            <div><dt class="mono dim">${t('맥락', 'Context')}</dt><dd>${esc(p.context)}</dd></div>
+            ${mk.role ? `<div><dt class="mono dim">${t('역할', 'Role')}</dt><dd>${esc(pair(mk.role))}</dd></div>` : ''}
+            ${p.awards.length ? `<div><dt class="mono dim">${t('수상', 'Award')}</dt><dd>${esc(p.awards[0])}</dd></div>` : ''}
+          </dl>
+          ${steps.length ? `<div class="selected-steps" aria-label="${t('제작 과정 바로 보기', 'Jump to making steps')}">${steps.map((k, j) => `<a href="#/work/${p.id}/${k}"><span class="mono dim">${pad2(j + 1)}</span>${stepName[k]}</a>`).join('')}</div>` : ''}
+          <a class="selected-go" href="#/work/${p.id}">${t('프로젝트 보기', 'View project')} <span aria-hidden="true">↗</span></a>
+        </div>
+      </li>`;
+    }).join('');
+  }
   function renderIndex() {
+    renderSelected();
     const list = $('#index-list'), filters = $('#filters'), section = $('#index');
-    const counts = D.projects.reduce((m, p) => {
+    const others = D.projects.filter(p => !featured.includes(p.id));
+    const counts = others.reduce((m, p) => {
       p.disciplines.forEach(key => { m[key] = (m[key] || 0) + 1; });
       return m;
     }, {});
-    const tabs = [{ key: 'all', label: 'All', n: TOTAL }, ...D.disciplines.map(d => ({ key: d.key, label: d.label, n: counts[d.key] || 0 }))];
+    const tabs = [{ key: 'all', label: 'All', n: others.length }, ...D.disciplines.map(d => ({ key: d.key, label: d.label, n: counts[d.key] || 0 }))];
     filters.innerHTML = tabs.map((t, i) =>
       `<button type="button" class="filter" role="tab" data-filter="${t.key}" aria-selected="${i === 0}">${esc(t.label)}<sup>${pad2(t.n)}</sup></button>`).join('');
 
-    const ordered = [...D.projects].sort((a, b) => Number(b.year) - Number(a.year));
+    const ordered = [...others].sort((a, b) => Number(b.year) - Number(a.year));
     list.innerHTML = ordered.map((p, i) => `
       <li data-disc="${esc(p.disciplines.join(' '))}" data-cover="${esc(p.thumb || p.cover)}">
         <a class="row-link" href="#/work/${p.id}" data-reveal="card" data-thumb="${src(p.thumb || p.cover, true)}">
@@ -62,7 +94,7 @@ export function createWorkIndex({ D, t, $, $$, esc, pad2, src, imageDimensions, 
         el.hidden = activeFilter !== 'all' && !disciplines.has(activeFilter);
         if (!el.hidden) visible++;
       });
-      workCount.textContent = visible + ' / ' + TOTAL + t(' projects · 최신 연도순', ' projects · newest first');
+      workCount.textContent = visible + ' / ' + others.length + t(' projects · 최신 연도순', ' projects · newest first');
       workEmpty.hidden = visible !== 0;
       layoutMasonry();
       if (filtering) settleReveals(list);

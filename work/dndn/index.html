@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=jaltayo-trim-20261204">
+  <link rel="stylesheet" href="css/style.css?v=making-20261209">
 </head>
 <body>
   <a class="skip" href="#/index">Skip to content</a>
@@ -42,8 +42,9 @@
       <span class="brand-name">Yebum Ko</span>
     </a>
     <nav class="nav-links" id="nav-links" aria-label="Primary">
-      <a href="#/index" data-nav="index">Work</a>
+      <a href="#/selected" data-nav="index">Work</a>
       <a href="#/about" data-nav="about">About</a>
+      <a href="#/letter" data-nav="letter">Letter</a>
       <a href="#/process" data-nav="process">Process</a>
       <a href="#/recognition" data-nav="recognition">Recognition</a>
       <a href="#/guestbook" data-nav="guestbook">Guestbook</a>
@@ -83,7 +84,7 @@
         </div>
       </div>
       <div class="intro-after site-pad">
-        <div class="intro-after-copy"><p>Media Art · XR · UX · Motion</p><a href="#/index">전체 프로젝트 보기 ↗</a></div>
+        <div class="intro-after-copy"><p>Media Art · XR · UX · Motion</p><a href="#/selected">대표작 보기 ↗</a><a href="#/letter">자기소개서 ↗</a></div>
         <dl class="stats">
           <div><dt class="mono">Projects</dt><dd id="stat-projects">31</dd></div>
           <div><dt class="mono">Recognition</dt><dd id="stat-awards">14</dd></div>
@@ -92,11 +93,20 @@
       </div>
     </section>
 
+    <!-- SELECTED WORK -->
+    <section class="selected site-pad" id="selected" aria-labelledby="selected-h">
+      <div class="sec-head">
+        <h2 class="h2" id="selected-h" data-reveal>Selected work.</h2>
+        <p class="sec-sub" data-reveal>대표작 네 개입니다. 작품마다 기획, 디자인, 개발 단계의 중간 결과물과 설명을 함께 볼 수 있습니다.</p>
+      </div>
+      <ol class="selected-list" id="selected-list"></ol>
+    </section>
+
     <!-- INDEX -->
     <section class="index site-pad is-grid" id="index" aria-labelledby="index-h">
       <div class="sec-head">
-        <h2 class="h2" id="index-h" data-reveal>All projects.</h2>
-        <p class="sec-sub" data-reveal>프로젝트를 이미지와 핵심 정보로 살펴보세요. 분야별로 작업을 둘러볼 수 있습니다.</p>
+        <h2 class="h2" id="index-h" data-reveal>More work.</h2>
+        <p class="sec-sub" data-reveal>대표작 외의 작업입니다. 분야별로 골라 볼 수 있습니다.</p>
       </div>
       <div class="index-bar">
         <div class="filters" id="filters" role="tablist" aria-label="작업 분야 필터"></div>
@@ -141,6 +151,7 @@
             <div><dt class="mono dim">Focus</dt><dd>Media Art · VR/AR · UX/UI</dd></div>
             <div><dt class="mono dim">Available</dt><dd>Freelance · Collaboration</dd></div>
           </dl>
+          <a class="about-process-link" href="#/letter">자기소개서 읽기 <span aria-hidden="true">↗</span></a>
           <a class="about-process-link" href="#/process">제작 과정을 살펴보기 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -189,6 +200,93 @@
     </div></section>
     <div class="static-project-copy"><p class="pd-lead">든든 AI는 AI 기술을 활용하여 누구나 쉽게 콘텐츠를 제작하고 수익을 창출할 수 있도록 돕는 서비스 프로젝트이다. 특히 디지털 콘텐츠 제작 경험이 부족한 사용자들도 AI를 활용해 간단한 과정만으로 숏폼 영상 콘텐츠를 제작하고 업로드할 수 있도록 돕는 것을 목표로 한다. 이 프로젝트는 콘텐츠 제작의 진입 장벽을 낮추고, AI 기반 창작 환경을 통해 새로운 형태의 개인 수익 창출 모델을 제안한다.</p><section><h2>중장년층에게 높은 숏폼 콘텐츠 제작 진입 장벽</h2><p>유튜브 쇼츠, 틱톡 등 숏폼 콘텐츠 시장이 빠르게 성장하면서 개인이 콘텐츠로 수익을 창출할 기회가 커지고 있다. 하지만 영상 기획, 편집, 제작 과정은 여전히 많은 시간과 기술을 요구해 디지털 제작 환경에 익숙하지 않은 사용자에게는 진입 장벽이 된다. 특히 중장년층은 콘텐츠 제작 도구에 대한 접근성이 낮아 이 흐름에 참여하기 어렵다.</p></section><section><h2>간단한 단계로 숏폼을 만드는 AI 콘텐츠 제작 서비스</h2><p>든든 AI는 AI 기반 자동 콘텐츠 제작 시스템을 통해 누구나 간단한 과정만으로 숏폼 영상을 제작·업로드하고, 부업 형태의 수익 활동을 시작할 수 있도록 기획한 서비스다.</p><p>외부 참여자로 합류해 Figma로 UI/UX 기획과 디자인을 담당하며 서비스 구조와 사용자 경험을 설계했다. 주요 타깃인 중장년층을 고려해 복잡한 기능보다 직관적인 사용 흐름에 중점을 두고, 전체 앱을 단순한 단계로 구성해 AI를 처음 접하는 사용자도 제작 과정을 따라갈 수 있게 했다. 생성형 AI가 영상을 만드는 대기 시간에 사용자가 이탈하지 않도록 진행 상태를 전달하는 로딩 페이지와 인터랙션도 구성했다.</p></section><section><h2>6주 실증: 설문 50명, 5일 만에 조회수 1만 회+</h2><p>Y-Startup 창업 경진대회 프로젝트로, AI를 활용해 영상 아이디어 생성부터 스크립트 작성, 영상 제작까지 이어지는 콘텐츠 제작 흐름을 제안하는 서비스 콘셉트와 UI/UX 설계를 완성했다.</p><p>팀은 6주 동안 설문, 커뮤니티, 실제 제작, 오프라인 교육으로 이어지는 행동 기반 검증을 진행했다. 중장년층 50명 설문에서 통합된 AI 툴이 필요하다는 응답이 90%, 유료 사용 의향이 80%였고, 5일 안에 유튜브 채널을 개설해 누적 조회수 1만 회 이상을 달성하며 수익화 가능성 PoC를 확보했다. 오프라인 실습 특강은 모집 24시간 안에 정원이 마감됐고, 수강생이 1시간 안에 영상 제작·발행에 성공했다.</p></section></div>
   </article></main>
+
+  <main id="letter" class="letter-page view" hidden aria-labelledby="letter-title">
+    <header class="letter-hero site-pad">
+      <span class="mono dim">COVER LETTER / 자기소개서</span>
+      <h1 id="letter-title">보이지 않는 신호를<br>사람이 느끼는 경험으로 만듭니다.</h1>
+      <p>뇌파, 손짓, 음악처럼 눈에 보이지 않는 신호를 받아 사람이 보고 만지고 기억하는 경험으로 바꾸는 인터랙티브 콘텐츠 개발자 고예범입니다. 누구에게 어떤 경험이 필요한지 정하는 기획부터 화면 디자인, 실제로 동작하는 코드까지 직접 이어서 만듭니다.</p>
+      <ol class="letter-index" aria-label="역량 목록">
+        <li><a href="#letter-1" data-letter-jump><span class="mono">01</span>경험 설계</a></li>
+        <li><a href="#letter-2" data-letter-jump><span class="mono">02</span>감각을 기준으로</a></li>
+        <li><a href="#letter-3" data-letter-jump><span class="mono">03</span>직접 구현</a></li>
+        <li><a href="#letter-4" data-letter-jump><span class="mono">04</span>AI 활용</a></li>
+        <li><a href="#letter-5" data-letter-jump><span class="mono">05</span>협업</a></li>
+      </ol>
+    </header>
+
+    <section class="letter-skill site-pad" id="letter-1" aria-labelledby="letter-1-title">
+      <div class="letter-skill-head"><span class="mono dim">01 / 경험 설계</span><h2 id="letter-1-title">누구에게 어떤 경험이 필요한지부터 정합니다</h2></div>
+      <div class="letter-skill-body">
+        <p>Neuroscape를 시작할 때 교사 20명 이상과 교육기관 관계자 5명 이상을 만나, 교사에게 필요한 것은 더 긴 휴식이 아니라 짧은 시간이라도 업무에서 분리되는 경험이라는 것을 확인했습니다. 그래서 공강이나 점심시간에 쓸 수 있는 10분 세션과 VR 착용부터 결과 리포트까지의 5단계 흐름을 설계했고, 이 작업은 2026 실감미디어 경진대회 최우수상을 받았습니다.</p>
+        <p>FEELD에서도 61명 설문으로 ‘손을 움직이면 화면과 소리가 바로 달라지는 체험’이라는 설계 원칙을 먼저 정한 뒤, 관람 동선과 손 동작별 화면 전환 조건을 표로 정리했습니다.</p>
+        <ul class="letter-proof" aria-label="증명 자료">
+          <li><a href="#/work/Neuroscape/plan"><span class="mono dim">기획</span>Neuroscape 페르소나와 사용자 여정 ↗</a></li>
+          <li><a href="#/work/FEELD/plan"><span class="mono dim">기획</span>FEELD 설문 결과와 화면 전환 조건 ↗</a></li>
+          <li><a href="#/recognition"><span class="mono dim">수상</span>2026 실감미디어 경진대회 최우수상 ↗</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="letter-skill site-pad" id="letter-2" aria-labelledby="letter-2-title">
+      <div class="letter-skill-head"><span class="mono dim">02 / 감각을 기준으로</span><h2 id="letter-2-title">막연한 느낌을 조정할 수 있는 값으로 바꿉니다</h2></div>
+      <div class="letter-skill-body">
+        <p>몰입형 미디어아트 「파국의 궤도」에서는 단테의 『신곡』 속 감정을 장면마다 나누고, 영상의 속도와 밝기, 움직임의 세기, 사운드의 리듬으로 옮겼습니다. 잠비나이 〈소멸의시간〉 공연 영상에서는 차가운 청록에서 붉은색과 분홍색을 거쳐 다시 청록으로 돌아오는 색의 흐름을 음악의 전개에 맞췄습니다.</p>
+        <p>디자인에서도 같은 방식으로 일합니다. FEELD는 숲의 감각을 잎 실루엣과 라임 컬러, 손을 안내하는 아이콘과 진행 막대로 정리했고, Neuroscape의 마음 리포트는 측정한 값만으로 점수와 흐름을 보여주도록 만들었습니다.</p>
+        <ul class="letter-proof" aria-label="증명 자료">
+          <li><a href="#/work/XrStudio"><span class="mono dim">작품</span>파국의 궤도 ↗</a></li>
+          <li><a href="#/work/TimeOfExtinction"><span class="mono dim">작품</span>잠비나이 〈소멸의시간〉 공연 비주얼 ↗</a></li>
+          <li><a href="#/work/FEELD/design"><span class="mono dim">디자인</span>FEELD 브랜드와 체험 UI ↗</a></li>
+          <li><a href="#/work/Neuroscape/design"><span class="mono dim">디자인</span>Neuroscape 운영 화면과 마음 리포트 ↗</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="letter-skill site-pad" id="letter-3" aria-labelledby="letter-3-title">
+      <div class="letter-skill-head"><span class="mono dim">03 / 직접 구현</span><h2 id="letter-3-title">기획한 경험을 동작하는 코드로 만듭니다</h2></div>
+      <div class="letter-skill-body">
+        <p>경험에 맞춰 Unity, TouchDesigner, 웹 기술과 센서를 고르고 직접 연결합니다. FEELD에서는 테크 리드로 Leap Motion 손 인식을 Gaussian Splatting 숲의 반응으로 잇고, 손 떨림이 화면을 흔드는 문제를 필터를 직접 만들어 해결했습니다. 잘타요VR에서는 버스가 아이를 놀라게 하지 않도록 정차 곡선을 계산했습니다.</p>
+        <p>결과는 숫자로 확인합니다. MATMI의 메뉴판 인식은 테스트 메뉴판 12장 기준으로 45개 음식 중 4개(9%)에서 45개(100%)로 올렸고, Neuroscape는 실제 측정 로그를 보고 감정 분류 기준을 고쳤습니다.</p>
+        <ul class="letter-proof" aria-label="증명 자료">
+          <li><a href="#/work/FEELD/dev"><span class="mono dim">개발</span>FEELD 손 위치 필터 코드 ↗</a></li>
+          <li><a href="#/work/JalTayo/dev"><span class="mono dim">개발</span>잘타요VR 버스 정차 곡선 ↗</a></li>
+          <li><a href="#/work/MATMI/dev"><span class="mono dim">개발</span>MATMI 인식률 9% → 100% ↗</a></li>
+          <li><a href="#/work/Neuroscape/dev"><span class="mono dim">개발</span>Neuroscape 뇌파 분류 백엔드 ↗</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="letter-skill site-pad" id="letter-4" aria-labelledby="letter-4-title">
+      <div class="letter-skill-head"><span class="mono dim">04 / AI 활용</span><h2 id="letter-4-title">AI로 빠르게 만들고, 판단은 직접 합니다</h2></div>
+      <div class="letter-skill-body">
+        <p>코드와 시안의 첫 버전은 Claude Code와 Codex로 빠르게 만들고, 무엇을 남길지와 색, 타이밍, 구도 같은 마무리는 직접 정합니다. MATMI를 다시 만들 때는 AI가 만든 시안이 로고와 색까지 바꿔 버린 것을 보고, MATMI다운 요소는 지키고 배치만 가져오는 식으로 다섯 군데를 고쳤습니다.</p>
+        <p>실감수제비에서는 Varco 3D로 캐릭터를, Suno로 배경음악을 만들었고, 동작 인식과 게임 규칙은 직접 설계했습니다. 어떤 일을 AI에 맡기고 어떤 일을 직접 했는지는 Process 페이지에 작품별로 나눠 적었습니다.</p>
+        <ul class="letter-proof" aria-label="증명 자료">
+          <li><a href="#/process"><span class="mono dim">과정</span>AI 활용 제작 과정 ↗</a></li>
+          <li><a href="#/process/MATMI"><span class="mono dim">기록</span>MATMI 초안 · 판단 · 수정 기록 ↗</a></li>
+          <li><a href="#/process/SilgamSujevi"><span class="mono dim">결과</span>실감수제비 AI 활용 범위 ↗</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="letter-skill site-pad" id="letter-5" aria-labelledby="letter-5-title">
+      <div class="letter-skill-head"><span class="mono dim">05 / 협업</span><h2 id="letter-5-title">서로 다른 생각을 하나의 흐름으로 모읍니다</h2></div>
+      <div class="letter-skill-body">
+        <p>한국과 헝가리 학생이 함께한 MATMI에서는 의견이 갈릴 때마다 각자가 풀려는 문제를 먼저 확인했습니다. 팀원이 김밥을 설명하다 막힌 경험에서 문제를 찾았고, 이를 ‘찍고, 보고, 이해하고, 고르기’라는 하나의 사용 흐름으로 정리해 4일 만에 시연할 수 있는 결과를 만들었습니다. 이 프로젝트는 2026 Global Start-up Design Thinking Hackathon에서 대상을 받았습니다.</p>
+        <ul class="letter-proof" aria-label="증명 자료">
+          <li><a href="#/work/MATMI/plan"><span class="mono dim">기획</span>MATMI 문제 정의와 사용 흐름 ↗</a></li>
+          <li><a href="#/recognition"><span class="mono dim">수상</span>Global Start-up Design Thinking Hackathon 대상 ↗</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="letter-end site-pad" aria-labelledby="letter-end-title">
+      <span class="mono dim">NEXT</span>
+      <h2 id="letter-end-title">기획부터 구현까지 이어가는 콘텐츠 개발자가 되고 싶습니다.</h2>
+      <p>앞으로도 새로운 도구를 익히고 실제 공간과 기기에서 확인하는 과정을 이어가며, 사람들이 직접 보고 움직이고 기억할 수 있는 경험을 만들겠습니다.</p>
+      <div class="letter-end-links"><a href="#/selected">대표작 보기 ↗</a><a href="#/contact">연락하기 ↗</a></div>
+    </section>
+  </main>
 
   <main id="process" class="process-page view" hidden aria-labelledby="process-title">
     <header class="process-hero site-pad"><span class="mono dim">MY PROCESS</span><h1 id="process-title">AI로 빠르게 만들고,<br>손으로 다듬습니다.</h1><p>아이디어를 빨리 확인하고 싶을 때는 AI로 초안을 여러 개 만듭니다. 그중 무엇을 남길지는 작품에 맞춰 직접 고르고, 색과 타이밍, 구도 같은 디테일은 손으로 맞춘 뒤 실제 공간과 기기에서 확인합니다.</p><div class="process-hero-links"><a href="#/process/MATMI">MATMI 수정 기록 ↗</a><a href="#/process/SilgamSujevi">실감수제비 ↗</a><a href="#/process/BeyondTheCenter">Beyond The Center ↗</a><a href="#/process/TeamPL">팀플! ↗</a></div></header>
@@ -272,7 +370,7 @@
     <div class="footer-bar">
       <p class="footer-line">Made by hand, between art and technology.</p>
       <nav class="footer-links" aria-label="Footer">
-        <a href="#/index">Work</a><a href="#/about">About</a><a href="#/process">Process</a><a href="#/recognition">Recognition</a><a href="#/guestbook">Guestbook</a>
+        <a href="#/selected">Work</a><a href="#/about">About</a><a href="#/letter">Letter</a><a href="#/process">Process</a><a href="#/recognition">Recognition</a><a href="#/guestbook">Guestbook</a>
         <a href="https://github.com/yebum" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
       <p class="mono dim">© 2026 Yebum Ko · Seoul</p>
@@ -325,12 +423,13 @@
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=jaltayo-trim-20261204"></script>
-  <script src="js/image-sizes.js?v=jaltayo-trim-20261204"></script>
-  <script src="js/deck-pages.js?v=jaltayo-trim-20261204"></script>
-  <script src="js/i18n-en.js?v=jaltayo-trim-20261204"></script>
-  <script src="js/showreel.js?v=jaltayo-trim-20261204"></script>
-  <script type="module" src="js/app.js?v=jaltayo-trim-20261204"></script>
+  <script src="js/data.js?v=making-20261209"></script>
+  <script src="js/image-sizes.js?v=making-20261209"></script>
+  <script src="js/deck-pages.js?v=making-20261209"></script>
+  <script src="js/making.js?v=making-20261209"></script>
+  <script src="js/i18n-en.js?v=making-20261209"></script>
+  <script src="js/showreel.js?v=making-20261209"></script>
+  <script type="module" src="js/app.js?v=making-20261209"></script>
   <script src="js/inquiry.js?v=direct-send-20261026"></script>
   <script src="js/guestbook.js?v=paged-auth-20261122"></script>
 </body>

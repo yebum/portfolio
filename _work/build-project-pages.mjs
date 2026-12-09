@@ -115,6 +115,21 @@ processHtml = setMeta(processHtml, 'property', 'og:description', 'AI로 빠르�
 await mkdir(resolve(root, 'process'), { recursive: true });
 await writeFile(resolve(root, 'process/index.html'), processHtml.trimEnd() + '\n');
 urls.push(processUrl);
+const letterUrl = `${origin}/letter/`;
+let letterHtml = template
+  .replace(/(<img )src="assets\/img\/Neuroscape-Reel.webp" srcset=/, '$1data-src="assets/img/Neuroscape-Reel.webp" data-srcset=')
+  .replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  <base href="/">')
+  .replace('<main id="home" class="view">', '<main id="home" class="view" hidden>')
+  .replace('<main id="letter" class="letter-page view" hidden', '<main id="letter" class="letter-page view"')
+  .replace(/<title>[^<]*<\/title>/, '<title>자기소개서 — 고예범</title>')
+  .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${letterUrl}">`);
+letterHtml = setMeta(letterHtml, 'name', 'description', '고예범 자기소개서: 경험 설계, 감각을 기준으로 바꾸는 디자인, 직접 구현, AI 활용, 협업 역량과 포트폴리오 속 증명 자료.');
+letterHtml = setMeta(letterHtml, 'property', 'og:url', letterUrl);
+letterHtml = setMeta(letterHtml, 'property', 'og:title', '자기소개서 — 고예범');
+letterHtml = setMeta(letterHtml, 'property', 'og:description', '보이지 않는 신호를 사람이 느끼는 경험으로 만드는 인터랙티브 콘텐츠 개발자.');
+await mkdir(resolve(root, 'letter'), { recursive: true });
+await writeFile(resolve(root, 'letter/index.html'), letterHtml.trimEnd() + '\n');
+urls.push(letterUrl);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`;
 await writeFile(resolve(root, 'sitemap.xml'), sitemap);
 console.log(`Built ${projects.length} project pages and sitemap.xml`);

@@ -17,7 +17,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pad2 = n => String(n).padStart(2, '0');
-  const src = (name, sm) => `assets/img/${encodeURIComponent(name)}${sm ? '-sm' : ''}.webp`;
+  const src = (name, sm) => name.includes('/') ? name : `assets/img/${encodeURIComponent(name)}${sm ? '-sm' : ''}.webp`;
   const imageSizes = window.PORTFOLIO_IMAGE_SIZES || {};
   const imageDimensions = name => Object.hasOwn(imageSizes, name)
     ? ` width="${imageSizes[name][0]}" height="${imageSizes[name][1]}"`
@@ -51,6 +51,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
   const home = $('#home');
   const detail = $('#detail');
   const processPage = $('#process');
+  const letterPage = $('#letter');
 
   /* ── reveal on scroll ─────────────────────────────── */
   const reveals = createScrollReveal();
@@ -82,7 +83,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
   releaseClips = projectDetail.releaseClips;
 
   /* ════════════════════════ ROUTER ════════════════════════ */
-  const SECTIONS = ['top', 'reel', 'index', 'about', 'recognition', 'guestbook', 'contact'];
+  const SECTIONS = ['top', 'reel', 'selected', 'index', 'about', 'recognition', 'guestbook', 'contact'];
   let current = null;          // 'home' | 'detail'
   let homeScroll = 0;          // scroll offset to restore when coming back
   let cameFromHome = false;
@@ -106,10 +107,26 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
       const match = location.pathname.match(/^\/work\/([^/]+)\/?$/);
       if (match) parts.push('work', match[1]);
       if (/^\/process\/?$/.test(location.pathname)) parts.push('process');
+      if (/^\/letter\/?$/.test(location.pathname)) parts.push('letter');
     }
     $('#nav').classList.remove('is-open');
     $('#nav-menu').setAttribute('aria-expanded', 'false');
 
+    if (parts[0] === 'letter') {
+      $('.skip').href = '#/letter';
+      if (current === 'home') { homeScroll = scrollY; cameFromHome = true; }
+      if (current === 'detail') { detail.hidden = true; clearDetail(); }
+      if (current === 'process') processPage.hidden = true;
+      home.hidden = true;
+      letterPage.hidden = false;
+      current = 'letter';
+      sectionClick = false;
+      document.title = t('자기소개서 — 고예범', 'Cover letter — Yebum Ko');
+      setActiveNav('letter');
+      scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+    if (current === 'letter') letterPage.hidden = true;
     if (parts[0] === 'process') {
       const caseIds = ['MATMI', 'SilgamSujevi', 'BeyondTheCenter', 'TeamPL'];
       $('.skip').href = '#/process';
@@ -130,7 +147,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
     if (parts[0] === 'work' && parts[1]) {
       $('.skip').href = `#/work/${parts[1]}`;
       if (current === 'home') { homeScroll = scrollY; cameFromHome = true; }
-      else if (current !== 'detail' && current !== 'process') cameFromHome = false;
+      else if (current !== 'detail' && current !== 'process' && current !== 'letter') cameFromHome = false;
       let id;
       try { id = decodeURIComponent(parts[1]); } catch (_) { location.replace(`/${location.search}#/index`); return; }
       // Former per-artist pages now live as tabs inside one project (e.g. XMF2026-LUCY → XMF2026/LUCY).
@@ -142,18 +159,18 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
       home.hidden = true; detail.hidden = false;
       detail.classList.remove('view'); void detail.offsetWidth; detail.classList.add('view');
       scrollTo({ top: 0, behavior: 'auto' });
-      if (toSub) cancelRouteLayout = afterLayout(() => scrollToSection('artists', false));
+      if (toSub) cancelRouteLayout = afterLayout(() => scrollToSection(typeof toSub === 'string' ? toSub : 'artists', false));
       current = 'detail';
       setActiveNav('index');
       return;
     }
 
-    const section = parts[0] === 'selected' ? 'index' : SECTIONS.includes(parts[0]) ? parts[0] : 'top';
+    const section = SECTIONS.includes(parts[0]) ? parts[0] : 'top';
     $('.skip').href = '#/index';
-    const wasDetail = current === 'detail' || current === 'process';
+    const wasDetail = current === 'detail' || current === 'process' || current === 'letter';
     document.title = 'Yebum Ko — Art × Technology';
     if (wasDetail) {
-      detail.hidden = true; clearDetail(); processPage.hidden = true;
+      detail.hidden = true; clearDetail(); processPage.hidden = true; letterPage.hidden = true;
       home.hidden = false;
       home.classList.remove('view'); void home.offsetWidth; home.classList.add('view');
     }
@@ -188,7 +205,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
   addEventListener('hashchange', route);
   $('.skip').addEventListener('click', e => {
     e.preventDefault();
-    const target = current === 'process' ? $('#process-title') : current === 'detail' ? $('#pd-title') : $('#index-h');
+    const target = current === 'letter' ? $('#letter-title') : current === 'process' ? $('#process-title') : current === 'detail' ? $('#pd-title') : $('#index-h');
     target?.setAttribute('tabindex', '-1');
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
@@ -214,7 +231,13 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
       setActiveNav(id === 'selected' ? 'index' : id);
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['index', 'about', 'recognition', 'guestbook', 'contact'].forEach(id => navIO.observe(document.getElementById(id)));
+  ['selected', 'index', 'about', 'recognition', 'guestbook', 'contact'].forEach(id => navIO.observe(document.getElementById(id)));
+  letterPage.addEventListener('click', e => {
+    const a = e.target.closest('[data-letter-jump]');
+    if (!a) return;
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
   new IntersectionObserver(([e]) => { if (e.isIntersecting && current === 'home') setActiveNav(''); }, { rootMargin: '-45% 0px -50% 0px' }).observe($('#reel'));
 
   /* ── modal (reel) ─────────────────────────────────── */

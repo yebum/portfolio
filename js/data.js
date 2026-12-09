@@ -3227,10 +3227,10 @@ window.PORTFOLIO = {
   ],
   "redirects": {"XMF2026-YOUNHA": "XMF2026/YOUNHA", "XMF2026-LUCY": "XMF2026/LUCY", "XMF2026-hrtzwav": "XMF2026/HRTZWAV", "XMF2026-THEFIX": "XMF2026/THEFIX"},
   "featured": [
-    "TimeOfExtinction",
+    "FEELD",
     "Neuroscape",
-    "BeyondTheCenter",
-    "SilgamSujevi"
+    "JalTayo",
+    "MATMI"
   ],
   "disciplines": [
     {
