@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=full-color-20261209">
+  <link rel="stylesheet" href="css/style.css?v=experience-20261209">
 </head>
 <body>
   <a class="skip" href="#/index">Skip to content</a>
@@ -144,6 +144,12 @@
         </div>
       </div>
 
+      <section class="cv" aria-labelledby="exp-heading">
+        <div class="sec-label cv-head"><h3 id="exp-heading">Experience</h3><span class="mono dim" id="exp-count"></span></div>
+        <ol class="cv-list" id="experience"></ol>
+        <button class="chip chip--light" type="button" id="exp-more" aria-expanded="false">전체 보기</button>
+        <div class="cv-tools"><span class="mono">Tools</span><p class="tools">Figma · Adobe CC · Blender · Unity · TouchDesigner · MadMapper · C# · HTML/CSS/JS</p></div>
+      </section>
     </section>
 
     <!-- RECOGNITION -->
@@ -160,19 +166,6 @@
         <div id="awards" role="rowgroup"></div>
       </div>
 
-      <div class="cv">
-        <div class="cv-col">
-          <div class="sec-label"><span class="mono">Experience</span><span class="mono dim" id="exp-count"></span></div>
-          <ol class="cv-list" id="experience"></ol>
-          <button class="chip chip--light" type="button" id="exp-more" aria-expanded="false">Show all</button>
-        </div>
-        <div class="cv-col">
-          <div class="sec-label"><span class="mono">Education</span><span class="mono dim">03</span></div>
-          <ol class="cv-list" id="education"></ol>
-          <div class="sec-label sec-label--tools"><span class="mono">Tools</span></div>
-          <p class="tools">Figma · Adobe CC · Blender · Unity · TouchDesigner · MadMapper · C# · HTML/CSS/JS</p>
-        </div>
-      </div>
     </section>
   </main>
 
@@ -401,13 +394,13 @@
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=copy-20261209"></script>
+  <script src="js/data.js?v=experience-20261209"></script>
   <script src="js/image-sizes.js?v=making-20261209"></script>
   <script src="js/deck-pages.js?v=making-20261209"></script>
   <script src="js/making.js?v=making-20261209"></script>
-  <script src="js/i18n-en.js?v=full-color-20261209"></script>
+  <script src="js/i18n-en.js?v=experience-20261209"></script>
   <script src="js/showreel.js?v=full-color-20261209"></script>
-  <script type="module" src="js/app.js?v=making-20261209"></script>
+  <script type="module" src="js/app.js?v=experience-20261209"></script>
   <script src="js/inquiry.js?v=direct-send-20261026"></script>
   <script src="js/guestbook.js?v=paged-auth-20261122"></script>
 </body>

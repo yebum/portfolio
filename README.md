@@ -24,7 +24,7 @@ Open http://localhost:5178. Use a local server instead of opening the file direc
 | `js/showreel.js` | First-screen gallery: full-colour artwork, direct project selection and arrow-key navigation |
 | `js/components/work-index.js` | Project list component: cards, animated discipline filters and layout control |
 | `js/components/about.js` | Capability cards component |
-| `js/components/recognition.js` | Awards, experience and education component |
+| `js/components/recognition.js` | Awards and experience component |
 | `js/components/project-detail.js` | Project detail, case study, media and image viewer component |
 | `js/inquiry.js` | Project inquiry validation and FormSubmit form submission |
 | `work/<id>/index.html` | Generated project page with static HTML and unique social/search metadata |

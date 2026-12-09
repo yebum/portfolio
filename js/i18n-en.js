@@ -456,11 +456,6 @@
   set('#showreel-now-title', document.querySelector('.showreel-slide.is-active .showreel-caption strong').textContent);
 
   D.disciplines.forEach(d => { d.ko = d.label; });
-  D.education = [
-    ['2023 — Present', 'Kaywon University of Art & Design', 'Digital Media Design'],
-    ['2022', 'Jeju National University', 'Telecommunications Engineering'],
-    ['2019 — 2021', 'Daegi High School', ''],
-  ];
   D.experience = [
     ['2026.12', 'Artistic Activity Certification as an emerging artist', 'Korean Artists Welfare Foundation'],
     ['2026.11', 'Selected for National Science Museum interactive media open call “Illusions of the Body, Unfamiliar Senses”', 'Flat Depth'],
