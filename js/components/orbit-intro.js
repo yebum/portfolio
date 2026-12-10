@@ -308,7 +308,7 @@ export function createOrbitIntro() {
     if (!standin) return;
     if (t <= 0) { standin.remove(); standin = null; return; }   // only in the DOM while it is opening
     const r0 = R * SPHERE, r1 = Math.hypot(W, H) / 2 + 2;
-    standin.style.clipPath = `circle(${(r0 + (r1 - r0) * t).toFixed(1)}px at ${cx}px ${cy}px)`;
+    standin.style.clipPath = `circle(${(r0 + (r1 - r0) * t).toFixed(1)}px at ${cx}px ${cy - standin.offsetTop}px)`;
     standin.style.opacity = String(Math.min(1, t * 4));
     standin.style.visibility = t > 0 ? 'visible' : 'hidden';
   };
@@ -323,11 +323,15 @@ export function createOrbitIntro() {
       done = end; root.classList.toggle('is-done', end);
       if (end && standin) { standin.remove(); standin = null; }   // the real showreel is in place now
     }
+    hideNav(!end && progress < 0.62 && root.getClientRects().length > 0);
     if (!end) draw(now);
     raf = visible ? requestAnimationFrame(loop) : 0;
   };
+  // the header steps aside while the orbit owns the screen and returns before the showreel opens
+  let navHidden = false;
+  const hideNav = on => { if (on !== navHidden) { navHidden = on; document.documentElement.classList.toggle('orbit-nav-hidden', on); } };
   const start = () => { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(root);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); else hideNav(false); }).observe(root);
   addEventListener('resize', () => { resize(); if (!raf) draw(performance.now()); }, { passive: true });
   if (reduced) addEventListener('scroll', () => { if (!raf) { readScroll(); draw(performance.now()); } }, { passive: true });
   resize();
