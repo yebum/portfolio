@@ -2351,3 +2351,10 @@ a.award-source:hover { color: var(--ink); }
   .contact-row > .mono:first-child, .contact-row .email, .contact-row .chips, .contact-row #clock { grid-column: 1; grid-row: auto; justify-self: start; padding-top: 0; }
   .footer-bar { grid-template-columns: 1fr; }
 }
+
+/* orbit owns the first screen: header steps aside, visual sits in the true centre */
+.nav { transition: border-color .3s var(--ease), transform .5s var(--ease); }
+.orbit-nav-hidden .nav:not(.is-open) { transform: translateY(-100%); }
+.orbit { margin-top: calc(-1 * var(--nav-h, 72px)); }
+.orbit-stick { top: 0; height: 100vh; height: 100svh; }
+.orbit-standin { top: var(--nav-h, 72px); }
