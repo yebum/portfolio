@@ -390,7 +390,6 @@
     if (el) el.setAttribute(name, copy);
   };
   const staticCopy = {
-    '.intro-after-copy a': 'Explore all projects ↗',
     '.index .sec-head .sec-sub': 'From live visuals to interactive systems. Explore projects by discipline.',
     '#work-empty': 'No projects found in this discipline.',
     '.index-head span:nth-child(3)': 'Discipline',
