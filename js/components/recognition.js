@@ -28,8 +28,6 @@ export function createRecognition({ D, t, $, $$, esc, pad2, externalUrl, TOTAL }
     }).join('');
     $('#exp-count').textContent = pad2(D.experience.length);
 
-    $('#stat-projects').textContent = TOTAL;
-    $('#stat-awards').textContent = D.awards.length;
   }
 
   return renderRecognition;

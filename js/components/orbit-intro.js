@@ -192,9 +192,12 @@ export function createOrbitIntro() {
   const draw = now => {
     const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
     if (!reduced) clock += dt;
-    const magic = ease(progress / 0.34);                   // rings flatten into a turning magic circle
-    const sphere = ease((progress - 0.3) / 0.36);          // and fold up into one sphere
-    const reveal = ease((progress - 0.68) / 0.3);          // the sphere opens into the showreel
+    const magic = ease(progress / 0.28);                   // rings flatten into a turning magic circle
+    const sphere = ease((progress - 0.24) / 0.3);          // and fold up into one sphere
+    const open = Math.min(1, Math.max(0, (progress - 0.54) / 0.42));  // then it fills with the showreel
+    const widen = ease((open - 0.38) / 0.62);
+    const stage = progress > 0.15 ? stageBox() : null;
+    cy = H / 2 + (stage ? (stage.y + stage.h / 2 - H / 2) * sphere : 0);   // the sphere settles on the reel's own centre
     const free = 1 - magic;
     state.tilt = (0.48 + (Math.PI / 2 - 0.48) * magic) * (1 - sphere) + 0.3 * sphere;
     state.lift = Math.cos(state.tilt) * (1 - sphere);
@@ -215,13 +218,13 @@ export function createOrbitIntro() {
       }
     }
     textAlpha = 1 - ease((progress - 0.28) / 0.22);
-    const zoom = 1;
+    const zoom = 1 + 0.45 * widen;                         // the rings drift outwards past the opening picture
     root.style.setProperty('--orbit-name', String(1 - ease((progress - 0.22) / 0.22)));
-    openInto(reveal);
+    openInto(stage ? open : 0, widen, stage, progress > 0.4);
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    baseAlpha = 1 - reveal;
+    baseAlpha = 1 - ease((open - 0.4) / 0.4);
     ctx.globalAlpha = baseAlpha;
     const keepR = R; R = keepR * zoom;
     ctx.textBaseline = 'middle';
@@ -285,14 +288,23 @@ export function createOrbitIntro() {
     ctx.globalAlpha = 1;
   };
 
-  /* ── the sphere opens onto a copy of the showreel that sits exactly where
-        the real one arrives; at the end the copy hands over to the real one ── */
-  let standin = null, standinKey = '';
+  /* ── the showreel grows inside the sphere as a disc, then widens into its own
+        frame: a copy does this exactly where the real one arrives, then hands over ── */
+  let standin = null, standinKey = '', clip = null, slide = null;
   const reel = document.getElementById('reel');
-  const openInto = t => {
+  const realStage = reel && reel.querySelector('.showreel-stage');
+  const stageBox = () => {
+    if (!realStage) return null;
+    const a = reel.getBoundingClientRect(), b = realStage.getBoundingClientRect();
+    if (!b.width) return null;
+    const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
+    return { y: b.top - a.top + navH, w: b.width, h: b.height, r: parseFloat(getComputedStyle(realStage).borderTopLeftRadius) || 0 };
+  };
+  const openInto = (t, widen, stage, warm) => {
     if (!reel) return;
+    if (!warm || !stage) { if (standin) { standin.remove(); standin = null; } return; }   // only in the DOM while it is needed
     const key = (document.getElementById('showreel-count') || {}).textContent || '';
-    if (t > 0 && (!standin || key !== standinKey)) {
+    if (!standin || key !== standinKey) {
       if (standin) standin.remove();
       standin = reel.cloneNode(true);
       standin.removeAttribute('id');
@@ -302,14 +314,17 @@ export function createOrbitIntro() {
       standin.classList.add('orbit-standin');
       standin.setAttribute('aria-hidden', 'true');
       standin.inert = true;
-      canvas.before(standin);
+      canvas.after(standin);
+      clip = standin.querySelector('.showreel-stage');
+      slide = standin.querySelector('.showreel-slide.is-active');
       standinKey = key;
     }
-    if (!standin) return;
-    if (t <= 0) { standin.remove(); standin = null; return; }   // only in the DOM while it is opening
-    const r0 = R * SPHERE, r1 = Math.hypot(W, H) / 2 + 2;
-    standin.style.clipPath = `circle(${(r0 + (r1 - r0) * t).toFixed(1)}px at ${cx}px ${cy - standin.offsetTop}px)`;
-    standin.style.opacity = String(Math.min(1, t * 4));
+    const mix = (a, b, k) => a + (b - a) * k;
+    const disc = Math.min(R * SPHERE, stage.w / 2, stage.h / 2) * ease(t / 0.5);
+    const hw = mix(disc, stage.w / 2, widen), hh = mix(disc, stage.h / 2, widen);
+    clip.style.clipPath = `inset(${(stage.h / 2 - hh).toFixed(1)}px ${(stage.w / 2 - hw).toFixed(1)}px round ${mix(disc, stage.r, widen).toFixed(1)}px)`;
+    if (slide) slide.style.scale = String(mix(0.45, 1, ease(t / 0.5)));   // the picture grows with the disc, never past its own edge
+    standin.style.setProperty('--reel-ui', String(ease((t - 0.8) / 0.2)));   // titles only once the frame is in place
     standin.style.visibility = t > 0 ? 'visible' : 'hidden';
   };
 
@@ -323,7 +338,7 @@ export function createOrbitIntro() {
       done = end; root.classList.toggle('is-done', end);
       if (end && standin) { standin.remove(); standin = null; }   // the real showreel is in place now
     }
-    hideNav(!end && progress < 0.62 && root.getClientRects().length > 0);
+    hideNav(!end && progress < 0.93 && root.getClientRects().length > 0);
     if (!end) draw(now);
     raf = visible ? requestAnimationFrame(loop) : 0;
   };

@@ -78,8 +78,7 @@ try {
         }),left:stage.left,right:stage.right};
     });
     assert.ok(media.top >= media.navBottom - 1 && media.bottom <= media.height + 2, 'entire reel fits below header');
-    const summary = await page.locator('.intro-after').evaluate(el => ({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom}));
-    assert.ok(summary.top >= media.bottom - 1, 'summary follows reel');
+    assert.equal(await page.locator('.intro-after').count(), 0, 'nothing sits between the reel and the projects');
     assert.ok(media.left >= 0 && media.right <= viewport.width, 'reel stays within viewport width');
     assert.equal(await page.locator('.showreel-slide--lab img').first().evaluate(el => getComputedStyle(el).objectFit), 'cover', 'reel keeps edge-to-edge artwork');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'landing and reel have no horizontal overflow');
@@ -142,7 +141,7 @@ try {
     assert.equal(await page.locator('#index-list a[href="#/work/FlatDepth"]').count(), 1, 'Flat Depth appears in the project index');
     assert.equal(await page.locator('#index-list a[href="#/work/FlatDepth"] .row-award .award-icon').count(), 1, 'selected Flat Depth has the recognition icon');
     assert.equal(await page.locator('.legend .award-icon').count(), 1, 'the index legend uses the same recognition icon');
-    assert.equal(await page.locator('#stat-awards').textContent(), '14', 'recognition count includes the museum selection and Dalant award');
+    assert.equal(await page.locator('#award-count').textContent(), '14', 'recognition count includes the museum selection and Dalant award');
     assert.equal(await page.locator('#awards .award-row').count(), 14, 'all awards remain in the redesigned list');
     assert.deepEqual(await page.locator('#awards .award-year').allTextContents(), ['2026', '2025'], 'awards are separated by year');
     assert.equal(await page.locator('#awards').evaluate(el => el.tagName), 'OL', 'awards have list semantics');
