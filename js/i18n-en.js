@@ -159,6 +159,23 @@
       ['Playable start-to-finish journey', 'The completed game connects its intro, battles, boss and success scene.'],
       'Game concept and Unity development'
     ),
+    Dolbom: (() => {
+      const copy = P(
+        'Caring for Carers', 'World Human Bridge, young-carer campaign',
+        'A campaign site by World Human Bridge that introduces children, teenagers and young adults who care for their families and connects visitors to donation. I reworked the flow so that scattered information follows one person’s day, and built a web prototype that shows that day inside a 3D house.',
+        ['A donate button before the reason to donate', 'A finished draft already existed when the team was asked to improve its UX. The content had to stay, and the reality of being held at home had to come across more vividly. In the draft, the donate button came before any explanation. The definition, statistics and spending comparison sat apart and never joined into one person’s day. All three stories appeared at once, so readers had to finish long texts to tell them apart. The reason to donate, the amounts and how the money is used came late, after the messages of support.'],
+        ['A day at home and a reordered flow', 'Visitors now learn the problem, see the day, hear the stories, and then donate. The button on the first screen stayed for people ready to donate right away.'],
+        ['A public campaign site and handoff materials', 'The team organised desktop and mobile screens, components, transitions, button states and pop-ups in Figma and handed them over with the web prototype. Separate developers built the live service from them, and it opened in December 2026. Making the day scene four times taught me that it reads better when information is taken away than when it is added.'],
+        'Problem analysis, user flow, web prototype, 3D scene and motion tuning, Figma handoff'
+      );
+      copy.caseStudy.solution.points = [
+        { label: 'A day in 3D', body: 'Scrolling moves a day through the house. The carer goes between the bedside, kitchen and front door until night, and time for themselves is put off.' },
+        { label: 'Two receipts', body: 'Example spending by two people of the same age is set side by side as receipts.' },
+        { label: 'One story at a time', body: 'The three stories are read one person per screen.' },
+        { label: 'Closer to taking part', body: 'Donate buttons sit between the stories, and donation and its uses moved ahead of the messages. A message starts with one line, and consent is asked for in a pop-up.' },
+      ];
+      return copy;
+    })(),
     TeamPL: P(
       'TeamPL!', '3rd COSS Startup Competition',
       'An AI-based collaboration platform for university group work. It helps absent members recover the context behind a meeting, not just its minutes.',
@@ -324,6 +341,9 @@
     "잘타요VR · 초록불에 횡단보도 건너기": "JalTayo VR · Crossing on the green light",
     "잘타요VR · 번호가 다른 버스 보내기": "JalTayo VR · Letting the wrong bus go",
     "잘타요VR · 버스 면허증 결과판": "JalTayo VR · Bus licence result board",
+    '지출 비교, 영수증 두 장 (실제 영케어러 사진을 바탕으로 일부 AI 보정)': 'Spending comparison as two receipts (photo based on a real young carer, partly AI-retouched)',
+    '세 사람의 이야기 (실제 영케어러 사진을 바탕으로 일부 AI 보정)': 'Three people’s stories (photos based on real young carers, partly AI-retouched)',
+    '후원과 사용처': 'Donation and where it goes',
     'Neuroscape · 2026 실감미디어 경진대회 현장 발표': 'Neuroscape · On-site presentation, 2026 Immersive Media Competition',
   };
   const translateCaption = label => {
@@ -350,6 +370,7 @@
       { k: 'Role', v: copy.role },
       ...p.details.filter(d => ['사용 툴', '사용 도구', '사용 기술', '제작 도구'].includes(d.k)).map(d => ({ k: 'Tools & technology', v: d.v })),
       ...(p.id === 'MATMI' ? [{ k: 'Duration', v: 'Four days · 2026' }] : []),
+      ...(p.id === 'Dolbom' ? [{ k: 'Team', v: 'FEELD team Itda, seven people (the live service was built by separate developers)' }, { k: 'Duration', v: 'From 25 November 2026, public in December' }] : []),
       ...(p.id === 'FlatDepth' ? [{ k: 'Status', v: 'Spatial simulation and technical demo · before physical installation' }] : []),
       ...(p.id === 'JalTayo' ? [{ k: 'Status', v: 'Development build in progress · November 2026' }] : []),
       ...(p.id === 'MATMI' ? [{ k: 'Update', v: 'November 2026 UI update · 60 dishes · sample-menu demo' }] : []),

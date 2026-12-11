@@ -302,4 +302,79 @@ export function allowedEdits(length: number): number {
       },
     ],
   },
+  Dolbom: {
+    tagline: ['집 안에 머무는 하루를 3D로 보여주는 영케어러 캠페인', 'A young-carer campaign that shows a day spent at home in 3D'],
+    role: ['문제 분석, 사용자 흐름, 웹 프로토타입', 'Problem analysis, user flow, web prototype'],
+    intro: ['기존 시안의 흐름을 바꾼 이유부터 하루 장면의 시행착오, 무거운 3D를 부드럽게 만든 방법까지의 중간 결과물입니다.',
+      'Intermediate results: why the flow changed, the trials behind the day scene, and how the heavy 3D was made smooth.'],
+    steps: [
+      {
+        key: 'plan',
+        title: ['흐름부터 바꾼 이유', 'Why the flow came first'],
+        body: [
+          ['화면을 꾸미기 전에 기존 시안을 위에서부터 읽으며 전달이 끊기는 지점을 찾았다. 내용은 그대로 두어야 했으므로 바꿀 수 있는 것은 순서와 보여주는 방식이었다.',
+            'Before touching the visuals, I read the existing draft from top to bottom and marked where the message broke off. The content had to stay, so what could change was the order and the way it was shown.'],
+          ['바꾼 흐름은 문제 제기, 정의, 통계, 3D 하루, 지출 비교, 세 사람의 이야기, 후원, 사용처, 응원 메시지 순이다.',
+            'The new flow runs: the problem, the definition, statistics, a day in 3D, the spending comparison, three stories, donation, where it goes, and messages of support.'],
+        ],
+        figures: [
+          { src: 'Dolbom-Flow', label: ['기존 흐름과 바꾼 흐름', 'The flow before and after'] },
+        ],
+      },
+      {
+        key: 'design',
+        title: ['네 번 다시 만든 하루 장면', 'The day scene, made four times'],
+        body: [
+          ['전체 화면은 v3부터 v6까지 분위기를 바꿔 본 뒤 A안과 B안으로 좁혔다. 가장 여러 번 고친 것은 하루 장면이다.',
+            'The full page went through moods v3 to v6 before narrowing to options A and B. The scene revised most was the day.'],
+          ['처음에는 Blender로 렌더한 120장을 스크롤로 넘겼지만 정해진 그림을 넘겨 보는 데 그쳤다. 이어서 three.js로 실시간 3D 방을 만들고 시간과 할 일을 화면에 띄웠다. 스크롤이 버벅였고 공감이 잘 안 된다는 피드백을 받았다.',
+            'It began as 120 Blender frames turned by scrolling, which felt like leafing through fixed pictures. A real-time three.js room followed, with times and tasks on screen. Scrolling stuttered, and feedback said it was hard to empathise with.'],
+          ['세 번째는 영케어러가 되어 보는 1인칭 이야기로 바꾸고 설명을 줄였다. 최종안은 팀 모션 시안을 바탕으로 집 전체를 내려다보는 아이소메트릭 장면이다. 카메라는 인물을 따라가고 밤에는 물러난다.',
+            'The third version became a first-person story with less explanation. The final one, based on the team’s motion draft, looks down on the whole house in isometric view. The camera follows the person and pulls back at night.'],
+          ['07:00 같은 시각 표기는 신빙성이 떨어진다는 피드백을 받아 모두 빼고, 하늘색과 조명으로 시간을 나타냈다. 이후 장소 클릭 이동, 휠 안내, 건너뛰기, 낮과 밤 막대를 더했다.',
+            'Clock times such as 07:00 were removed after feedback that they felt unreliable; sky colour and light now show the time. Clickable places, a wheel hint, a skip button and a day-to-night bar came next.'],
+        ],
+        figures: [
+          { src: 'Dolbom-DayTrials', label: ['하루 장면의 네 번의 시도', 'Four attempts at the day scene'] },
+          { src: 'Dolbom-Day', label: ['최종 하루 장면, 아침부터 밤까지', 'The final day scene, morning to night'] },
+          { src: 'Dolbom-Versions', label: ['전체 화면 시안 v3~v6, 1126 A와 B (앞부분)', 'Page drafts v3 to v6, options A and B (upper part)'] },
+        ],
+      },
+      {
+        key: 'dev',
+        title: ['끊기지 않는 3D 스크롤', 'A 3D scroll without stutter'],
+        body: [
+          ['프로토타입을 화면 배율 175% 노트북에서 열면 하루 장면이 끊겼다. 스크롤 중에는 해상도를 낮추고 안티앨리어싱을 끈 뒤, 멈추면 고화질로 다시 그리게 했다. 평균 프레임 시간은 28ms에서 17~19ms로 줄었다.',
+            'On a laptop at 175% display scaling, the prototype’s day scene stuttered. It now lowers resolution and turns antialiasing off while scrolling, then redraws in high quality when it stops. Average frame time fell from 28 ms to 17–19 ms.'],
+          ['1.4초 동안 멈추는 문제도 있었다. 조명이 숨을 때 빛의 개수가 바뀌어 셰이더를 다시 컴파일하는 것이 원인이었고, 고친 뒤에는 나타나지 않았다.',
+            'There was also a 1.4-second freeze. Hiding a lamp changed the number of lights, which forced the shaders to recompile. It no longer appeared after the fix.'],
+          ['17개 화면 크기에서 잘림, 넘침, 겹침을 자동으로 점검해 0건을 확인했다. 실서비스를 만드는 개발자에게는 화면과 컴포넌트, 장면 전환, 버튼 상태를 정리해 Figma로 전달했다.',
+            'An automatic check for clipping, overflow and overlap across 17 screen sizes found none. Screens, components, scene transitions and button states were organised in Figma for the developers who built the live service.'],
+        ],
+        figures: [
+          { src: 'Dolbom-Mobile', label: ['모바일 화면 (사진은 실제 영케어러 사진을 바탕으로 일부 AI 보정)', 'Mobile screens (photos based on real young carers, partly AI-retouched)'] },
+          { src: 'Dolbom-Handoff', label: ['개발 전달용 버튼 상태와 컴포넌트', 'Button states and components for handoff'] },
+        ],
+        code: {
+          file: 'home.ts', lang: 'TypeScript, three.js',
+          label: ['웹 프로토타입의 화질 전환 (일부)', 'Quality switching in the web prototype (excerpt)'],
+          text: `// 스크롤 중에는 안티앨리어싱(MSAA)을 끄고, 멈추면 4배로 다시 켠다
+const setSamples = () => {
+  const n = moving ? 0 : 4;
+  for (const rt of [composer.renderTarget1, composer.renderTarget2])
+    if (rt.samples !== n) { rt.samples = n; rt.dispose(); }
+};
+
+function setMoving(mv) {
+  if (mv === moving) return;
+  moving = mv;
+  gtao.enabled = !mv;  // 구석 그림자(AO)도 멈춘 화면에서만
+  applyDpr();          // 움직일 때는 해상도를 낮춘다
+}`,
+        },
+        ai: ['코드 작업에 Claude Code를 사용했다. 문제 정의와 장면의 방향은 팀의 논의와 피드백으로 정했다.',
+          'Claude Code was used for coding. The problem definition and the direction of the scene came from team discussion and feedback.'],
+      },
+    ],
+  },
 };
