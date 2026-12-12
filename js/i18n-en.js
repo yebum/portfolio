@@ -35,18 +35,18 @@
       'Tech lead · Unity interaction and Gaussian Splatting visual development'
     ),
     FlatDepth: P(
-      'Flat Depth', 'houseCall · interactive projection mapping demo',
+      'Flat Depth', 'Interactive projection mapping demo',
       'A proposed four-surface projection space where flat walls and a floor appear to have depth from the viewer’s position. A spatial simulation and two demo films show the transition from an everyday room to a neon grid and test how perspective changes with head position.',
       ['Where vision and touch disagree', 'Flat Depth asks whether what we see is the whole space. A room appears to extend beyond flat walls, even after a visitor touches and confirms their physical surface. The difference between the optical illusion and the real space is the work’s central experience.'],
       ['A room that becomes a grid', 'The proposed interaction begins with a hand cue on the front wall, transforming an ordinary room through a white grid into a green neon space. Wall and floor responses are planned as further interactions. The one-take film follows this sequence, while a separate technical demo tests perspective changes with head position across the walls and floor. Both films show simulations, not footage of a completed installation.'],
       ['Spatial simulation and two demo films', 'The team produced spatial images, a one-take experience demo and a head-position perspective study. Flat Depth was selected for the National Science Museum’s experiential media call for its 2027 special exhibition, “The Illusion of the Body, Unfamiliar Senses.” Physical depth-camera and lidar integration, followed by calibration of four projectors on site, remain planned next steps.'],
-      'houseCall team · co-planning, demo video production and installation planning'
+      'Team project · co-planning, demo video production and installation planning'
     ),
     Seungmu: {
       title: 'Seungmu',
-      context: '2026 HCF Media Art Show · houseCall',
-      lead: 'A media art performance created with the houseCall team for the 2026 HCF Media Art Show. Two dancers perform Seungmu, a dance that prays for the peace of the departed, alongside stage visuals.',
-      role: 'houseCall team member',
+      context: '2026 HCF Media Art Show',
+      lead: 'A media art performance created with a team for the 2026 HCF Media Art Show. Two dancers perform Seungmu, a dance that prays for the peace of the departed, alongside stage visuals.',
+      role: 'Team member',
       sections: [
         { label: 'Performance', body: 'The video sequence and its transitions were designed around the two dancers’ paths, the drum at the centre of the stage and the rhythm of the performance. Movement and imagery together convey Seungmu’s wish for the peace of the departed.' },
         { label: 'Visual sequence', body: 'The film opens with a night view of Yongjusa Temple, one of Hwaseong’s Eight Scenic Views and the setting of Jo Ji-hun’s poem “Seungmu,” and closes there in daylight. Monochrome ink scenes give way to the colours of dancheong, the traditional five colours and saekdong stripes before returning to colourless ink. The shift between black and white and vivid colour marks the boundary between death and life.' },
