@@ -194,14 +194,14 @@ export function createOrbitIntro() {
     if (!reduced) clock += dt;
     const magic = ease(progress / 0.28);                   // rings flatten into a turning magic circle
     const sphere = ease((progress - 0.24) / 0.3);          // and fold up into one sphere
-    const open = Math.min(1, Math.max(0, (progress - 0.54) / 0.42));  // then it fills with the showreel
-    const widen = ease((open - 0.38) / 0.62);
+    const dive = Math.min(1, Math.max(0, (progress - 0.52) / 0.44));  // then the view falls through it
+    const portal = ease((dive - 0.22) / 0.78);                         // and the showreel opens from its core
     const stage = progress > 0.15 ? stageBox() : null;
     cy = H / 2 + (stage ? (stage.y + stage.h / 2 - H / 2) * sphere : 0);   // the sphere settles on the reel's own centre
     const free = 1 - magic;
     state.tilt = (0.48 + (Math.PI / 2 - 0.48) * magic) * (1 - sphere) + 0.3 * sphere;
     state.lift = Math.cos(state.tilt) * (1 - sphere);
-    state.yaw = Math.sin(clock * 0.09) * 0.5 * free + sphere * (clock * 0.35 + progress * 4);
+    state.yaw = Math.sin(clock * 0.09) * 0.5 * free + sphere * (clock * 0.35 + progress * 4) + dive * dive * 5;
     for (const ring of rings) {
       const sway = (ring.leanX + ring.ampX * Math.sin(clock * ring.fX + ring.phase)) * free;
       ring.rz = (ring.leanZ + ring.ampZ * Math.sin(clock * ring.fZ + ring.phase * 1.3)) * free;
@@ -218,13 +218,14 @@ export function createOrbitIntro() {
       }
     }
     textAlpha = 1 - ease((progress - 0.28) / 0.22);
-    const zoom = 1 + 0.45 * widen;                         // the rings drift outwards past the opening picture
+    const zoom = Math.exp(Math.pow(dive, 1.7) * Math.log(16));  // the camera falls in: rings rush out past the edges
     root.style.setProperty('--orbit-name', String(1 - ease((progress - 0.22) / 0.22)));
-    openInto(stage ? open : 0, widen, stage, progress > 0.4);
+    openInto(stage ? portal : 0, stage, progress > 0.4);
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    baseAlpha = 1 - ease((open - 0.4) / 0.4);
+    warp(dive);
+    baseAlpha = 1 - ease((dive - 0.3) / 0.5);
     ctx.globalAlpha = baseAlpha;
     const keepR = R; R = keepR * zoom;
     ctx.textBaseline = 'middle';
@@ -288,8 +289,42 @@ export function createOrbitIntro() {
     ctx.globalAlpha = 1;
   };
 
-  /* ── the showreel grows inside the sphere as a disc, then widens into its own
-        frame: a copy does this exactly where the real one arrives, then hands over ── */
+  /* ── falling through: light streaks race outwards from a dark core, like moving
+        down a tunnel in spacetime ── */
+  const streaks = Array.from({ length: 150 }, (_, i) => ({ a: (i * 2.399963) % TAU, p: (i * 0.618034) % 1, v: 0.6 + ((i * 7919) % 97) / 97 * 0.9 }));
+  const warp = d => {
+    const on = ease(d / 0.3) * (1 - ease((d - 0.72) / 0.28));
+    if (on <= 0.01) return;
+    const far = Math.hypot(W, H) * 0.62, r0 = R * SPHERE, hole = r0 * (0.18 + 0.5 * d);
+    const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, hole * 1.9);   // a small dark core, not a cloud
+    core.addColorStop(0, `rgba(10,10,10,${(0.95 * on).toFixed(3)})`);
+    core.addColorStop(0.5, `rgba(10,10,10,${(0.8 * on).toFixed(3)})`);
+    core.addColorStop(1, 'rgba(10,10,10,0)');
+    ctx.globalAlpha = 1; ctx.fillStyle = core;
+    ctx.beginPath(); ctx.arc(cx, cy, hole * 1.9, 0, TAU); ctx.fill();
+    ctx.strokeStyle = ink + '1)';
+    for (let i = 0; i < 10; i++) {                          // tunnel rings come out of the core and pass the viewer
+      const u = (i / 10 + d * 1.6 + clock * 0.06) % 1, r = hole * 0.9 / Math.max(0.04, 1 - u);
+      if (r > far * 1.4) continue;
+      ctx.globalAlpha = on * Math.min(1, u * 4) * (1 - u) * 0.9;
+      ctx.lineWidth = 0.6 + 2.2 * u;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
+    }
+    ctx.lineCap = 'round';
+    for (const s of streaks) {
+      const u = (s.p + clock * 0.22 * s.v + d * 2.4 * s.v) % 1;      // 0 at the core, 1 at the screen edge
+      const r1 = r0 * 0.25 + far * u * u * u, len = (8 + far * 0.32 * u * u) * (0.3 + d);
+      const c = Math.cos(s.a), n = Math.sin(s.a);
+      ctx.globalAlpha = on * Math.min(1, u * 3) * 0.55;
+      ctx.lineWidth = 0.5 + 1.6 * u;
+      ctx.strokeStyle = ink + '1)';
+      ctx.beginPath(); ctx.moveTo(cx + c * r1, cy + n * r1); ctx.lineTo(cx + c * (r1 + len), cy + n * (r1 + len)); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  /* ── the showreel opens from the core as a widening portal and settles into its
+        own frame: a copy does this exactly where the real one arrives, then hands over ── */
   let standin = null, standinKey = '', clip = null, slide = null;
   const reel = document.getElementById('reel');
   const realStage = reel && reel.querySelector('.showreel-stage');
@@ -300,7 +335,7 @@ export function createOrbitIntro() {
     const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
     return { y: b.top - a.top + navH, w: b.width, h: b.height, r: parseFloat(getComputedStyle(realStage).borderTopLeftRadius) || 0 };
   };
-  const openInto = (t, widen, stage, warm) => {
+  const openInto = (t, stage, warm) => {
     if (!reel) return;
     if (!warm || !stage) { if (standin) { standin.remove(); standin = null; } return; }   // only in the DOM while it is needed
     const key = (document.getElementById('showreel-count') || {}).textContent || '';
@@ -319,11 +354,12 @@ export function createOrbitIntro() {
       slide = standin.querySelector('.showreel-slide.is-active');
       standinKey = key;
     }
-    const mix = (a, b, k) => a + (b - a) * k;
-    const disc = Math.min(R * SPHERE, stage.w / 2, stage.h / 2) * ease(t / 0.5);
-    const hw = mix(disc, stage.w / 2, widen), hh = mix(disc, stage.h / 2, widen);
-    clip.style.clipPath = `inset(${(stage.h / 2 - hh).toFixed(1)}px ${(stage.w / 2 - hw).toFixed(1)}px round ${mix(disc, stage.r, widen).toFixed(1)}px)`;
-    if (slide) slide.style.scale = String(mix(0.45, 1, ease(t / 0.5)));   // the picture grows with the disc, never past its own edge
+    const full = Math.hypot(stage.w, stage.h) / 2 + 2;
+    clip.style.clipPath = t >= 1 ? 'none' : `circle(${(full * Math.pow(t, 1.5)).toFixed(1)}px at 50% 50%)`;
+    if (slide) {                                            // the picture rushes up out of the depth and comes to rest
+      slide.style.scale = String(1 + 0.6 * Math.pow(1 - t, 2));
+      slide.style.filter = t >= 1 ? '' : `blur(${(10 * Math.pow(1 - t, 2)).toFixed(2)}px)`;
+    }
     standin.style.setProperty('--reel-ui', String(ease((t - 0.8) / 0.2)));   // titles only once the frame is in place
     standin.style.visibility = t > 0 ? 'visible' : 'hidden';
   };
