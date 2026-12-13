@@ -243,10 +243,12 @@ self.send_emotion(emotion, ratio)   # OSC → TouchDesigner`,
             'The hackathon version showed only the core flow in three screens: welcome, menu lens and dish detail.'],
           ['해커톤이 끝난 뒤 Figma에서 UI를 다시 그렸다. 참고한 서비스의 배치는 가져오되 로고, 블루와 라임, 익숙한 음식에 빗대는 ‘≈’ 표시처럼 MATMI만의 요소는 그대로 남겼다.',
             'After the hackathon the UI was redrawn in Figma, borrowing layout from references while keeping MATMI’s logo, blue and lime, and the “≈ familiar food” marker.'],
+          ['12월에는 한 번 더 정리했다. Figma 시안 두 개를 비교한 뒤 검정 윤곽선을 모두 걷어 내고 흰 면과 옅은 그림자로 깊이를 냈다. 중심 그래픽은 MATMI 로고의 라면 그릇을 그대로 쓰고, 주요 동작은 화면 아래 검정 버튼 하나로 모았다. 시안과 코드 수정은 Claude Code와 주고받으며 진행했다.',
+            'In December it was refined again. After comparing two Figma proposals I removed every black outline in favour of white surfaces and soft shadows, used the bowl from the MATMI logo as the central graphic and gathered the main actions into one black button at the bottom. Proposals and code changes went back and forth with Claude Code.'],
         ],
         figures: [
           { src: 'assets/decks/MATMI-Team13-Hexagon/07.webp', w: 1600, h: 900, label: ['해커톤 버전 앱 흐름', 'Hackathon app flow'] },
-          { src: 'MATMI-App', label: ['2026.11 업데이트한 웹 앱 화면', 'Web app screens updated in Nov 2026'] },
+          { src: 'MATMI-App', label: ['2026.12 다시 디자인한 웹 앱 화면', 'Web app screens redesigned in Dec 2026'] },
         ],
       },
       {

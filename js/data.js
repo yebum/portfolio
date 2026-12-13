@@ -790,7 +790,9 @@ window.PORTFOLIO = {
           "body": [
             "메뉴 촬영·음식 인식·3D 확인·Taste Match·Community Lens·개인 기록을 하나의 사용자 흐름으로 연결한 반응형 웹 MVP를 배포했다. 음식 데이터는 별도 catalog로 관리해 지원 음식과 3D 에셋을 추가할 수 있게 구성했다.",
             "웹 서비스와 별도의 Unity XR 데모로 모바일에서 웨어러블로 이어지는 경험을 제시했으며, 2026 Global Start-up Design Thinking Hackathon에서 Grand Award를 수상했다.",
-            "해커톤 이후 2026년 11월에 웹 앱을 다시 업데이트했다. 로고와 블루·라임 색, 익숙한 음식에 빗대어 설명하는 방식은 그대로 두고 화면 구성을 새로 정리했다. 검정 윤곽선은 걷어 내고 면 색과 옅은 그림자로 깊이를 냈다. 지원 음식은 한국·베트남·태국·인도네시아·헝가리 5개국 60종으로 늘렸고, 메뉴 OCR은 Wikidata 별칭과 오타를 허용하는 매칭을 더해 자체 메뉴 테스트의 인식률을 9%에서 100%로 높였다. 카메라 없이 샘플 메뉴로 바로 체험할 수 있는 데모도 추가했다."
+            "해커톤 이후 웹 앱을 두 차례 더 손봤다. 2026년 11월에는 지원 음식을 한국·베트남·태국·인도네시아·헝가리 5개국 60종으로 늘리고, 메뉴 OCR에 Wikidata 별칭과 오타를 허용하는 매칭을 더해 자체 메뉴 테스트의 인식률을 9%에서 100%로 높였다. 카메라 없이 샘플 메뉴로 바로 체험할 수 있는 데모도 이때 추가했다.",
+            "12월에는 화면 디자인을 다시 정리했다. 로고와 블루·라임 색, 익숙한 음식에 빗대어 설명하는 방식은 그대로 두고, Figma에서 시안을 두 차례 만들어 비교한 뒤 검정 윤곽선을 모두 걷어 내고 흰 면과 옅은 그림자로 깊이를 내는 방향을 골랐다. 중심 그래픽은 새로 만들지 않고 MATMI 로고의 라면 그릇을 그대로 썼다. 홈은 음식을 하나씩 넘겨 보는 캐러셀로 바꾸고, 메뉴 스캔과 '먹어 봤어요' 같은 주요 동작은 화면 아래의 검정 버튼 하나로 모았다.",
+            "시안 제작과 코드 적용은 Claude Code와 함께 진행했다. 내가 레퍼런스와 방향을 정하고 시안을 보며 고칠 점을 짚으면, 에이전트가 Figma 시안과 코드를 고치고 휴대폰 크기와 데스크톱 화면을 캡처해 보여 주는 방식으로 반복했다. 배포 전에는 샘플 메뉴에서 Food Lens로 넘어갔다가 돌아오는 흐름을 자동 테스트로 다시 확인했다."
           ]
         }
       },
@@ -809,11 +811,11 @@ window.PORTFOLIO = {
         },
         {
           "k": "사용 기술",
-          "v": "Expo Router · React · TypeScript · Tesseract.js · 3D Web · Supabase · Unity"
+          "v": "Expo Router · React · TypeScript · Tesseract.js · 3D Web · Supabase · Unity · Figma · Claude Code"
         },
         {
           "k": "업데이트",
-          "v": "2026.11 UI 업데이트 · 지원 음식 60종 · 샘플 메뉴 데모"
+          "v": "2026.11 지원 음식 60종 · 샘플 메뉴 데모 / 2026.12 UI 리디자인"
         }
       ],
       "media": {
@@ -853,15 +855,15 @@ window.PORTFOLIO = {
         "images": [
           {
             "src": "MATMI-App",
-            "label": "2026.11 Update · Welcome · Sample menu · Food Lens · My MATMI"
+            "label": "2026.12 Update · Welcome · Sample menu · Food Lens · My MATMI"
           },
           {
             "src": "MATMI-AppSetup",
-            "label": "2026.11 Update · Food culture · Comfort level · Home · 60 dishes"
+            "label": "2026.12 Update · Food culture · Comfort level · Home · 60 dishes"
           },
           {
             "src": "MATMI-AppLens",
-            "label": "2026.11 Update · Food Lens · Typical ingredients · Saved to try"
+            "label": "2026.12 Update · Food Lens · Taste vs. comfort · Typical ingredients · Saved to try"
           },
           {
             "src": "MATMI",
