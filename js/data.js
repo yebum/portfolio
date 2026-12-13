@@ -13,7 +13,7 @@ window.PORTFOLIO = {
       ],
       "awards": ["제33회 계원조형예술제 학과우수작"],
       "cover": "FEELD-ForestLive",
-      "thumb": "FEELD-Mockup",
+      "thumb": "FEELD-Thumb",
       "lead": "직접 찾아가 촬영하고 녹음한 여섯 숲을 Gaussian Splatting으로 옮겼다. 관객이 이끼와 나무껍질을 만지면 색을 잃었던 숲이 서서히 살아나고, 손의 위치에 따라 현장의 소리도 달라진다.",
       "caseStudy": {
         "problem": {
@@ -303,7 +303,6 @@ window.PORTFOLIO = {
       ],
       "awards": [],
       "cover": "AllAllowed-Stage",
-      "thumb": "AllAllowed-Mockup",
       "lead": "화면 속 사람들은 관절의 이음새와 반복되는 몸짓 때문에 기계처럼 보인다. 판단과 선택을 넘겨주다 스스로 AI처럼 움직이게 된 사람들이다. 이 작품은 그들의 몸에 남은 온기를 바라보며, 우리가 무엇을 허용했는지 묻는다.",
       "sections": [
         {
@@ -400,7 +399,6 @@ window.PORTFOLIO = {
       ],
       "awards": [],
       "cover": "XMF2026-Artists",
-      "thumb": "XMF2026-Mockup",
       "lead": "XMF 2026에서 윤하, LUCY, 하이파이유니콘, HRTZWAV, THE FIX의 공연 비주얼 제작을 이끌었다. 곡마다 다른 화면을 만들고 사운드에 반응하도록 구성했다. 실제 무대 기록과 화면별 제작 영상을 아티스트별로 모았다.",
       "caseStudy": {
         "problem": {
@@ -1000,7 +998,7 @@ window.PORTFOLIO = {
       "disciplines": ["media", "motion"],
       "awards": [],
       "cover": "TimeOfExtinction",
-      "thumb": "TimeOfExtinction-Mockup",
+      "thumb": "TimeOfExtinction-Thumb",
       "lead": "잠비나이의 ‘소멸의 시간’ 무대에 쓰인 실시간 비주얼. 차가운 청록에서 붉은색과 분홍빛으로 번졌다가 다시 청록으로 돌아오는 화면을 음악의 변화에 맞춰 만들었다.",
       "caseStudy": {
         "problem": {
@@ -1571,7 +1569,7 @@ window.PORTFOLIO = {
       "disciplines": ["media"],
       "awards": [],
       "cover": "BeyondTheCenter",
-      "thumb": "BeyondTheCenter-Mockup",
+      "thumb": "BeyondTheCenter-Thumb",
       "lead": "한 점이 시냅스와 도시의 망, 우주의 구조로 커졌다가 다시 점으로 돌아온다. 사람과 AI의 관계를 3면 프로젝션 공간에 펼친 미디어아트 작품이다.",
       "caseStudy": {
         "problem": {
@@ -1660,7 +1658,7 @@ window.PORTFOLIO = {
       "disciplines": ["media"],
       "awards": [],
       "cover": "XrStudio",
-      "thumb": "XrStudio-Mockup",
+      "thumb": "XrStudio-Thumb",
       "lead": "단테의 『신곡』에 나오는 욕망, 폭력, 배신의 세 원을 한 관계가 무너지는 과정으로 다시 읽었다. 붉은 눈과 달라지는 그래픽 형태로 세 장면을 잇는 실시간 미디어아트 작품이다.",
       "caseStudy": {
         "problem": {
