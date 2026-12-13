@@ -52,7 +52,6 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
   const home = $('#home');
   const detail = $('#detail');
   const processPage = $('#process');
-  const letterPage = $('#letter');
 
   /* ── reveal on scroll ─────────────────────────────── */
   createOrbitIntro();
@@ -109,26 +108,11 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
       const match = location.pathname.match(/^\/work\/([^/]+)\/?$/);
       if (match) parts.push('work', match[1]);
       if (/^\/process\/?$/.test(location.pathname)) parts.push('process');
-      if (/^\/letter\/?$/.test(location.pathname)) parts.push('letter');
     }
     $('#nav').classList.remove('is-open');
     $('#nav-menu').setAttribute('aria-expanded', 'false');
 
-    if (parts[0] === 'letter') {
-      $('.skip').href = '#/letter';
-      if (current === 'home') { homeScroll = scrollY; cameFromHome = true; }
-      if (current === 'detail') { detail.hidden = true; clearDetail(); }
-      if (current === 'process') processPage.hidden = true;
-      home.hidden = true;
-      letterPage.hidden = false;
-      current = 'letter';
-      sectionClick = false;
-      document.title = t('자기소개서 — 고예범', 'Cover letter — Yebum Ko');
-      setActiveNav('letter');
-      scrollTo({ top: 0, behavior: 'auto' });
-      return;
-    }
-    if (current === 'letter') letterPage.hidden = true;
+    if (parts[0] === 'letter') { location.replace(`/${location.search}#/about`); return; }
     if (parts[0] === 'process') {
       const caseIds = ['MATMI', 'SilgamSujevi', 'BeyondTheCenter', 'TeamPL'];
       $('.skip').href = '#/process';
@@ -149,7 +133,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
     if (parts[0] === 'work' && parts[1]) {
       $('.skip').href = `#/work/${parts[1]}`;
       if (current === 'home') { homeScroll = scrollY; cameFromHome = true; }
-      else if (current !== 'detail' && current !== 'process' && current !== 'letter') cameFromHome = false;
+      else if (current !== 'detail' && current !== 'process') cameFromHome = false;
       let id;
       try { id = decodeURIComponent(parts[1]); } catch (_) { location.replace(`/${location.search}#/index`); return; }
       // Former per-artist pages now live as tabs inside one project (e.g. XMF2026-LUCY → XMF2026/LUCY).
@@ -169,10 +153,10 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
 
     const section = SECTIONS.includes(parts[0]) ? parts[0] : 'top';
     $('.skip').href = '#/index';
-    const wasDetail = current === 'detail' || current === 'process' || current === 'letter';
+    const wasDetail = current === 'detail' || current === 'process';
     document.title = 'Yebum Ko — Art × Technology';
     if (wasDetail) {
-      detail.hidden = true; clearDetail(); processPage.hidden = true; letterPage.hidden = true;
+      detail.hidden = true; clearDetail(); processPage.hidden = true;
       home.hidden = false;
       home.classList.remove('view'); void home.offsetWidth; home.classList.add('view');
     }
@@ -207,7 +191,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
   addEventListener('hashchange', route);
   $('.skip').addEventListener('click', e => {
     e.preventDefault();
-    const target = current === 'letter' ? $('#letter-title') : current === 'process' ? $('#process-title') : current === 'detail' ? $('#pd-title') : $('#index-h');
+    const target = current === 'process' ? $('#process-title') : current === 'detail' ? $('#pd-title') : $('#index-h');
     target?.setAttribute('tabindex', '-1');
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
@@ -234,12 +218,6 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
   ['index', 'about', 'recognition', 'guestbook', 'contact'].forEach(id => navIO.observe(document.getElementById(id)));
-  letterPage.addEventListener('click', e => {
-    const a = e.target.closest('[data-letter-jump]');
-    if (!a) return;
-    e.preventDefault();
-    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-  });
   new IntersectionObserver(([e]) => { if (e.isIntersecting && current === 'home') setActiveNav(''); }, { rootMargin: '-45% 0px -50% 0px' }).observe($('#reel'));
 
   /* ── modal (reel) ─────────────────────────────────── */
