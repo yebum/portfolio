@@ -375,6 +375,41 @@ export function createOrbitIntro() {
     standin.style.visibility = t > 0 ? 'visible' : 'hidden';
   };
 
+  /* ── the copy is only a picture: once its controls are shown, clicks and hovers on it
+        go to the same control of the real showreel, which the copy then mirrors ── */
+  const realTarget = (x, y) => {
+    if (!standin || standin.style.visibility === 'hidden') return null;
+    if (parseFloat(standin.style.getPropertyValue('--reel-ui') || '0') < 0.5) return null;
+    const copies = [...standin.querySelectorAll('a, button')];
+    const reals = [...reel.querySelectorAll('a, button')];
+    if (copies.length !== reals.length) return null;
+    const inside = el => { const b = el.getBoundingClientRect(); return b.width && x >= b.left && x <= b.right && y >= b.top && y <= b.bottom; };
+    let i = copies.findIndex(el => el.tagName === 'BUTTON' && inside(el));
+    if (i < 0) i = copies.findIndex(el => el.tagName === 'A' && el.classList.contains('is-active') && inside(el));
+    if (i < 0) i = copies.findIndex(el => el.tagName === 'A' && !el.classList.contains('showreel-slide') && inside(el));
+    return i < 0 ? null : reals[i];
+  };
+  if (reel) {
+    const stick = canvas.parentElement;
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    let hovered = null;
+    stick.addEventListener('click', e => {
+      const el = realTarget(e.clientX, e.clientY);
+      if (!el) return;
+      e.preventDefault();
+      el.click();
+    });
+    stick.addEventListener('pointermove', e => {
+      const el = realTarget(e.clientX, e.clientY);
+      stick.style.cursor = el ? 'pointer' : '';
+      if (el !== hovered) {
+        hovered = el;
+        if (el && el.tagName === 'BUTTON' && fine.matches) el.dispatchEvent(new PointerEvent('pointerenter'));
+      }
+    });
+    stick.addEventListener('pointerleave', () => { hovered = null; stick.style.cursor = ''; });
+  }
+
   /* ── loop, only while the intro is on screen ───────────── */
   let raf = 0, visible = true;
   let done = false, cost = 0, drawn = 0, slow = 0, lastNow = 0;
