@@ -2298,3 +2298,6 @@ a.award-source:hover { color: var(--ink); }
   .lang-toggle { margin-left: 28px; font-size: 11px; }
 }
 @media (max-width: 820px) { :root { --nav-h: 52px; } }
+
+/* the name stays in the middle of the rings, which sit a little above the screen centre */
+.orbit-center { top: calc(50% - var(--orbit-lift, 0px)); }

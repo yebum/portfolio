@@ -80,7 +80,7 @@ export function createOrbitIntro() {
   const SPHERE = 0.46;
 
   /* ── projection ─────────────────────────────────────────── */
-  let W = 0, H = 0, R = 0, dpr = 1, cx = 0, cy = 0, dprCap = 1.5;   // 1.5x is plenty for thin lines; drops to 1x on a slow device
+  let W = 0, H = 0, R = 0, dpr = 1, cx = 0, cy = 0, dprCap = 1.5, lift = 0, liftNow = -1;   // 1.5x is plenty for thin lines; drops to 1x on a slow device
   const cam = 3.2;
   const resize = () => {
     dpr = Math.min(devicePixelRatio || 1, dprCap);   // thin lines gain nothing past 1.5x, and it saves half the pixels
@@ -88,7 +88,9 @@ export function createOrbitIntro() {
     W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     R = W > H ? Math.min(W * 0.56, H * 0.95) : Math.min(H * 0.46, W * 1.15);
-    cx = W / 2; cy = H / 2;
+    // the tilted rings reach further below their centre than above it, so the centre sits a little high
+    lift = R * (W > H ? 0.045 : 0.115);
+    cx = W / 2; cy = H / 2 - lift;
   };
   const state = { tilt: 0.5, yaw: 0, lift: 1 };
   // world point on ring → screen
@@ -221,7 +223,9 @@ export function createOrbitIntro() {
     const appear = ease((progress - 0.44) / 0.12);                     // the showreel shows through the sphere
     const dive = ease((progress - 0.54) / 0.42);                       // then the camera pushes in through it
     const stage = progress > 0.15 ? stageBox() : null;
-    cy = H / 2 + (stage ? (stage.y + stage.h / 2 - H / 2) * sphere : 0);   // the sphere settles on the reel's own centre
+    const up = lift * (1 - magic);                                     // a flat, facing circle needs no lift
+    if (Math.abs(up - liftNow) > 0.5) { liftNow = up; root.style.setProperty('--orbit-lift', `${up.toFixed(1)}px`); }
+    cy = H / 2 - up + (stage ? (stage.y + stage.h / 2 - (H / 2 - up)) * sphere : 0);   // the sphere settles on the reel's own centre
     const free = 1 - magic;
     state.tilt = (0.48 + (Math.PI / 2 - 0.48) * magic) * (1 - sphere) + 0.3 * sphere;
     state.lift = Math.cos(state.tilt) * (1 - sphere);
