@@ -84,7 +84,7 @@ export function createOrbitIntro() {
   const cam = 3.2;
   const resize = () => {
     dpr = Math.min(devicePixelRatio || 1, dprCap);   // thin lines gain nothing past 1.5x, and it saves half the pixels
-    stickTop = null; stageCache = null;
+    stickTop = null; stageCache = null; glyphs.clear();
     W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     R = W > H ? Math.min(W * 0.56, H * 0.95) : Math.min(H * 0.46, W * 1.15);
@@ -108,18 +108,40 @@ export function createOrbitIntro() {
   let baseAlpha = 1, textAlpha = 1;
   const depthAlpha = k => baseAlpha * Math.min(1, Math.max(0.22, (k - 0.72) * 1.6));
 
+  // each glyph is drawn once into its own little bitmap; stamping bitmaps is far cheaper than fillText
+  const glyphs = new Map();
+  const glyph = ch => {
+    const key = ctx.font + '|' + dpr + '|' + ch;
+    let g = glyphs.get(key);
+    if (!g) {
+      const k = dpr * 1.5, px = parseFloat(ctx.font.match(/([\d.]+)px/)[1]);
+      const w = Math.ceil((ctx.measureText(ch).width + 4) * k), h = Math.ceil(px * 1.5 * k);
+      const c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h);
+      const x = c.getContext('2d');
+      x.font = ctx.font; x.textBaseline = 'middle'; x.fillStyle = '#0a0a0a';
+      x.setTransform(k, 0, 0, k, 0, 0); x.fillText(ch, 2, px * 0.75);
+      g = { c, w: w / k, h: h / k };
+      if (glyphs.size > 1500) glyphs.clear();
+      glyphs.set(key, g);
+    }
+    return g;
+  };
   // text written on the ring plane, flowing along the circle
   const ringText = (ring, a, str, size, dr = 0) => {
     if (textAlpha <= 0.01) return;
     const rad = R * (ring.rr + dr);
+    const ink = +(/,\s*([\d.]+)\)$/.exec(ctx.fillStyle) || [0, 1])[1];   // the colour's own alpha, applied on the stamp
     let at = a;
     for (const ch of str) {
       const p = project(ring, at, dr), t = project(ring, at + 0.002, dr), o = project(ring, at, dr + 0.002);
       const tx = (t[0] - p[0]) / (0.002 * rad), ty = (t[1] - p[1]) / (0.002 * rad);
       const ox = (o[0] - p[0]) / (0.002 * R), oy = (o[1] - p[1]) / (0.002 * R);
       ctx.setTransform(dpr * tx, dpr * ty, -dpr * ox, -dpr * oy, dpr * p[0], dpr * p[1]);
-      ctx.globalAlpha = depthAlpha(p[2]) * textAlpha;
-      if (p[0] > -40 && p[0] < W + 40 && p[1] > -40 && p[1] < H + 40) ctx.fillText(ch, 0, 0);   // skip glyphs off screen
+      ctx.globalAlpha = depthAlpha(p[2]) * textAlpha * ink;
+      if (ch !== ' ' && p[0] > -40 && p[0] < W + 40 && p[1] > -40 && p[1] < H + 40) {   // skip spaces and glyphs off screen
+        const g = glyph(ch);
+        ctx.drawImage(g.c, -2, -g.h / 2, g.w, g.h);
+      }
       at += (advance(ch) * size + size * 0.04) / rad;
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -196,14 +218,14 @@ export function createOrbitIntro() {
     if (!reduced) clock += dt;
     const magic = ease(progress / 0.28);                   // rings flatten into a turning magic circle
     const sphere = ease((progress - 0.24) / 0.3);          // and fold up into one sphere
-    const dive = Math.min(1, Math.max(0, (progress - 0.52) / 0.44));  // then the view falls through it
-    const portal = ease((dive - 0.22) / 0.78);                         // and the showreel opens from its core
+    const appear = ease((progress - 0.44) / 0.12);                     // the showreel shows through the sphere
+    const dive = ease((progress - 0.54) / 0.42);                       // then the camera pushes in through it
     const stage = progress > 0.15 ? stageBox() : null;
     cy = H / 2 + (stage ? (stage.y + stage.h / 2 - H / 2) * sphere : 0);   // the sphere settles on the reel's own centre
     const free = 1 - magic;
     state.tilt = (0.48 + (Math.PI / 2 - 0.48) * magic) * (1 - sphere) + 0.3 * sphere;
     state.lift = Math.cos(state.tilt) * (1 - sphere);
-    state.yaw = Math.sin(clock * 0.09) * 0.5 * free + sphere * (clock * 0.35 + progress * 4) + dive * dive * 5;
+    state.yaw = Math.sin(clock * 0.09) * 0.5 * free + sphere * (clock * 0.35 + progress * 4) + dive * 1.2;
     for (const ring of rings) {
       const sway = (ring.leanX + ring.ampX * Math.sin(clock * ring.fX + ring.phase)) * free;
       ring.rz = (ring.leanZ + ring.ampZ * Math.sin(clock * ring.fZ + ring.phase * 1.3)) * free;
@@ -220,14 +242,16 @@ export function createOrbitIntro() {
       }
     }
     textAlpha = 1 - ease((progress - 0.28) / 0.22);
-    const zoom = Math.exp(Math.pow(dive, 1.7) * Math.log(16));  // the camera falls in: rings rush out past the edges
+    // one camera for everything: the sphere is a window, and pushing in makes the window pass the frame's corners
+    const zEnd = stage ? Math.max(2.2, Math.hypot(stage.w, stage.h) / 2 * 1.08 / (R * SPHERE)) : 3;
+    const zoom = Math.exp(Math.log(zEnd) * dive);
     root.style.setProperty('--orbit-name', String(1 - ease((progress - 0.22) / 0.22)));
-    openInto(stage ? portal : 0, stage, progress > 0.4);
+    openInto(stage ? appear : 0, zoom / zEnd, R * SPHERE * zoom, dive, stage, progress > 0.4);
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    warp(dive);
-    baseAlpha = 1 - ease((dive - 0.3) / 0.5);
+    baseAlpha = 1 - ease((dive - 0.25) / 0.5);
+    if (baseAlpha <= 0.003) return;                        // the rings have flown past: nothing left to draw
     ctx.globalAlpha = baseAlpha;
     const keepR = R; R = keepR * zoom;
     ctx.textBaseline = 'middle';
@@ -308,97 +332,8 @@ export function createOrbitIntro() {
     ctx.globalAlpha = 1;
   };
 
-  /* ── falling through: light streaks race outwards from a dark core, like moving
-        down a tunnel in spacetime ── */
-  const motes = Array.from({ length: 140 }, (_, i) => ({ a: (i * 2.399963) % TAU, r: 0.55 + ((i * 7919) % 97) / 97 * 0.4, z: ((i * 0.7548777) % 1) * 26 + ((i * 3571) % 13) / 13 }));
-  const DEPTH = 26;
-  const warp = d => {
-    const on = ease(d / 0.3) * (1 - ease((d - 0.72) / 0.28));
-    if (on <= 0.01) return;
-    const S = Math.min(W, H) * 0.5;
-    const zc = clock * 0.6 + Math.pow(d, 1.4) * 42;          // the camera travels down the tunnel, faster and faster
-    const vel = 0.6 + 59 * Math.pow(d, 0.4) * 0.5;
-    const bend = 1 - ease((d - 0.3) / 0.45);                 // the tunnel curves, then straightens onto the reel
-    const ox = z => bend * (0.7 * Math.sin(z * 0.21 + 1.3) + 0.25 * Math.sin(z * 0.53));
-    const oy = z => bend * (0.45 * Math.cos(z * 0.17) + 0.2 * Math.sin(z * 0.41 + 2));
-    const bx = ox(zc), by = oy(zc);
-    // a point on the tunnel wall: ring plane tilted along the tunnel so every ring is a true 3D circle
-    const wall = (a, rad, z) => {
-      const c = Math.cos(a), n = Math.sin(a);
-      const tx = (ox(z + 0.05) - ox(z)) / 0.05, ty = (oy(z + 0.05) - oy(z)) / 0.05;
-      const dz = z - zc - (c * tx + n * ty) * rad;
-      if (dz < 0.12) return null;
-      return [cx + (ox(z) - bx + c * rad) * S / dz, cy + (oy(z) - by + n * rad) * S / dz, dz];
-    };
-    const fog = dz => Math.pow(Math.max(0, 1 - dz / DEPTH), 1.3) * Math.min(1, (dz - 0.12) / 0.8);
-
-    // the far end: a dark core at the vanishing point
-    const vz = zc + DEPTH, vx = cx + (ox(vz) - bx) * S / DEPTH, vy = cy + (oy(vz) - by) * S / DEPTH, vr = S * 0.42 / DEPTH * 4;
-    const core = ctx.createRadialGradient(vx, vy, 0, vx, vy, vr * 3);
-    core.addColorStop(0, `rgba(10,10,10,${(0.95 * on).toFixed(3)})`);
-    core.addColorStop(0.35, `rgba(10,10,10,${(0.6 * on).toFixed(3)})`);
-    core.addColorStop(1, 'rgba(10,10,10,0)');
-    ctx.globalAlpha = 1; ctx.fillStyle = core;
-    ctx.beginPath(); ctx.arc(vx, vy, vr * 3, 0, TAU); ctx.fill();
-
-    ctx.strokeStyle = ink + '1)'; ctx.lineCap = 'round';
-    const first = Math.floor(zc) + 1;
-    for (let k = DEPTH - 1; k >= 0; k--) {                   // far to near, one path per ring
-      const z = first + k, dz0 = z - zc, f = fog(dz0) * on;
-      if (f < 0.01) continue;
-      const segs = dz0 > 10 ? 20 : dz0 > 4 ? 32 : 56;
-      ctx.globalAlpha = f * 0.75; ctx.lineWidth = Math.min(2.4, 0.35 + 4 / dz0);
-      ctx.beginPath(); let pen = false;
-      for (let s2 = 0; s2 <= segs; s2++) {
-        const q = wall(s2 / segs * TAU, 1, z);
-        if (!q) { pen = false; continue; }
-        pen ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); pen = true;
-      }
-      if (z % 3 === 0) {                                     // every third ring carries dial ticks, in the same path
-        for (let t = 0; t < 36; t++) {
-          const a = t / 36 * TAU, p1 = wall(a, 1, z), p2 = wall(a, t % 3 ? 0.95 : 0.88, z);
-          if (p1 && p2) { ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); }
-        }
-      }
-      ctx.stroke();
-    }
-    // rails along the tunnel, drawn in four depth bands
-    ctx.lineWidth = 0.6;
-    for (let band = 0; band < 4; band++) {
-      const k0 = band * DEPTH / 4, k1 = k0 + DEPTH / 4;
-      ctx.globalAlpha = fog(k0 + DEPTH / 8 + 0.3) * on * 0.4;
-      ctx.beginPath();
-      for (let r2 = 0; r2 < 12; r2++) {
-        const a = r2 / 12 * TAU + 0.13;
-        let prev = null;
-        for (let k = k0; k <= k1 + 0.01; k += 1) {
-          const q = wall(a, 1, zc + 0.3 + k);
-          if (q && prev) { ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); }
-          prev = q;
-        }
-      }
-      ctx.stroke();
-    }
-    // motes stretched by the speed of the fall, grouped by depth
-    const mb = [[], [], [], []];
-    for (const m of motes) {
-      const dz = ((m.z - zc) % DEPTH + DEPTH) % DEPTH, z = zc + dz;
-      const head = wall(m.a, m.r, z), tail = wall(m.a, m.r, z + Math.min(3, vel * 0.03));
-      if (head && tail) mb[Math.min(3, Math.floor(dz / DEPTH * 4))].push(head, tail);
-    }
-    mb.forEach((b, k) => {
-      if (!b.length) return;
-      const dz = (k + 0.5) * DEPTH / 4;
-      ctx.globalAlpha = fog(dz) * on * 0.9; ctx.lineWidth = Math.min(3, 0.5 + 3 / Math.max(1, k * DEPTH / 4));
-      ctx.beginPath();
-      for (let j = 0; j < b.length; j += 2) { ctx.moveTo(b[j][0], b[j][1]); ctx.lineTo(b[j + 1][0], b[j + 1][1]); }
-      ctx.stroke();
-    });
-    ctx.globalAlpha = 1;
-  };
-
-  /* ── the showreel opens from the core as a widening portal and settles into its
-        own frame: a copy does this exactly where the real one arrives, then hands over ── */
+  /* ── the showreel sits inside the sphere at its final place; the camera pushes in
+        until the sphere's window clears the frame: a copy does this exactly where the real one arrives, then hands over ── */
   let standin = null, standinKey = '', clip = null, slide = null;
   const reel = document.getElementById('reel');
   const realStage = reel && reel.querySelector('.showreel-stage');
@@ -414,7 +349,7 @@ export function createOrbitIntro() {
     const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
     return (stageCache = { y: b.top - a.top + navH, w: b.width, h: b.height, r: parseFloat(getComputedStyle(realStage).borderTopLeftRadius) || 0 });
   };
-  const openInto = (t, stage, warm) => {
+  const openInto = (t, scale, disc, dive, stage, warm) => {
     if (!reel) return;
     if (!warm || !stage) { if (standin) { standin.remove(); standin = null; } return; }   // only in the DOM while it is needed
     const key = (document.getElementById('showreel-count') || {}).textContent || '';
@@ -433,14 +368,10 @@ export function createOrbitIntro() {
       slide = standin.querySelector('.showreel-slide.is-active');
       standinKey = key;
     }
-    const full = Math.hypot(stage.w, stage.h) / 2 + 2;
-    clip.style.clipPath = t >= 1 ? 'none' : `circle(${(full * Math.pow(t, 1.5)).toFixed(1)}px at 50% 50%)`;
-    if (slide) {                                            // the picture rushes up out of the depth and comes to rest
-      slide.style.scale = String(1 + 0.6 * Math.pow(1 - t, 2));
-    }
-    const tilt = Math.pow(1 - t, 2);                        // the portal swings round to face the viewer as it lands
-    clip.style.transform = t >= 1 ? '' : `perspective(${Math.round(stage.w * 1.4)}px) rotateX(${(28 * tilt).toFixed(2)}deg) rotateY(${(-22 * tilt).toFixed(2)}deg)`;
-    standin.style.setProperty('--reel-ui', String(ease((t - 0.8) / 0.2)));   // titles only once the frame is in place
+    // the whole frame sits inside the sphere and the camera moves towards it: transform only, nothing repaints
+    clip.style.transform = scale >= 0.999 ? '' : `scale(${scale.toFixed(4)})`;
+    standin.style.opacity = t >= 1 ? '' : t.toFixed(3);
+    standin.style.setProperty('--reel-ui', String(ease((dive - 0.85) / 0.15)));   // titles only once the frame is in place
     standin.style.visibility = t > 0 ? 'visible' : 'hidden';
   };
 
