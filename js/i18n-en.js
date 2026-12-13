@@ -76,7 +76,7 @@
       'MATMI helps travellers understand unfamiliar food before ordering. A menu scan leads to a 3D food preview, taste and texture details, ingredient warnings and a personal Taste Match score.',
       ['A translated name does not explain a meal', 'Travellers still need to search for photos, ingredients and reviews after translating a menu item.'],
       ['Scan, explore and compare', 'The team built a responsive web MVP with menu OCR, five 3D food models, preference matching and a community view. A separate Unity XR prototype explored a wearable interface.'],
-      ['Working MVP and Grand Award', 'The end-to-end flow was deployed during the four-day hackathon and received the Grand Award. In November 2026 the web app was updated: a redesigned interface that keeps the MATMI logo, blue and lime palette and “familiar food” comparisons, 60 dishes from Korea, Vietnam, Thailand, Indonesia and Hungary, typo-tolerant menu OCR (recognition on our menu test rose from 9% to 100%), and a sample-menu demo that needs no camera.'],
+      ['Working MVP and Grand Award', 'The end-to-end flow was deployed during the four-day hackathon and received the Grand Award. In November 2026 the catalogue grew to 60 dishes from Korea, Vietnam, Thailand, Indonesia and Hungary, menu OCR gained Wikidata aliases and typo-tolerant matching (recognition on our menu test rose from 9% to 100%), and a sample-menu demo that needs no camera was added. In December the interface was redesigned. It keeps the MATMI logo, blue and lime palette and “familiar food” comparisons; after comparing two Figma proposals I removed every black outline in favour of white surfaces and soft shadows, used the bowl from the MATMI logo as the central graphic, turned the home screen into a dish carousel and moved the main actions into one black button at the bottom. The proposals and code changes were made with Claude Code: I set the references and direction and pointed out what to change, and the agent revised the Figma frames and code, then captured phone and desktop screens for review. Before release the sample menu to Food Lens and back flow was re-checked with an automated test.'],
       'Service planning, UX/UI design, web MVP development and Unity XR prototyping'
     ),
     TimeOfExtinction: P(
@@ -373,7 +373,7 @@
       ...(p.id === 'Dolbom' ? [{ k: 'Team', v: 'FEELD team Itda, seven people (the live service was built by separate developers)' }, { k: 'Duration', v: 'From 25 November 2026, public in December' }] : []),
       ...(p.id === 'FlatDepth' ? [{ k: 'Status', v: 'Spatial simulation and technical demo · before physical installation' }] : []),
       ...(p.id === 'JalTayo' ? [{ k: 'Status', v: 'Development build in progress · November 2026' }] : []),
-      ...(p.id === 'MATMI' ? [{ k: 'Update', v: 'November 2026 UI update · 60 dishes · sample-menu demo' }] : []),
+      ...(p.id === 'MATMI' ? [{ k: 'Update', v: 'November 2026: 60 dishes and sample-menu demo · December 2026: UI redesign' }] : []),
       ...(p.media.artists?.length ? [{ k: 'Artists', v: p.media.artists.map(a => a.nameEn || a.name).join(' · ') }] : []),
     ];
     p.awards = p.awards.map(a => awardNames[a] || a);
