@@ -291,34 +291,80 @@ export function createOrbitIntro() {
 
   /* ── falling through: light streaks race outwards from a dark core, like moving
         down a tunnel in spacetime ── */
-  const streaks = Array.from({ length: 150 }, (_, i) => ({ a: (i * 2.399963) % TAU, p: (i * 0.618034) % 1, v: 0.6 + ((i * 7919) % 97) / 97 * 0.9 }));
+  const motes = Array.from({ length: 140 }, (_, i) => ({ a: (i * 2.399963) % TAU, r: 0.55 + ((i * 7919) % 97) / 97 * 0.4, z: ((i * 0.7548777) % 1) * 26 + ((i * 3571) % 13) / 13 }));
+  const DEPTH = 26;
   const warp = d => {
     const on = ease(d / 0.3) * (1 - ease((d - 0.72) / 0.28));
     if (on <= 0.01) return;
-    const far = Math.hypot(W, H) * 0.62, r0 = R * SPHERE, hole = r0 * (0.18 + 0.5 * d);
-    const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, hole * 1.9);   // a small dark core, not a cloud
+    const S = Math.min(W, H) * 0.5;
+    const zc = clock * 0.6 + Math.pow(d, 1.4) * 42;          // the camera travels down the tunnel, faster and faster
+    const vel = 0.6 + 59 * Math.pow(d, 0.4) * 0.5;
+    const bend = 1 - ease((d - 0.3) / 0.45);                 // the tunnel curves, then straightens onto the reel
+    const ox = z => bend * (0.7 * Math.sin(z * 0.21 + 1.3) + 0.25 * Math.sin(z * 0.53));
+    const oy = z => bend * (0.45 * Math.cos(z * 0.17) + 0.2 * Math.sin(z * 0.41 + 2));
+    const bx = ox(zc), by = oy(zc);
+    // a point on the tunnel wall: ring plane tilted along the tunnel so every ring is a true 3D circle
+    const wall = (a, rad, z) => {
+      const c = Math.cos(a), n = Math.sin(a);
+      const tx = (ox(z + 0.05) - ox(z)) / 0.05, ty = (oy(z + 0.05) - oy(z)) / 0.05;
+      const dz = z - zc - (c * tx + n * ty) * rad;
+      if (dz < 0.12) return null;
+      return [cx + (ox(z) - bx + c * rad) * S / dz, cy + (oy(z) - by + n * rad) * S / dz, dz];
+    };
+    const fog = dz => Math.pow(Math.max(0, 1 - dz / DEPTH), 1.3) * Math.min(1, (dz - 0.12) / 0.8);
+
+    // the far end: a dark core at the vanishing point
+    const vz = zc + DEPTH, vx = cx + (ox(vz) - bx) * S / DEPTH, vy = cy + (oy(vz) - by) * S / DEPTH, vr = S * 0.42 / DEPTH * 4;
+    const core = ctx.createRadialGradient(vx, vy, 0, vx, vy, vr * 3);
     core.addColorStop(0, `rgba(10,10,10,${(0.95 * on).toFixed(3)})`);
-    core.addColorStop(0.5, `rgba(10,10,10,${(0.8 * on).toFixed(3)})`);
+    core.addColorStop(0.35, `rgba(10,10,10,${(0.6 * on).toFixed(3)})`);
     core.addColorStop(1, 'rgba(10,10,10,0)');
     ctx.globalAlpha = 1; ctx.fillStyle = core;
-    ctx.beginPath(); ctx.arc(cx, cy, hole * 1.9, 0, TAU); ctx.fill();
-    ctx.strokeStyle = ink + '1)';
-    for (let i = 0; i < 10; i++) {                          // tunnel rings come out of the core and pass the viewer
-      const u = (i / 10 + d * 1.6 + clock * 0.06) % 1, r = hole * 0.9 / Math.max(0.04, 1 - u);
-      if (r > far * 1.4) continue;
-      ctx.globalAlpha = on * Math.min(1, u * 4) * (1 - u) * 0.9;
-      ctx.lineWidth = 0.6 + 2.2 * u;
-      ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(vx, vy, vr * 3, 0, TAU); ctx.fill();
+
+    ctx.strokeStyle = ink + '1)'; ctx.fillStyle = ink + '1)'; ctx.lineCap = 'round';
+    const first = Math.floor(zc) + 1;
+    for (let k = DEPTH - 1; k >= 0; k--) {                   // far to near
+      const z = first + k, dz0 = z - zc, f = fog(dz0) * on;
+      if (f < 0.01) continue;
+      // the ring itself
+      ctx.globalAlpha = f * 0.75; ctx.lineWidth = Math.min(2.4, 0.35 + 4 / dz0);
+      ctx.beginPath(); let pen = false;
+      for (let s2 = 0; s2 <= 64; s2++) {
+        const q = wall(s2 / 64 * TAU, 1, z);
+        if (!q) { pen = false; continue; }
+        pen ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); pen = true;
+      }
+      ctx.stroke();
+      // every third ring carries dial ticks, pointing into the tunnel
+      if (z % 3 === 0) {
+        ctx.lineWidth = Math.min(2, 0.3 + 3 / dz0);
+        for (let t = 0; t < 36; t++) {
+          const a = t / 36 * TAU, p1 = wall(a, 1, z), p2 = wall(a, t % 3 ? 0.95 : 0.88, z);
+          if (!p1 || !p2) continue;
+          ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+        }
+      }
     }
-    ctx.lineCap = 'round';
-    for (const s of streaks) {
-      const u = (s.p + clock * 0.22 * s.v + d * 2.4 * s.v) % 1;      // 0 at the core, 1 at the screen edge
-      const r1 = r0 * 0.25 + far * u * u * u, len = (8 + far * 0.32 * u * u) * (0.3 + d);
-      const c = Math.cos(s.a), n = Math.sin(s.a);
-      ctx.globalAlpha = on * Math.min(1, u * 3) * 0.55;
-      ctx.lineWidth = 0.5 + 1.6 * u;
-      ctx.strokeStyle = ink + '1)';
-      ctx.beginPath(); ctx.moveTo(cx + c * r1, cy + n * r1); ctx.lineTo(cx + c * (r1 + len), cy + n * (r1 + len)); ctx.stroke();
+    // rails running the length of the tunnel
+    ctx.lineWidth = 0.6;
+    for (let r2 = 0; r2 < 12; r2++) {
+      const a = r2 / 12 * TAU + 0.13;
+      let prev = null;
+      for (let k = 0; k <= DEPTH; k += 0.5) {
+        const z = zc + 0.3 + k, q = wall(a, 1, z);
+        if (q && prev) { ctx.globalAlpha = fog(q[2]) * on * 0.4; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+        prev = q;
+      }
+    }
+    // motes inside the tunnel, stretched by the speed of the fall
+    for (const m of motes) {
+      const dz = ((m.z - zc) % DEPTH + DEPTH) % DEPTH, z = zc + dz;
+      const head = wall(m.a, m.r, z), tail = wall(m.a, m.r, z + Math.min(3, vel * 0.03));
+      if (!head || !tail) continue;
+      ctx.globalAlpha = fog(dz) * on * 0.9;
+      ctx.lineWidth = Math.min(3, 0.5 + 3 / dz);
+      ctx.beginPath(); ctx.moveTo(head[0], head[1]); ctx.lineTo(tail[0], tail[1]); ctx.stroke();
     }
     ctx.globalAlpha = 1;
   };
@@ -360,6 +406,8 @@ export function createOrbitIntro() {
       slide.style.scale = String(1 + 0.6 * Math.pow(1 - t, 2));
       slide.style.filter = t >= 1 ? '' : `blur(${(10 * Math.pow(1 - t, 2)).toFixed(2)}px)`;
     }
+    const tilt = Math.pow(1 - t, 2);                        // the portal swings round to face the viewer as it lands
+    clip.style.transform = t >= 1 ? '' : `perspective(${Math.round(stage.w * 1.4)}px) rotateX(${(28 * tilt).toFixed(2)}deg) rotateY(${(-22 * tilt).toFixed(2)}deg)`;
     standin.style.setProperty('--reel-ui', String(ease((t - 0.8) / 0.2)));   // titles only once the frame is in place
     standin.style.visibility = t > 0 ? 'visible' : 'hidden';
   };
