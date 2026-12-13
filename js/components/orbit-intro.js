@@ -80,10 +80,11 @@ export function createOrbitIntro() {
   const SPHERE = 0.46;
 
   /* ── projection ─────────────────────────────────────────── */
-  let W = 0, H = 0, R = 0, dpr = 1, cx = 0, cy = 0;
+  let W = 0, H = 0, R = 0, dpr = 1, cx = 0, cy = 0, dprCap = 1.5;   // 1.5x is plenty for thin lines; drops to 1x on a slow device
   const cam = 3.2;
   const resize = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    dpr = Math.min(devicePixelRatio || 1, dprCap);   // thin lines gain nothing past 1.5x, and it saves half the pixels
+    stickTop = null; stageCache = null;
     W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     R = W > H ? Math.min(W * 0.56, H * 0.95) : Math.min(H * 0.46, W * 1.15);
@@ -118,7 +119,7 @@ export function createOrbitIntro() {
       const ox = (o[0] - p[0]) / (0.002 * R), oy = (o[1] - p[1]) / (0.002 * R);
       ctx.setTransform(dpr * tx, dpr * ty, -dpr * ox, -dpr * oy, dpr * p[0], dpr * p[1]);
       ctx.globalAlpha = depthAlpha(p[2]) * textAlpha;
-      ctx.fillText(ch, 0, 0);
+      if (p[0] > -40 && p[0] < W + 40 && p[1] > -40 && p[1] < H + 40) ctx.fillText(ch, 0, 0);   // skip glyphs off screen
       at += (advance(ch) * size + size * 0.04) / rad;
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -176,13 +177,14 @@ export function createOrbitIntro() {
   };
 
   /* ── scroll handoff ─────────────────────────────────────── */
-  let progress = 0;
+  let progress = 0, stickTop = null, stickH = 0, stageCache = null;
   const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
   const readScroll = () => {
     const box = root.getBoundingClientRect();
     const stick = canvas.parentElement;
-    const top = parseFloat(getComputedStyle(stick).top) || 0;
-    const run = Math.max(1, box.height - stick.offsetHeight);
+    if (stickTop === null) { stickTop = parseFloat(getComputedStyle(stick).top) || 0; stickH = stick.offsetHeight; }
+    const top = stickTop;
+    const run = Math.max(1, box.height - stickH);
     progress = Math.min(1, Math.max(0, (top - box.top) / run));
   };
   
@@ -239,11 +241,16 @@ export function createOrbitIntro() {
       if (ring.kind === 'months') {
         ctx.lineWidth = 0.6; ctx.strokeStyle = ink + '.35)';
         arc(ring, A(0), A(TAU), -0.035, 220);
-        for (let m = 0; m < MONTHS * 4; m++) {
-          const a = A(m / (MONTHS * 4) * TAU), big = m % 4 === 0;
-          const p = project(ring, a, -0.035), q = project(ring, a, big ? -0.07 : -0.05);
+        for (const big of [false, true]) {                 // all ticks of one weight in one path
           ctx.lineWidth = big ? 1.1 : 0.6; ctx.strokeStyle = ink + (big ? '.85)' : '.35)');
-          ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+          ctx.beginPath();
+          for (let m = big ? 0 : 1; m < MONTHS * 4; m += big ? 4 : 1) {
+            if (!big && m % 4 === 0) continue;
+            const a = A(m / (MONTHS * 4) * TAU);
+            const p = project(ring, a, -0.035), q = project(ring, a, big ? -0.07 : -0.05);
+            ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]);
+          }
+          ctx.stroke();
         }
         ctx.font = `500 ${Math.max(9, R * 0.022)}px ${font}`;
         for (let m = 0; m < MONTHS; m++) ringText(ring, A(ang(m) - 0.05), monthNames[m % 12], Math.max(9, R * 0.022), 0.01);
@@ -253,7 +260,19 @@ export function createOrbitIntro() {
         continue;
       }
       if (ring.kind === 'dots') {
-        for (let i = 0; i < ring.n; i++) dot(ring, A(i / ring.n * TAU), i % 6 ? 0.9 : 1.8);
+        const bands = [[], [], [], []];
+        for (let i = 0; i < ring.n; i++) {
+          const p = project(ring, A(i / ring.n * TAU));
+          bands[Math.min(3, Math.floor(depthAlpha(p[2]) / baseAlpha * 4 || 0))].push(p, i % 6 ? 0.9 : 1.8);
+        }
+        bands.forEach((b, k) => {
+          if (!b.length) return;
+          ctx.globalAlpha = baseAlpha * Math.max(0.22, (k + 0.5) / 4);
+          ctx.beginPath();
+          for (let j = 0; j < b.length; j += 2) { const p = b[j], r = b[j + 1] * p[2]; ctx.moveTo(p[0] + r, p[1]); ctx.arc(p[0], p[1], r, 0, TAU); }
+          ctx.fill();
+        });
+        ctx.globalAlpha = baseAlpha;
         continue;
       }
       // data rings
@@ -322,50 +341,59 @@ export function createOrbitIntro() {
     ctx.globalAlpha = 1; ctx.fillStyle = core;
     ctx.beginPath(); ctx.arc(vx, vy, vr * 3, 0, TAU); ctx.fill();
 
-    ctx.strokeStyle = ink + '1)'; ctx.fillStyle = ink + '1)'; ctx.lineCap = 'round';
+    ctx.strokeStyle = ink + '1)'; ctx.lineCap = 'round';
     const first = Math.floor(zc) + 1;
-    for (let k = DEPTH - 1; k >= 0; k--) {                   // far to near
+    for (let k = DEPTH - 1; k >= 0; k--) {                   // far to near, one path per ring
       const z = first + k, dz0 = z - zc, f = fog(dz0) * on;
       if (f < 0.01) continue;
-      // the ring itself
+      const segs = dz0 > 10 ? 20 : dz0 > 4 ? 32 : 56;
       ctx.globalAlpha = f * 0.75; ctx.lineWidth = Math.min(2.4, 0.35 + 4 / dz0);
       ctx.beginPath(); let pen = false;
-      for (let s2 = 0; s2 <= 64; s2++) {
-        const q = wall(s2 / 64 * TAU, 1, z);
+      for (let s2 = 0; s2 <= segs; s2++) {
+        const q = wall(s2 / segs * TAU, 1, z);
         if (!q) { pen = false; continue; }
         pen ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); pen = true;
       }
-      ctx.stroke();
-      // every third ring carries dial ticks, pointing into the tunnel
-      if (z % 3 === 0) {
-        ctx.lineWidth = Math.min(2, 0.3 + 3 / dz0);
+      if (z % 3 === 0) {                                     // every third ring carries dial ticks, in the same path
         for (let t = 0; t < 36; t++) {
           const a = t / 36 * TAU, p1 = wall(a, 1, z), p2 = wall(a, t % 3 ? 0.95 : 0.88, z);
-          if (!p1 || !p2) continue;
-          ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+          if (p1 && p2) { ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); }
         }
       }
+      ctx.stroke();
     }
-    // rails running the length of the tunnel
+    // rails along the tunnel, drawn in four depth bands
     ctx.lineWidth = 0.6;
-    for (let r2 = 0; r2 < 12; r2++) {
-      const a = r2 / 12 * TAU + 0.13;
-      let prev = null;
-      for (let k = 0; k <= DEPTH; k += 0.5) {
-        const z = zc + 0.3 + k, q = wall(a, 1, z);
-        if (q && prev) { ctx.globalAlpha = fog(q[2]) * on * 0.4; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
-        prev = q;
+    for (let band = 0; band < 4; band++) {
+      const k0 = band * DEPTH / 4, k1 = k0 + DEPTH / 4;
+      ctx.globalAlpha = fog(k0 + DEPTH / 8 + 0.3) * on * 0.4;
+      ctx.beginPath();
+      for (let r2 = 0; r2 < 12; r2++) {
+        const a = r2 / 12 * TAU + 0.13;
+        let prev = null;
+        for (let k = k0; k <= k1 + 0.01; k += 1) {
+          const q = wall(a, 1, zc + 0.3 + k);
+          if (q && prev) { ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); }
+          prev = q;
+        }
       }
+      ctx.stroke();
     }
-    // motes inside the tunnel, stretched by the speed of the fall
+    // motes stretched by the speed of the fall, grouped by depth
+    const mb = [[], [], [], []];
     for (const m of motes) {
       const dz = ((m.z - zc) % DEPTH + DEPTH) % DEPTH, z = zc + dz;
       const head = wall(m.a, m.r, z), tail = wall(m.a, m.r, z + Math.min(3, vel * 0.03));
-      if (!head || !tail) continue;
-      ctx.globalAlpha = fog(dz) * on * 0.9;
-      ctx.lineWidth = Math.min(3, 0.5 + 3 / dz);
-      ctx.beginPath(); ctx.moveTo(head[0], head[1]); ctx.lineTo(tail[0], tail[1]); ctx.stroke();
+      if (head && tail) mb[Math.min(3, Math.floor(dz / DEPTH * 4))].push(head, tail);
     }
+    mb.forEach((b, k) => {
+      if (!b.length) return;
+      const dz = (k + 0.5) * DEPTH / 4;
+      ctx.globalAlpha = fog(dz) * on * 0.9; ctx.lineWidth = Math.min(3, 0.5 + 3 / Math.max(1, k * DEPTH / 4));
+      ctx.beginPath();
+      for (let j = 0; j < b.length; j += 2) { ctx.moveTo(b[j][0], b[j][1]); ctx.lineTo(b[j + 1][0], b[j + 1][1]); }
+      ctx.stroke();
+    });
     ctx.globalAlpha = 1;
   };
 
@@ -374,12 +402,17 @@ export function createOrbitIntro() {
   let standin = null, standinKey = '', clip = null, slide = null;
   const reel = document.getElementById('reel');
   const realStage = reel && reel.querySelector('.showreel-stage');
+  if (window.ResizeObserver) {                              // re-measure only when the layout really moves
+    const ro = new ResizeObserver(() => { stageCache = null; stickTop = null; });
+    ro.observe(root); if (realStage) ro.observe(realStage);
+  }
   const stageBox = () => {
     if (!realStage) return null;
+    if (stageCache) return stageCache;
     const a = reel.getBoundingClientRect(), b = realStage.getBoundingClientRect();
     if (!b.width) return null;
     const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
-    return { y: b.top - a.top + navH, w: b.width, h: b.height, r: parseFloat(getComputedStyle(realStage).borderTopLeftRadius) || 0 };
+    return (stageCache = { y: b.top - a.top + navH, w: b.width, h: b.height, r: parseFloat(getComputedStyle(realStage).borderTopLeftRadius) || 0 });
   };
   const openInto = (t, stage, warm) => {
     if (!reel) return;
@@ -404,7 +437,6 @@ export function createOrbitIntro() {
     clip.style.clipPath = t >= 1 ? 'none' : `circle(${(full * Math.pow(t, 1.5)).toFixed(1)}px at 50% 50%)`;
     if (slide) {                                            // the picture rushes up out of the depth and comes to rest
       slide.style.scale = String(1 + 0.6 * Math.pow(1 - t, 2));
-      slide.style.filter = t >= 1 ? '' : `blur(${(10 * Math.pow(1 - t, 2)).toFixed(2)}px)`;
     }
     const tilt = Math.pow(1 - t, 2);                        // the portal swings round to face the viewer as it lands
     clip.style.transform = t >= 1 ? '' : `perspective(${Math.round(stage.w * 1.4)}px) rotateX(${(28 * tilt).toFixed(2)}deg) rotateY(${(-22 * tilt).toFixed(2)}deg)`;
@@ -414,7 +446,7 @@ export function createOrbitIntro() {
 
   /* ── loop, only while the intro is on screen ───────────── */
   let raf = 0, visible = true;
-  let done = false;
+  let done = false, cost = 0, drawn = 0, slow = 0, lastNow = 0;
   const loop = now => {
     readScroll();
     const end = progress >= 1;
@@ -423,7 +455,13 @@ export function createOrbitIntro() {
       if (end && standin) { standin.remove(); standin = null; }   // the real showreel is in place now
     }
     hideNav(!end && progress < 0.93 && root.getClientRects().length > 0);
-    if (!end) draw(now);
+    if (!end) {
+      const t0 = performance.now(); draw(now);
+      // a device that cannot keep up gets a 1x canvas once, for good
+      cost = cost * 0.9 + (performance.now() - t0) * 0.1; drawn++;
+      if (dprCap > 1 && drawn > 40 && (cost > 9 || (lastNow && now - lastNow > 26 && ++slow > 20))) { dprCap = 1; resize(); }
+      lastNow = now;
+    }
     raf = visible ? requestAnimationFrame(loop) : 0;
   };
   // the header steps aside while the orbit owns the screen and returns before the showreel opens
