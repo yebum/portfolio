@@ -13,7 +13,7 @@ window.PORTFOLIO = {
       ],
       "awards": ["제33회 계원조형예술제 학과우수작"],
       "cover": "FEELD-ForestLive",
-      "thumb": "FEELD-Thumb",
+      "thumb": "FEELD-Mockup",
       "lead": "직접 찾아가 촬영하고 녹음한 여섯 숲을 Gaussian Splatting으로 옮겼다. 관객이 이끼와 나무껍질을 만지면 색을 잃었던 숲이 서서히 살아나고, 손의 위치에 따라 현장의 소리도 달라진다.",
       "caseStudy": {
         "problem": {
@@ -303,6 +303,7 @@ window.PORTFOLIO = {
       ],
       "awards": [],
       "cover": "AllAllowed-Stage",
+      "thumb": "AllAllowed-Mockup",
       "lead": "화면 속 사람들은 관절의 이음새와 반복되는 몸짓 때문에 기계처럼 보인다. 판단과 선택을 넘겨주다 스스로 AI처럼 움직이게 된 사람들이다. 이 작품은 그들의 몸에 남은 온기를 바라보며, 우리가 무엇을 허용했는지 묻는다.",
       "sections": [
         {
@@ -399,6 +400,7 @@ window.PORTFOLIO = {
       ],
       "awards": [],
       "cover": "XMF2026-Artists",
+      "thumb": "XMF2026-Mockup",
       "lead": "XMF 2026에서 윤하, LUCY, 하이파이유니콘, HRTZWAV, THE FIX의 공연 비주얼 제작을 이끌었다. 곡마다 다른 화면을 만들고 사운드에 반응하도록 구성했다. 실제 무대 기록과 화면별 제작 영상을 아티스트별로 모았다.",
       "caseStudy": {
         "problem": {
@@ -747,6 +749,7 @@ window.PORTFOLIO = {
         "2026 GLOBAL STARTUP COMPETITION 중앙대학교 가상융합대학장상"
       ],
       "cover": "MATMI-App",
+      "thumb": "MATMI-Mockup",
       "lead": "낯선 나라의 메뉴를 번역해도 어떤 음식인지는 알기 어렵다. MATMI는 메뉴를 스캔하면 음식의 3D 모습, 맛과 식감, 재료 정보, 취향에 맞을 가능성을 함께 보여주는 여행자용 서비스다.",
       "caseStudy": {
         "problem": {
@@ -895,6 +898,7 @@ window.PORTFOLIO = {
       "disciplines": ["ux", "motion"],
       "awards": [],
       "cover": "Dolbom-Cover",
+      "thumb": "Dolbom-Mockup",
       "lead": "가족을 돌보는 아동, 청소년, 청년을 알리고 후원으로 잇는 월드휴먼브리지의 캠페인 사이트다. 흩어져 있던 정보를 한 사람의 하루로 이어지도록 흐름을 다시 짜고, 그 하루를 3D 집에서 보여주는 웹 프로토타입을 만들었다.",
       "caseStudy": {
         "problem": {
@@ -996,7 +1000,7 @@ window.PORTFOLIO = {
       "disciplines": ["media", "motion"],
       "awards": [],
       "cover": "TimeOfExtinction",
-      "thumb": "TimeOfExtinction-Thumb",
+      "thumb": "TimeOfExtinction-Mockup",
       "lead": "잠비나이의 ‘소멸의 시간’ 무대에 쓰인 실시간 비주얼. 차가운 청록에서 붉은색과 분홍빛으로 번졌다가 다시 청록으로 돌아오는 화면을 음악의 변화에 맞춰 만들었다.",
       "caseStudy": {
         "problem": {
@@ -1098,7 +1102,7 @@ window.PORTFOLIO = {
       ],
       "awards": [],
       "cover": "SilgamSujevi",
-      "thumb": "SilgamSujevi-Thumb",
+      "thumb": "SilgamSujevi-Mockup",
       "lead": "제주 바닷가에서 물수제비를 뜨던 기억을 몸으로 다시 해보는 게임. 카메라가 팔의 준비 자세와 스윙을 읽으면 가상의 돌이 날아가 물 위를 튄다.",
       "caseStudy": {
         "problem": {
@@ -1181,6 +1185,7 @@ window.PORTFOLIO = {
       "disciplines": ["motion"],
       "awards": [],
       "cover": "GetTheOceanSummerReady",
+      "thumb": "GetTheOceanSummerReady-Mockup",
       "lead": "여름을 준비할 때 바다도 함께 떠올리자는 캠페인. 걷기와 운동처럼 이미 하는 활동을 해양 보호에 참여하는 행동으로 연결했다.",
       "caseStudy": {
         "problem": {
@@ -1269,6 +1274,7 @@ window.PORTFOLIO = {
         "제주 바이오 AX 해커톤 우수상"
       ],
       "cover": "BioAx",
+      "thumb": "BioAx-Mockup",
       "lead": "제주의 감귤, 동백, 용암해수, 로컬 푸드와 관련된 장소를 여행 동선으로 묶은 모바일 서비스. 위치와 남은 시간, 관심사에 맞춰 들를 곳을 추천한다.",
       "metrics": {
         "title": "데이터 분석 · 모델 성능",
@@ -1401,7 +1407,7 @@ window.PORTFOLIO = {
         "BCM Academy 창의상"
       ],
       "cover": "Neuroscape-Booth",
-      "thumb": "Neuroscape-Reel",
+      "thumb": "Neuroscape-Mockup",
       "lead": "교사의 짧은 휴식 시간을 위해 기획한 뇌파 연동 VR 명상 콘텐츠. EEG 입력에 따라 몰입형 공간의 형태와 움직임이 달라지는 프로토타입을 만들었다.",
       "metrics": {
         "title": "검증 결과",
@@ -1565,7 +1571,7 @@ window.PORTFOLIO = {
       "disciplines": ["media"],
       "awards": [],
       "cover": "BeyondTheCenter",
-      "thumb": "BeyondTheCenter-Thumb",
+      "thumb": "BeyondTheCenter-Mockup",
       "lead": "한 점이 시냅스와 도시의 망, 우주의 구조로 커졌다가 다시 점으로 돌아온다. 사람과 AI의 관계를 3면 프로젝션 공간에 펼친 미디어아트 작품이다.",
       "caseStudy": {
         "problem": {
@@ -1654,7 +1660,7 @@ window.PORTFOLIO = {
       "disciplines": ["media"],
       "awards": [],
       "cover": "XrStudio",
-      "thumb": "XrStudio-Thumb",
+      "thumb": "XrStudio-Mockup",
       "lead": "단테의 『신곡』에 나오는 욕망, 폭력, 배신의 세 원을 한 관계가 무너지는 과정으로 다시 읽었다. 붉은 눈과 달라지는 그래픽 형태로 세 장면을 잇는 실시간 미디어아트 작품이다.",
       "caseStudy": {
         "problem": {
@@ -1745,7 +1751,7 @@ window.PORTFOLIO = {
         "학과 우수작 연합PT"
       ],
       "cover": "Invader",
-      "thumb": "Invader-Thumb",
+      "thumb": "Invader-Mockup",
       "lead": "바나나를 던지는 원숭이가 드론과 싸우는 3D 아케이드 슈팅 게임. 이동, 충돌, 적 생성, 점수와 스테이지 전환을 Unity 컴포넌트로 나눠 완성했다.",
       "caseStudy": {
         "problem": {
@@ -1860,6 +1866,7 @@ window.PORTFOLIO = {
         "달란트 창업 경진대회 우수상"
       ],
       "cover": "JalTayo",
+      "thumb": "JalTayo-Mockup",
       "lead": "버스를 처음 혼자 타는 어린이를 위한 VR 연습. 정류장에서 기다리고, 버스 번호를 확인하고, 카드를 찍고, 벨을 누른 뒤 안전하게 내리는 순서를 직접 해볼 수 있다.",
       "caseStudy": {
         "problem": {
@@ -1979,6 +1986,7 @@ window.PORTFOLIO = {
         "학과 우수작 연합PT"
       ],
       "cover": "PiratesStorm",
+      "thumb": "PiratesStorm-Mockup",
       "lead": "해적선을 움직여 함대를 뚫고 코인을 모은 뒤 보스를 쓰러뜨리는 2D 세로 슈팅 게임. 보물상자까지 도달하는 목표를 전투와 연결했다.",
       "caseStudy": {
         "problem": {
@@ -2101,6 +2109,7 @@ window.PORTFOLIO = {
         "COSS 스타트업 경진대회 우수상"
       ],
       "cover": "TeamPL-Site",
+      "thumb": "TeamPL-Mockup",
       "lead": "회의에 빠진 팀원이 회의록만 보고는 놓치기 쉬운 결정의 이유를 따라잡도록 기획한 서비스. 논의 흐름을 요약하고, 다시 보여주고, 할 일로 옮기는 화면을 설계했다.",
       "caseStudy": {
         "problem": {
@@ -2226,6 +2235,7 @@ window.PORTFOLIO = {
       "disciplines": ["ux"],
       "awards": [],
       "cover": "dndn",
+      "thumb": "dndn-Mockup",
       "lead": "영상 제작이 낯선 중장년층도 짧은 영상을 만들 수 있도록 기획한 AI 서비스. 아이디어부터 대본, 영상 제작과 업로드까지 단계를 단순하게 나눈 UI/UX를 맡았다.",
       "metrics": {
         "title": "6주 실증 실험",
@@ -2370,6 +2380,7 @@ window.PORTFOLIO = {
         "NextGen Startup Challenge 3rd Prize"
       ],
       "cover": "CITY-Site",
+      "thumb": "CITY-Mockup",
       "lead": "시민이 도시 문제를 제안하고 토론한 뒤 시청의 결정까지 확인하는 참여 플랫폼. 주민 화면과 행정 화면을 함께 설계해 제안이 어디까지 진행됐는지 보이도록 했다.",
       "metrics": {
         "title": "주민 검증",
@@ -2538,6 +2549,7 @@ window.PORTFOLIO = {
         "ThinkCity 2026 Community Impact Award"
       ],
       "cover": "Jeonger-Site-EN",
+      "thumb": "Jeonger-Mockup",
       "lead": "일상에서 도움이 필요한 어르신과 가까운 이웃을 연결하는 서비스. 말로 부탁하면 AI 도우미가 바로 해결할 수 있는 일과 사람의 도움이 필요한 일을 나누고, 거리와 기술에 맞는 이웃을 찾는다.",
       "caseStudy": {
         "problem": {
@@ -2646,6 +2658,7 @@ window.PORTFOLIO = {
         "학과 우수작 연합PT"
       ],
       "cover": "toss",
+      "thumb": "toss-Mockup",
       "lead": "토스증권의 ‘모두를 위한 투자’를 주제로 만든 3D 모션그래픽 광고. 스마트폰 화면과 그래프, 아이콘이 움직이며 투자 과정을 친근하게 보여준다.",
       "caseStudy": {
         "problem": {
@@ -2732,6 +2745,7 @@ window.PORTFOLIO = {
       "disciplines": ["ux"],
       "awards": [],
       "cover": "sds",
+      "thumb": "sds-Mockup",
       "lead": "스위스에 사는 유학생을 위해 생활 정보, 언어 교류, 커뮤니티와 생활 마켓을 한곳에 모은 웹 서비스 디자인.",
       "caseStudy": {
         "problem": {
@@ -2818,6 +2832,7 @@ window.PORTFOLIO = {
       "disciplines": ["motion"],
       "awards": [],
       "cover": "supporters",
+      "thumb": "supporters-Mockup",
       "lead": "슈퍼플레이 서포터즈 2기로 게임 문화 공간 다섯 곳을 직접 찾아가 카드뉴스 두 편과 영상 세 편으로 소개했다. 공간마다 무엇을 보여줄지 정하고 촬영·편집했다.",
       "caseStudy": {
         "problem": {
@@ -2924,6 +2939,7 @@ window.PORTFOLIO = {
         "런케이션 해커톤 장려상"
       ],
       "cover": "learncation",
+      "thumb": "learncation-Mockup",
       "lead": "제주의 해양 환경 보호 활동에 지역 문화 체험과 자연 탐방을 더한 여행 프로그램. 관광객이 방문하는 동안 직접 참여할 수 있는 활동으로 구성했다.",
       "caseStudy": {
         "problem": {
@@ -3000,6 +3016,7 @@ window.PORTFOLIO = {
       "disciplines": ["motion"],
       "awards": [],
       "cover": "hana",
+      "thumb": "hana-Mockup",
       "lead": "카드에 자신의 취향을 채우고 감정을 표현한다는 아이디어로 만든 하나카드 공모전 출품작. Fill과 Feel을 그래픽과 색으로 풀었다.",
       "caseStudy": {
         "problem": {
@@ -3080,6 +3097,7 @@ window.PORTFOLIO = {
       "disciplines": ["motion"],
       "awards": [],
       "cover": "climate",
+      "thumb": "climate-Mockup",
       "lead": "해치가 등장해 기존 기후동행카드가 새 디자인으로 바뀌는 3D 모션그래픽 광고. 카드와 캐릭터의 움직임으로 정책을 친근하게 소개했다.",
       "caseStudy": {
         "problem": {
@@ -3168,6 +3186,7 @@ window.PORTFOLIO = {
         "학과 우수작 연합PT"
       ],
       "cover": "naver",
+      "thumb": "naver-Mockup",
       "lead": "목적지를 고르는 순간부터 네이버 지도를 쓰는 모습을 담은 광고 영상. 실사 촬영 위에 지도 인터페이스를 닮은 2D 그래픽을 얹었다.",
       "caseStudy": {
         "problem": {
@@ -3250,6 +3269,7 @@ window.PORTFOLIO = {
       "disciplines": ["media", "motion"],
       "awards": [],
       "cover": "dmd",
+      "thumb": "dmd-Mockup",
       "lead": "학과 학생들에게 3일 동안 받은 낙서벽 설문을 바탕으로 디지털미디어디자인과의 성향을 우주 이미지로 옮긴 LED 월 영상. 조사 결과에서 찾은 INTP와 닮은 특징을 모션그래픽으로 풀었다.",
       "caseStudy": {
         "problem": {
