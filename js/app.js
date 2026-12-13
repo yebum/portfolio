@@ -1,7 +1,7 @@
 import { createWorkIndex } from './components/work-index.js?v=thumbs-16x9-20261128';
 import { createScrollReveal } from './components/scroll-reveal.js';
-import { createRecognition } from './components/recognition.js?v=reel-20261211';
-import { createOrbitIntro } from './components/orbit-intro.js?v=reel-20261211';
+import { createRecognition } from './components/recognition.js?v=dive-20261213';
+import { createOrbitIntro } from './components/orbit-intro.js?v=dive-20261213';
 import { createProjectDetail } from './components/project-detail.js?v=no-download-20261204';
 
 /* ════════════════════════════════════════════════════════════
