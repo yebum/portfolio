@@ -1,6 +1,7 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
-import { runInNewContext } from 'node:vm';
+import { runInNewContext, Script } from 'node:vm';
 
 const root = resolve(import.meta.dirname, '..');
 const origin = 'https://www.yebumko.com';
@@ -10,7 +11,59 @@ runInNewContext(source, context, { filename: 'js/data.js', timeout: 1000 });
 runInNewContext(await readFile(resolve(root, 'js/image-sizes.js'), 'utf8'), context, { filename: 'js/image-sizes.js', timeout: 1000 });
 const projects = context.window.PORTFOLIO.projects;
 const imageSizes = context.window.PORTFOLIO_IMAGE_SIZES;
-const template = await readFile(resolve(root, 'index.html'), 'utf8');
+
+/* ── first paint: what the first screen needs travels inside index.html ──────────────
+   index.html holds <!-- inline:NAME source --> … <!-- /inline:NAME --> blocks. They are refilled
+   here from the real files, so edit css/style.css, js/boot.js or js/components/orbit-intro.js
+   and run this script; never edit the blocks themselves. Project and process pages link the
+   stylesheet instead, and only keep the boot block. */
+const readText = async path => (await readFile(resolve(root, path), 'utf8')).replace(/\r\n/g, '\n');
+const { projects: P, awards, experience } = context.window.PORTFOLIO;
+const orbitData = {
+  projects: P.map(({ year, title }) => ({ year, title })),
+  awards: awards.map(({ year, project }) => ({ year, project })),
+  experience: experience.map(([year, name]) => [year, name]),
+};
+const introChars = [...new Set([...P.map(p => p.title), ...awards.map(a => a.project), ...experience.map(e => e[1])].join(''))].filter(c => c > ' ');
+if (process.argv.includes('--intro-chars')) { process.stdout.write(introChars.join('')); process.exit(0); }
+const covered = new Set(await readText('_work/intro-chars.txt'));
+const missing = introChars.filter(c => !covered.has(c));
+if (missing.length) console.warn(`The intro font lacks ${missing.join(' ')} — run: python _work/intro-fonts.py`);
+
+const minCss = css => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/ ?([{};]) ?/g, '$1').replace(/;}/g, '}').trim();
+const minJs = js => {                                       // comments and indentation only: the code itself is left alone
+  const out = js.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*$/gm, '').split('\n')
+    .map(line => line.replace(/^\s*\/\/.*$/, '').replace(/\s{2,}\/\/ .*$/, '').trim()).filter(Boolean).join('\n');
+  new Script(out);                                          // throws when stripping broke the syntax
+  if (/<\/script|<!--/i.test(out)) throw new Error('Inline script would close its own tag');
+  return out;
+};
+const inlineScript = code => `<script>${code}</script>`;
+const boot = minJs(await readText('js/boot.js'));
+const orbit = minJs(`(() => {
+${(await readText('js/components/orbit-intro.js')).replace('export function', 'function')}
+if (document.documentElement.classList.contains('is-deep-link') || new URLSearchParams(location.search).get('lang') === 'en') return;
+if (!location.hash) document.documentElement.classList.add('orbit-nav-hidden');
+createOrbitIntro(${JSON.stringify(orbitData).replace(/</g, '\\u003c')});
+document.fonts.load('400 16px "YK Intro"').catch(() => {}); // a <link rel=preload> would make Chrome hold the first paint for it
+requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.remove('is-booting')));
+})();`);
+const sha = code => `'sha256-${createHash('sha256').update(code).digest('base64')}'`;
+const block = (html, name, fill) => {
+  const pattern = new RegExp(`([ \\t]*<!-- inline:${name} (\\S+) -->\\n)[\\s\\S]*?([ \\t]*<!-- /inline:${name} -->\\n)`);
+  if (!pattern.test(html)) throw new Error(`index.html has no inline:${name} block`);
+  return html.replace(pattern, (_, open, source, close) => fill(open, source, close));
+};
+let index = await readText('index.html');
+const css = minCss(await readText('css/intro-fonts.css') + await readText('css/style.css'));
+index = block(index, 'css', (open, _, close) => `${open}  <style>${css}</style>\n${close}`);
+index = block(index, 'boot', (open, _, close) => `${open}  ${inlineScript(boot).replace('<script>', '<script data-home="1">')}\n${close}`);
+index = block(index, 'orbit', (open, _, close) => `${open}  ${inlineScript(orbit)}\n${close}`);
+index = index.replace(/script-src 'self'( 'sha256-[^']+')*/, `script-src 'self' ${sha(boot)} ${sha(orbit)}`);
+await writeFile(resolve(root, 'index.html'), index);
+
+const template = block(block(block(index, 'css', (_, source) => `  <link rel="stylesheet" href="${source}">\n`), 'orbit', () => ''), 'boot', () => `  ${inlineScript(boot)}\n`)
+  .replace(` ${sha(orbit)}`, '');
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const excerpt = value => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, 180);
 const setMeta = (html, attribute, name, value) => html.replace(

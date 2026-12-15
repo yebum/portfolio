@@ -1,7 +1,6 @@
 import { createWorkIndex } from './components/work-index.js?v=thumbs-16x9-20261128';
 import { createScrollReveal } from './components/scroll-reveal.js';
 import { createRecognition } from './components/recognition.js?v=camera-20261213';
-import { createOrbitIntro } from './components/orbit-intro.js?v=orbitc-20261214';
 import { createProjectDetail } from './components/project-detail.js?v=no-download-20261204';
 
 /* ════════════════════════════════════════════════════════════
@@ -12,6 +11,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
 (function () {
   'use strict';
 
+  document.documentElement.classList.remove('is-booting');
   const D = window.PORTFOLIO;
   const t = window.PORTFOLIO_T || ((ko) => ko);
   const $ = (s, r = document) => r.querySelector(s);
@@ -54,7 +54,8 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
   const processPage = $('#process');
 
   /* ── reveal on scroll ─────────────────────────────── */
-  createOrbitIntro();
+  // The home page already started the orbit from its inline copy; other entries (and English) start it here.
+  if (!$('#orbit').dataset.ready) import('./components/orbit-intro.js?v=fast-20261215').then(m => m.createOrbitIntro()).catch(() => {});
   const reveals = createScrollReveal();
   let releaseClips = () => {};
   const clearDetail = () => {
@@ -98,6 +99,9 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
     scrollTo({ top: y, behavior: smooth && !reduced ? 'smooth' : 'auto' });
   }
 
+  // pages fade in when moving between them, never on the first load
+  const enter = el => { el.classList.remove('is-entering'); if (current) { void el.offsetWidth; el.classList.add('is-entering'); } };
+
   let cancelRouteLayout = () => {};
   function route() {
     cancelRouteLayout();
@@ -120,6 +124,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
       if (current === 'detail') { detail.hidden = true; clearDetail(); }
       home.hidden = true;
       processPage.hidden = false;
+      enter(processPage);
       current = 'process';
       sectionClick = false;
       document.title = 'Process — Yebum Ko';
@@ -143,7 +148,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
       try { sub = parts[2] ? decodeURIComponent(parts[2]) : ''; } catch (_) { sub = ''; }
       const toSub = renderDetail(id, sub);
       home.hidden = true; detail.hidden = false;
-      detail.classList.remove('view'); void detail.offsetWidth; detail.classList.add('view');
+      enter(detail);
       scrollTo({ top: 0, behavior: 'auto' });
       if (toSub) cancelRouteLayout = afterLayout(() => scrollToSection(typeof toSub === 'string' ? toSub : 'artists', false));
       current = 'detail';
@@ -158,7 +163,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
     if (wasDetail) {
       detail.hidden = true; clearDetail(); processPage.hidden = true;
       home.hidden = false;
-      home.classList.remove('view'); void home.offsetWidth; home.classList.add('view');
+      enter(home);
     }
     current = 'home';
     const explicit = sectionClick;
@@ -170,6 +175,8 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
       cancelRouteLayout = afterLayout(() => scrollToSection(section, !wasDetail));
     }
   }
+
+  const showRouted = () => { if (current) document.documentElement.classList.remove('is-deep-link'); };
 
   // "← Index" returns to the exact row you left from when possible
   document.addEventListener('click', e => {
@@ -188,7 +195,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
     // same-hash clicks don't fire hashchange: scroll manually
     if (target === location.hash || (target === '#/' && !location.hash && current === 'home')) { e.preventDefault(); route(); if (target === '#/') scrollToSection('top', true); }
   });
-  addEventListener('hashchange', route);
+  addEventListener('hashchange', () => { route(); showRouted(); });
   $('.skip').addEventListener('click', e => {
     e.preventDefault();
     const target = current === 'process' ? $('#process-title') : current === 'detail' ? $('#pd-title') : $('#index-h');
@@ -277,5 +284,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
   document.addEventListener('contextmenu', e => { if (guarded(e.target)) e.preventDefault(); });
   document.addEventListener('dragstart', e => { if (guarded(e.target)) e.preventDefault(); });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // boot.js hides the home screen while a shared project link is being opened
   route();
+  showRouted();
 })();
