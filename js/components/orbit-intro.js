@@ -4,15 +4,15 @@
    folds them into one sphere, and the sphere opens into the showreel.
    One turn = 2025.01 → 2026.12 (24 months).
    ════════════════════════════════════════════════════════════ */
-export function createOrbitIntro() {
+export function createOrbitIntro(D = window.PORTFOLIO) {
   const root = document.getElementById('orbit');
   const canvas = root && root.querySelector('.orbit-canvas');
   if (!canvas || !canvas.getContext) return;
-  const D = window.PORTFOLIO;
+  root.dataset.ready = '1';
   const ctx = canvas.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TAU = Math.PI * 2;
-  const font = getComputedStyle(document.body).fontFamily;
+  const font = '"YK Intro", ' + getComputedStyle(document.body).fontFamily;   // a small embedded subset first, see _work/intro-fonts.py
   const MONTHS = 24;
 
   /* ── data → angles ─────────────────────────────────────── */
@@ -69,6 +69,7 @@ export function createOrbitIntro() {
   ];
   rings.forEach((ring, i) => {
     ring.phase = i * 1.7;
+    if (ring.items) ring.laid = ring.items.map(it => ({ ...it, at: it.a, text: '' }));   // marks only, until layout() places the labels
     [ring.leanX, ring.leanZ, ring.ampX, ring.ampZ, ring.fX, ring.fZ] = AXES[i];
     ring.rx = ring.rz = ring.ry = 0;
     ring.rr = ring.r;
@@ -107,7 +108,7 @@ export function createOrbitIntro() {
   };
 
   // far side fades, near side is solid
-  let baseAlpha = 1, textAlpha = 1;
+  let baseAlpha = 1, textAlpha = 1, labels = false;
   const depthAlpha = k => baseAlpha * Math.min(1, Math.max(0.22, (k - 0.72) * 1.6));
 
   // each glyph is drawn once into its own little bitmap; stamping bitmaps is far cheaper than fillText
@@ -245,7 +246,7 @@ export function createOrbitIntro() {
         ring.yy = SPHERE * Math.sin(ring.lat) * sphere;
       }
     }
-    textAlpha = 1 - ease((progress - 0.28) / 0.22);
+    textAlpha = labels ? 1 - ease((progress - 0.28) / 0.22) : 0;
     // one camera for everything: the sphere is a window, and pushing in makes the window pass the frame's corners
     const zEnd = stage ? Math.max(2.2, Math.hypot(stage.w, stage.h) / 2 * 1.08 / (R * SPHERE)) : 3;
     const zoom = Math.exp(Math.log(zEnd) * dive);
@@ -342,8 +343,8 @@ export function createOrbitIntro() {
   const reel = document.getElementById('reel');
   const realStage = reel && reel.querySelector('.showreel-stage');
   if (window.ResizeObserver) {                              // re-measure only when the layout really moves
-    const ro = new ResizeObserver(() => { stageCache = null; stickTop = null; });
-    ro.observe(root); if (realStage) ro.observe(realStage);
+    const ro = new ResizeObserver(() => { stageCache = null; stickTop = null; if (canvas.clientWidth !== W || canvas.clientHeight !== H) { resize(); if (W && H) draw(performance.now()); } });
+    ro.observe(root); ro.observe(canvas); if (realStage) ro.observe(realStage);
   }
   const stageBox = () => {
     if (!realStage) return null;
@@ -429,7 +430,7 @@ export function createOrbitIntro() {
       const t0 = performance.now(); draw(now);
       // a device that cannot keep up gets a 1x canvas once, for good
       cost = cost * 0.9 + (performance.now() - t0) * 0.1; drawn++;
-      if (dprCap > 1 && drawn > 40 && (cost > 9 || (lastNow && now - lastNow > 26 && ++slow > 20))) { dprCap = 1; resize(); }
+      if (dprCap > 1 && drawn > 40 && (cost > 9 || (lastNow && now - lastNow > 26 && ++slow > 20))) { dprCap = 1; resize(); draw(now); }   // resizing clears the canvas: fill it again in the same frame
       lastNow = now;
     }
     raf = visible ? requestAnimationFrame(loop) : 0;
@@ -442,7 +443,16 @@ export function createOrbitIntro() {
   addEventListener('resize', () => { resize(); if (!raf) draw(performance.now()); }, { passive: true });
   if (reduced) addEventListener('scroll', () => { if (!raf) { readScroll(); draw(performance.now()); } }, { passive: true });
   resize();
-  layout();
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { layout(); start(); });
+  // the first frame is rings only; the small labels follow as soon as their font is in (or after a short wait without it)
+  const showLabels = () => { if (!labels) { layout(); labels = true; if (!raf) draw(performance.now()); } };
+  requestAnimationFrame(() => setTimeout(() => {
+    const own = document.fonts && [...document.fonts].some(f => f.family.includes('YK Intro'));
+    if (!own) {                                            // without the intro subset, redraw glyphs as the web fonts arrive
+      if (document.fonts) document.fonts.addEventListener('loadingdone', () => { glyphs.clear(); if (labels) layout(); });
+      showLabels(); return;
+    }
+    document.fonts.load('400 16px "YK Intro"').then(showLabels, showLabels);
+    setTimeout(showLabels, 600);
+  }));
   start();
 }

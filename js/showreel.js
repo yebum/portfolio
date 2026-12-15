@@ -14,6 +14,7 @@
   const loads = new WeakMap();
   let index = 0;
   let request = 0;
+  let warm = false;   // the next image is fetched early only once the visitor starts to scroll
 
   const load = i => Promise.all(images[i].map(img => {
     if (!loads.has(img)) {
@@ -43,7 +44,7 @@
     });
     count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     nowTitle.textContent = titles[index];
-    load((index + 1) % slides.length);
+    if (warm) load((index + 1) % slides.length);
   };
 
   marks.forEach((mark, i) => {
@@ -69,5 +70,6 @@
       if (entry.isIntersecting) load(index);
     }, { threshold: .2 }).observe(reel);
   }
-  show(0);
+  if (!reel.closest('[hidden]')) show(0);   // project pages start with the home hidden: fetch nothing until it is shown
+  addEventListener('scroll', () => { warm = true; load((index + 1) % slides.length); }, { once: true, passive: true });
 })();

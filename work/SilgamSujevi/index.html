@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com; frame-src 'self' https://teampl-site.vercel.app https://try-matmi.vercel.app https://jeonger.vercel.app https://city-civic.vercel.app https://drive.google.com https://www.youtube-nocookie.com https://portfolio2026-987e6.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tvsjx5dHiHy2pnaoTKiqTW6n8Sa01EsIdRc43jK5Vl4=' https://www.gstatic.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data:; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com; frame-src 'self' https://teampl-site.vercel.app https://try-matmi.vercel.app https://jeonger.vercel.app https://city-civic.vercel.app https://drive.google.com https://www.youtube-nocookie.com https://portfolio2026-987e6.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>실감수제비 — Yebum Ko</title>
   <meta name="description" content="제주 바닷가에서 물수제비를 뜨던 기억을 몸으로 다시 해보는 게임. 카메라가 팔의 준비 자세와 스윙을 읽으면 가상의 돌이 날아가 물 위를 튄다.">
@@ -28,9 +28,25 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=edgefade-20261214">
+  <noscript id="late-fonts">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+  </noscript>
+  <script>(() => {
+const fonts = document.getElementById('late-fonts');
+if (fonts) document.head.insertAdjacentHTML('beforeend', fonts.textContent);
+if (/^#\/?(work|process|letter)\b/.test(location.hash)) document.documentElement.classList.add('is-deep-link');
+if (document.currentScript.dataset.home && !location.hash) {
+const root = document.documentElement;
+root.classList.add('is-booting');
+addEventListener('DOMContentLoaded', () => root.classList.remove('is-booting'));
+}
+})();</script>
+  <link rel="stylesheet" href="css/style.css?v=fast-20261215">
+  <link rel="modulepreload" href="js/components/work-index.js?v=thumbs-16x9-20261128">
+  <link rel="modulepreload" href="js/components/scroll-reveal.js">
+  <link rel="modulepreload" href="js/components/recognition.js?v=camera-20261213">
+  <link rel="modulepreload" href="js/components/project-detail.js?v=no-download-20261204">
 </head>
 <body>
   <a class="skip" href="#/index">Skip to content</a>
@@ -65,7 +81,7 @@
     <section class="intro" id="reel" aria-labelledby="intro-title">
       <div class="showreel" id="showreel" aria-label="대표 프로젝트 쇼릴">
         <div class="showreel-stage">
-          <a class="showreel-slide showreel-slide--lab is-active" id="reel-slide-1" href="#/work/Neuroscape" aria-label="Neuroscape 프로젝트 보기" aria-hidden="false"><img data-src="assets/img/Neuroscape-Reel.webp" data-srcset="assets/img/Neuroscape-Reel-sm.webp 900w, assets/img/Neuroscape-Reel.webp 2000w" sizes="100vw" alt="" fetchpriority="high" decoding="async"><span class="showreel-caption"><span class="mono">01 / XR & MEDIA ART · 2026</span><strong>Neuroscape</strong><span>뇌파로 반응하는 몰입형 경험 ↗</span></span></a>
+          <a class="showreel-slide showreel-slide--lab is-active" id="reel-slide-1" href="#/work/Neuroscape" aria-label="Neuroscape 프로젝트 보기" aria-hidden="false"><img data-src="assets/img/Neuroscape-Reel.webp" data-srcset="assets/img/Neuroscape-Reel-sm.webp 900w, assets/img/Neuroscape-Reel.webp 2000w" sizes="100vw" alt="" fetchpriority="low" decoding="async"><span class="showreel-caption"><span class="mono">01 / XR & MEDIA ART · 2026</span><strong>Neuroscape</strong><span>뇌파로 반응하는 몰입형 경험 ↗</span></span></a>
           <a class="showreel-slide showreel-slide--live" id="reel-slide-2" href="#/work/FEELD" aria-label="FEELD 프로젝트 보기" aria-hidden="true" tabindex="-1"><img data-src="assets/img/FEELD-ForestLive.webp" data-srcset="assets/img/FEELD-ForestLive-sm.webp 900w, assets/img/FEELD-ForestLive.webp 2000w" sizes="100vw" alt="" loading="lazy" decoding="async"><span class="showreel-caption"><span class="mono">02 / MEDIA ART · 2026</span><strong>FEELD</strong><span>손짓으로 다시 만나는 자연 ↗</span></span></a>
           <a class="showreel-slide showreel-slide--xmf-artist" id="reel-slide-3" href="#/work/XMF2026/YOUNHA" aria-label="XMF 2026 — 윤하 프로젝트 보기" aria-hidden="true" tabindex="-1"><img data-src="assets/img/XMF-YOUNHA-05.webp" data-srcset="assets/img/XMF-YOUNHA-05-sm.webp 900w, assets/img/XMF-YOUNHA-05.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"><span class="showreel-caption"><span class="mono">03 / LIVE VISUALS · 2026</span><strong>XMF 2026 — 윤하</strong><span>공연 무대 비주얼 ↗</span></span></a>
           <a class="showreel-slide showreel-slide--app" id="reel-slide-4" href="#/work/MATMI" aria-label="MATMI 프로젝트 보기" aria-hidden="true" tabindex="-1"><span class="matmi-visual" aria-hidden="true"><img class="matmi-phone matmi-phone--home" data-src="assets/img/MATMI-reel-home.webp" alt="" loading="lazy" decoding="async"><img class="matmi-phone matmi-phone--scanner" data-src="assets/img/MATMI-reel-scanner.webp" alt="" loading="lazy" decoding="async"><img class="matmi-phone matmi-phone--lens" data-src="assets/img/MATMI-reel-lens.webp" alt="" loading="lazy" decoding="async"></span><span class="showreel-caption"><span class="mono">04 / UX & SERVICE · 2026</span><strong>MATMI</strong><span>낯선 음식을 이해하는 서비스 ↗</span></span></a>
@@ -300,14 +316,14 @@
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=mockup-20261214"></script>
-  <script src="js/image-sizes.js?v=mockup-20261214"></script>
-  <script src="js/deck-pages.js?v=camera-20261213"></script>
-  <script src="js/making.js?v=matmi5-20261213"></script>
-  <script src="js/i18n-en.js?v=matmi5-20261213"></script>
-  <script src="js/showreel.js?v=full-color-20261209"></script>
-  <script type="module" src="js/app.js?v=orbitc-20261214"></script>
-  <script src="js/inquiry.js?v=direct-send-20261026"></script>
-  <script src="js/guestbook.js?v=camera-20261213"></script>
+  <script defer src="js/data.js?v=mockup-20261214"></script>
+  <script defer src="js/image-sizes.js?v=mockup-20261214"></script>
+  <script defer src="js/deck-pages.js?v=camera-20261213"></script>
+  <script defer src="js/making.js?v=matmi5-20261213"></script>
+  <script defer src="js/i18n-en.js?v=matmi5-20261213"></script>
+  <script defer src="js/showreel.js?v=fast-20261215"></script>
+  <script defer src="js/inquiry.js?v=direct-send-20261026"></script>
+  <script defer src="js/guestbook.js?v=camera-20261213"></script>
+  <script type="module" src="js/app.js?v=fast-20261215"></script>
 </body>
 </html>

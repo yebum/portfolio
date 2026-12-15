@@ -16,6 +16,8 @@ Open http://localhost:5178. Use a local server instead of opening the file direc
 |---|---|
 | `index.html` | Shell: nav, home sections, footer, modal |
 | `css/style.css` | Design tokens (`:root`), components, responsive rules |
+| `js/boot.js` | Runs inline in `<head>`: loads web fonts without blocking, opens shared project links cleanly |
+| `css/intro-fonts.css`, `assets/fonts/intro-400.woff2` | Generated Pretendard subset for the first screen (`_work/intro-fonts.py`) |
 | `js/data.js` | **All content**: projects, awards, experience, capabilities |
 | `js/image-sizes.js` | Generated intrinsic dimensions for stable image layout and responsive sources |
 | `js/deck-pages.js` | Generated page count and size of each presentation deck (`assets/decks/<key>/NN.webp`) |
@@ -42,7 +44,8 @@ Open http://localhost:5178. Use a local server instead of opening the file direc
 - **New images**: put the originals in `_source/img/` and run `python _work/opt.py` (it creates WebP files and fixes EXIF rotation).
 - **Image dimensions**: after generating WebP files, run `python _work/generate-image-sizes.py` so cards reserve the correct space before images load.
 - **Decks**: presentation decks are shown as page images, not PDFs, so there is no file to download. After adding a deck to `js/data.js`, run `python _work/render-decks.py` (Drive decks are fetched by id; a local PDF can be deleted once its pages exist).
-- **Project and Process pages**: after editing `js/data.js` or `index.html`, run `node _work/build-project-pages.mjs`. It updates all `/work/<id>/` pages, `/process/`, and `sitemap.xml`. Commit those generated files with the source changes.
+- **Project and Process pages**: after editing `js/data.js`, `index.html`, `css/style.css`, `js/boot.js` or `js/components/orbit-intro.js`, run `node _work/build-project-pages.mjs`. It updates all `/work/<id>/` pages, `/process/`, and `sitemap.xml`. Commit those generated files with the source changes.
+- **First paint**: the home page carries its stylesheet, `js/boot.js`, `js/components/orbit-intro.js` and the orbit labels inside `index.html`, so it paints from a single response. Edit the source files, never the `inline:` blocks, then run `node _work/build-project-pages.mjs`; it refills the blocks and updates their CSP hashes. If it warns about missing intro glyphs, run `python _work/intro-fonts.py` and build again.
 - **Component changes**: edit the matching file in `js/components/`. Each component receives content and shared helpers from `js/app.js` and owns its own rendering and DOM events. The site uses native ES modules, with no runtime framework or bundler. Regenerate the project pages if the HTML shell or script URL changes.
 - **New external services**: update the Content Security Policy in `index.html` only for the domains the service needs.
 

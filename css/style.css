@@ -2,6 +2,8 @@
    Yebum Ko — Portfolio 2026
    Mood: genesis.ai — paper white, soft grey cards, mono labels,
    hairline tick marks, monochrome imagery that blooms into colour.
+   The home page carries a copy of this file inside index.html: after an edit run
+   node _work/build-project-pages.mjs, or the change will not show there.
    ════════════════════════════════════════════════════════════ */
 
 :root {
@@ -481,7 +483,10 @@ h1, h2, h3, p { margin: 0; }
 .footer-links a:hover, .to-top:hover { color: var(--ink); }
 
 /* ── detail ───────────────────────────────────────────── */
-.view { animation: viewIn .7s var(--ease) both; }
+.view.is-entering { animation: viewIn .7s var(--ease) both; }
+.is-deep-link #home { visibility: hidden; }
+/* first frame of the home page: only the orbit is laid out (js/boot.js) */
+.is-booting body > :not(.nav, #home, script), .is-booting #home > :not(.orbit) { display: none; }
 @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 .pd-bar {
@@ -2230,7 +2235,7 @@ a.award-source:hover { color: var(--ink); }
 .orbit { z-index: 2; height: calc(340vh - var(--nav-h, 72px)); height: calc(340svh - var(--nav-h, 72px)); margin-bottom: calc(var(--nav-h, 72px) - 100vh); margin-bottom: calc(var(--nav-h, 72px) - 100svh); }
 .orbit-stick { background: var(--paper); }
 .orbit-center { opacity: var(--orbit-name, 1); }
-.orbit-center strong { font-size: clamp(30px, 3.4vw, 52px); }
+.orbit-center strong { font-family: "YK Intro", var(--sans); font-size: clamp(30px, 3.4vw, 52px); }
 .orbit-standin { position: absolute; top: 0; left: 0; right: 0; margin: 0 auto; visibility: hidden; pointer-events: none; will-change: opacity; }
 .orbit-standin .showreel-stage { will-change: transform; transform-origin: 50% 50%; }
 .orbit.is-done .orbit-stick { visibility: hidden; }
