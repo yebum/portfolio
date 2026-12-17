@@ -44,6 +44,7 @@ window.PORTFOLIO = {
       "details": [
         { "k": "프로젝트 유형", "v": "인터랙티브 미디어아트 · LED 월" },
         { "k": "제작", "v": "팀 공동 작업" },
+        { "k": "역할", "v": "기획 · 제작 전반" },
         { "k": "제작 도구", "v": "TouchDesigner · GLSL · Python · JavaScript" },
         { "k": "참여 방식", "v": "개인 휴대폰 · 가입 없음" }
       ],
