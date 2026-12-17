@@ -546,11 +546,12 @@ h1, h2, h3, p { margin: 0; }
 .pd-hero-meta { display: flex; justify-content: space-between; gap: 16px; color: var(--mute); }
 .pd-hero-heading { width: 100%; margin-block: auto; padding: 48px 0; }
 .pd-hero .display {
+  min-width: min-content; /* a single long word (OURNAMENTS) never breaks */
   max-width: 10ch;
   margin-bottom: clamp(18px, 2.5vw, 34px);
   font-size: clamp(42px, 4.2vw, 80px);
   line-height: 1.02;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .pd-ctx { max-width: 34ch; color: var(--ink-2); font-size: clamp(15px, 1.2vw, 19px); line-height: 1.5; letter-spacing: -0.025em; }
 .pd-hero .chips { margin-top: 24px; }
