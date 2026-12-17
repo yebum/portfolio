@@ -34,6 +34,14 @@
       ['Six forests to explore at your own pace', 'Visitors can stay with each forest and end the experience when they choose; there is no fixed playtime. Field recordings, physical textures, responsive colour and sound, and the stone gesture form one continuous journey.'],
       'Tech lead · Unity interaction and Gaussian Splatting visual development'
     ),
+    OURNAMENTS: P(
+      'OURNAMENTS', 'Interactive Christmas media art',
+      'Visitors draw ornaments on their own phones and hang them together on one tree on the wall. Light raised by one person never reaches the star; it only lights when several people press together.',
+      ['Waiting for the same scene in front of one TV', 'Every Christmas in childhood, TV showed animations unlike those of other days. The plots are forgotten, but the feeling of waiting for Christmas in front of a snowy village and a soft, grainy picture remains. The work began with that memory. What we wanted to bring back was not only the old image but the way it was watched. People once gathered in front of one screen and waited for the next scene; now, even in the same room, each person looks at their own. We asked how we might look at one landscape together today.'],
+      ['From a personal screen to a shared one', 'The experience starts on a visitor’s phone. A QR code opens a drawing page with no sign-up, and a tap on the tree hangs the ornament there. On the wall, the visitor’s own gnome throws it into place, so visitors look up to find it. Each ornament rings as a bell: its shape sets the timbre and its height sets the pitch. Ringing someone else’s ornament sends them a greeting, and a reply joins the two with a thread of light. Wishes float in the sky until Santa collects them. About once a minute, bells call everyone to press and hold together. One person’s light does not reach the star; it lights when at least half of those present hold on, and then returns the light to their ornaments.'],
+      ['A Christmas to watch and wait for together', 'We completed a work in which phone screens, wall visuals and sound run as one. As children we watched Christmas on TV; here, people build that landscape together from their own memories and wishes. The wall film and stills on this page show the working piece with simulated visitors. The cover places the wall image in an LED hall mockup and is not a photograph of an exhibition.'],
+      'Team project'
+    ),
     FlatDepth: P(
       'Flat Depth', 'Interactive projection mapping demo',
       'A proposed four-surface projection space where flat walls and a floor appear to have depth from the viewer’s position. A spatial simulation and two demo films show the transition from an everyday room to a neon grid and test how perspective changes with head position.',
@@ -293,6 +301,13 @@
     '웹 프로토타입 · 주민 화면': 'Web prototype · Resident screens',
     '웹 프로토타입 · 시청 화면과 결정 공개': 'Web prototype · City view and published decisions',
     '발표 덱 표지': 'Presentation cover',
+    'OURNAMENTS · 벽 화면 한 바퀴 (1분 2초, 무음)': 'OURNAMENTS · One cycle of the wall (1 min 2 sec, silent)',
+    'OURNAMENTS · 함께 눌러 별이 켜진 순간': 'OURNAMENTS · The star lit by people pressing together',
+    'OURNAMENTS · 휴대폰 화면 (그리기, 걸기, 걸린 뒤, 소원)': 'OURNAMENTS · Phone screens (draw, hang, after hanging, wish)',
+    'OURNAMENTS · 노움이 장식을 던져 거는 장면': 'OURNAMENTS · A gnome throwing an ornament onto the tree',
+    'OURNAMENTS · 여러 사람의 빛이 트리를 오르는 장면': 'OURNAMENTS · Light from several people climbing the tree',
+    'OURNAMENTS · 소원을 거두어 가는 산타': 'OURNAMENTS · Santa collecting wishes',
+    'OURNAMENTS · LED 홀 설치 목업': 'OURNAMENTS · LED hall installation mockup',
     'Flat Depth · 원테이크 공간 데모 (1분 42초)': 'Flat Depth · One-take spatial demo (1 min 42 sec)',
     'Flat Depth · 시점 추적 기술 데모 (54초)': 'Flat Depth · Head-position perspective demo (54 sec)',
     'Flat Depth · 전시 공간 시뮬레이션': 'Flat Depth · Proposed exhibition space simulation',
