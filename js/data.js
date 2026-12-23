@@ -1924,6 +1924,10 @@ window.PORTFOLIO = {
             "label": "Invader 새 UI · 마지막 10초"
           },
           {
+            "src": "Invader-UI-Fail",
+            "label": "Invader 새 UI · 실패"
+          },
+          {
             "src": "Invader-UI-Success",
             "label": "Invader 새 UI · 성공"
           },

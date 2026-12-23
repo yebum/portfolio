@@ -389,6 +389,7 @@
     'Invader 새 UI · 드론이 쏘기 직전의 조준선': 'Invader, new UI · Aiming line just before a drone fires',
     'Invader 새 UI · 일시정지': 'Invader, new UI · Pause',
     'Invader 새 UI · 마지막 10초': 'Invader, new UI · Last ten seconds',
+    'Invader 새 UI · 실패': 'Invader, new UI · Failure',
     'Invader 새 UI · 성공': 'Invader, new UI · Success',
     'Invader 기존 화면 · 성공': 'Invader, original screen · Success',
     'Pirates Storm · 기존 게임 영상': 'Pirates Storm · Original game',
