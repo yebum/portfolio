@@ -1855,7 +1855,9 @@ window.PORTFOLIO = {
           "summary": "C#으로 완성한 전체 게임 루프, 학과 우수작 연합PT 선정",
           "body": [
             "입력–발사–충돌–점수–스테이지–승패–씬 전환으로 이어지는 전체 게임 루프를 C# 스크립트로 완성했다. 단일 Drone 프리팹에 단계별 파라미터와 집단·개별 이동을 결합해 적 수를 늘리지 않고도 난이도 변화를 만들었고, 코루틴과 상태 플래그로 지속 생성과 중복 실행을 제어했다. 학과 우수작 연합PT(유니티 프로그래밍, 2026)에 선정되었다.",
-            "개별 기능 작성보다 각 스크립트가 어떤 상태를 소유하고 어떤 이벤트로 연결되는지 설계하는 일이 게임 프로그래밍의 핵심이라는 점을 배웠다."
+            "개별 기능 작성보다 각 스크립트가 어떤 상태를 소유하고 어떤 이벤트로 연결되는지 설계하는 일이 게임 프로그래밍의 핵심이라는 점을 배웠다.",
+            "2026년 12월에 UI를 새로 만들어 유니티에 적용했다. 게임 규칙과 캐릭터는 그대로 두었다. 기존 화면에는 점수와 시간만 나왔다. 드론을 모두 맞혀야 다음 단계로 넘어가고 바나나로 총알을 지울 수도 있는데, 이런 규칙이 게임 안에 나오지 않았다. 새 UI에서는 단계가 바뀔 때마다 규칙을 한 줄로 안내하고, 드론이 쏘기 직전에 조준선이 나온다. 일시정지와 설정을 추가하고, 결과 화면에는 버틴 시간과 최고 점수를 넣었다.",
+            "버튼과 팝업은 게임 바닥의 흙과 풀을 본떠 도트로 그리고, 제목은 캐릭터처럼 복셀로 쌓았다. 새 UI의 그래픽과 스크립트는 AI(Claude)와 함께 만들었다. 게임 배경은 에셋스토어의 American Forest 에셋이다."
           ]
         }
       },
@@ -1871,6 +1873,10 @@ window.PORTFOLIO = {
         {
           "k": "역할",
           "v": "게임 기획 및 Unity 개발"
+        },
+        {
+          "k": "업데이트",
+          "v": "2026.12 UI 개편, AI(Claude)와 함께 제작"
         }
       ],
       "media": {
@@ -1878,7 +1884,13 @@ window.PORTFOLIO = {
           {
             "kind": "youtube",
             "id": "P43qHd_6m7I",
-            "label": "2026 · Invader · Video 01"
+            "label": "Invader · 기존 게임 영상"
+          },
+          {
+            "kind": "local",
+            "src": "assets/video/Invader-UI.mp4",
+            "label": "Invader · 새 UI 플레이 영상 (1분 6초, 무음)",
+            "poster": "Invader-UI-Title"
           }
         ],
         "decks": [],
@@ -1888,8 +1900,40 @@ window.PORTFOLIO = {
             "label": "Start"
           },
           {
+            "src": "Invader-UI-Title",
+            "label": "Invader 새 UI · 타이틀"
+          },
+          {
+            "src": "Invader-UI-HowTo",
+            "label": "Invader 새 UI · 조작 방법"
+          },
+          {
+            "src": "Invader-UI-Stage",
+            "label": "Invader 새 UI · 1단계 안내"
+          },
+          {
+            "src": "Invader-UI-Aim",
+            "label": "Invader 새 UI · 드론이 쏘기 직전의 조준선"
+          },
+          {
+            "src": "Invader-UI-Pause",
+            "label": "Invader 새 UI · 일시정지"
+          },
+          {
+            "src": "Invader-UI-Last10",
+            "label": "Invader 새 UI · 마지막 10초"
+          },
+          {
+            "src": "Invader-UI-Fail",
+            "label": "Invader 새 UI · 실패"
+          },
+          {
+            "src": "Invader-UI-Success",
+            "label": "Invader 새 UI · 성공"
+          },
+          {
             "src": "Invader-success",
-            "label": "Success"
+            "label": "Invader 기존 화면 · 성공"
           }
         ],
         "links": [
@@ -2048,53 +2092,42 @@ window.PORTFOLIO = {
       ],
       "cover": "PiratesStorm",
       "thumb": "PiratesStorm-Mockup",
-      "lead": "해적선을 움직여 함대를 뚫고 코인을 모은 뒤 보스를 쓰러뜨리는 2D 세로 슈팅 게임. 보물상자까지 도달하는 목표를 전투와 연결했다.",
+      "lead": "해적선을 움직여 함대를 뚫고 코인을 모은 뒤 보스를 쓰러뜨리는 2D 세로 슈팅 게임. 유니티 에셋스토어의 무료 템플릿에 보스전과 보물상자를 추가해 만들었다.",
       "caseStudy": {
         "problem": {
-          "summary": "점수 쌓기를 넘어 계속 전진할 이유가 있는 슈팅 루프",
+          "summary": "계속 전진할 이유가 있는 슈팅 게임 만들기",
           "body": [
-            "세로 슈팅 게임은 적을 없애 점수를 높이는 구조에 머물기 쉬워, 플레이어가 왜 계속 전진해야 하는지 설명하는 목표가 부족하다. 슈팅 게임의 전투 시스템을 더 깊게 분석하면서 명확한 목표와 클리어 조건을 가진 게임 루프를 설계하는 것을 과제로 삼았다.",
-            "또한 반복 생성이 많은 장르 특성상 웨이브의 난이도와 리듬을 코드 수정 없이 조절할 수 있어야 했고, PC와 모바일에서 같은 조작 감각을 제공해야 했다."
+            "유니티 프로그래밍 수업에서 에셋스토어의 무료 템플릿 Space Shooter Template FREE를 바탕으로 만든 게임이다. 배의 이동과 자동 발사, 4단계로 강해지는 무기, 정해진 시각에 나오는 적 웨이브와 곡선 경로, 반복되는 배경은 템플릿에 들어 있는 기능이다.",
+            "템플릿에는 성공 조건이 없어서 적을 모두 물리쳐도 게임이 끝나지 않는다. 플레이어가 계속 나아갈 이유가 있도록 분명한 목표와 성공 조건을 넣는 것을 과제로 삼았다."
           ]
         },
         "solution": {
-          "summary": "해적선 항해 서사와 책임을 나눈 C# 컴포넌트 설계",
+          "summary": "보스를 쓰러뜨리고 보물상자를 얻으면 성공하는 해적 게임",
           "body": [
-            "우주선 전투 구조를 해적선의 항해로 재해석하고, 적 처치–코인 수집–함대 돌파–보스 격파–보물 획득의 순서로 게임 루프를 기획했다. 공격은 자동 발사로 처리해 사용자가 회피와 위치 선정에 집중하도록 했고, PC에서는 마우스 드래그, 모바일에서는 한 손가락 터치로 이동하도록 입력을 나눴다.",
-            "Unity 2022.3 · C# · URP 환경에서 게임 기획과 개발을 맡았다. 시간표 기반 적 웨이브, Catmull-Rom 경로 이동, 4단계 무기 패턴, 체력·무적 시간, 확률형 코인 드롭, 오브젝트 풀링과 무한 배경을 각각 독립된 C# 컴포넌트로 설계했다. 웨이브마다 경로·수량·속도·사격 확률을 Inspector 값으로 조절하게 해 스크립트를 다시 작성하지 않고 전투 리듬을 설계했다."
+            "우주선 전투를 해적선의 항해로 바꾸고, 적이 나오는 시각과 수, 속도를 다시 정했다. 60초 동안 함대와 싸우면 보스가 나오고, 보스를 쓰러뜨리면 보물상자가 내려온다. 배가 상자에 닿으면 성공 화면으로 넘어간다.",
+            "배는 세 번 맞으면 침몰하고, 한 번 맞으면 2초 동안 무적이 된다. 적을 격침하면 점수가 오르고 가끔 코인이 나온다. 시작 화면에서 게임 방법을 볼 수 있고, 게임 오버 화면에서 점수를 확인한 뒤 다시 시작할 수 있다."
           ],
           "points": [
             {
-              "label": "LevelController.cs · Wave.cs",
-              "body": "LevelController가 enemyWaves의 timeToStart와 wave 프리팹을 읽어 각 웨이브를 독립 코루틴으로 예약한다. Wave는 count, speed, timeBetween, pathPoints, Loop와 Shooting 값을 묶어 관리하고, Catmull-Rom 보간 경로를 OnDrawGizmos로 에디터에서 미리 그려 직선·곡선·루프형 함대를 값만으로 구성했다."
+              "label": "보스 · Enemy.cs",
+              "body": "템플릿의 적 스크립트에 보스인지 구분하는 값을 추가했다. 보스는 체력이 60이고, 정해진 경로를 계속 돌면서 포를 쏜다. 파괴되면 위쪽에 보물상자가 생긴다."
             },
             {
-              "label": "PlayerMoving.cs · PlayerShooting.cs",
-              "body": "Camera.ViewportToWorldPoint()와 Borders 오프셋으로 해상도에 대응하는 이동 범위를 계산하고, 마우스·터치 입력을 Vector3.MoveTowards로 이동시킨 뒤 Mathf.Clamp로 경계 안에 고정한다. PlayerShooting은 Time.time과 nextFire로 자동 발사 주기를 제어하고, weaponPower 1~4를 switch로 분기해 1발에서 ±15도 5발까지 패턴을 확장하며 포구별 ParticleSystem을 함께 재생한다."
+              "label": "보물상자 · TreasureChest.cs",
+              "body": "상자는 천천히 내려온다. 배가 닿으면 성공 화면을 불러오고, 여러 번 닿아도 한 번만 처리한다."
             },
             {
-              "label": "Player.cs · Projectile.cs · Enemy.cs",
-              "body": "Player는 체력 3과 UI 스프라이트를 관리하고, GetDamage()에서 nextDamage 이전의 연속 충돌을 무시해 무적 시간을 만든다. Projectile은 enemyBullet bool 하나로 피해 대상을 구분한다. Enemy는 Invoke로 무작위 발사를 예약하고, 파괴 시 점수 10점을 더하며 일반 적은 확률로 코인을, 보스는 treasureChestPrefab을 생성한다."
-            },
-            {
-              "label": "PoolingController.cs · RepeatingBackground.cs",
-              "body": "PoolingController는 프리팹을 Start()에서 미리 생성해 비활성화하고, GetPoolingObject()로 재사용하며 모두 사용 중이면 AddNewObject()로 풀을 확장한다. RepeatingBackground는 Y좌표가 -verticalSize 아래로 내려가면 verticalSize × 2만큼 올려 배경을 잇는다. 부모 Scale로 배경이 겹치던 문제는 Debug.Log 좌표 비교로 verticalSize 기준을 보정해 해결했다."
-            },
-            {
-              "label": "GameController.cs · TreasureChest.cs",
-              "body": "싱글톤 GameController가 점수, 코인, 게임오버 UI와 씬 재시작을 통합하고, GameOverCor()가 지연 뒤 게임오버 패널과 최종 점수를 표시한다. TreasureChest.OnTriggerEnter2D()는 Player 태그를 확인하고 isCollected로 중복 실행을 막은 뒤 Success 씬을 로드한다. SceneButtonController와 PopupController가 씬 이동과 조작 설명창을 담당한다."
-            },
-            {
-              "label": "Architecture · Debugging",
-              "body": "입력, 발사, 피해, 적, 웨이브, 레벨, 풀링, UI와 씬 전환으로 책임을 분리하고, 전역 시스템은 instance로, 웨이브별 값은 Serializable 클래스로 Inspector에 노출했다. 중복 피해는 nextDamage, 중복 보물 획득은 isCollected, 반복 발사는 Invoke와 CancelInvoke로 제어했고, 화면에서만 보이는 오류는 좌표 로그로 원인을 확인했다."
+              "label": "배경이 겹치던 문제",
+              "body": "테스트하다가 배경이 끊기거나 겹쳐 보이는 문제가 생겼다. 배경의 좌표를 로그로 확인해 보니 부모 오브젝트의 Scale 때문에 위치가 예상과 다르게 계산되고 있어서 고쳤다."
             }
           ]
         },
         "result": {
-          "summary": "인트로부터 Success 씬까지 연결된 2D 슈팅 게임 완성",
+          "summary": "시작부터 성공 화면까지 이어지는 게임, 학과 우수작 연합PT 선정",
           "body": [
-            "시간표 기반 웨이브와 곡선 경로, 자동 사격과 4단계 무기, 체력·실드·점수·코인, 보스와 보물상자, 무한 배경과 사운드를 결합한 2D 슈팅 게임을 완성했다. PC와 모바일 조작을 함께 지원하고, 인트로 설명 팝업부터 게임오버·재시작·성공 화면까지 전체 사용자 흐름을 연결했다. 학과 우수작 연합PT(유니티 프로그래밍, 2026)에 선정됐다.",
-            "데이터 기반 웨이브 설계, 오브젝트 재사용, 데미지 전달과 보상 분기가 하나의 게임 루프를 만드는 방식을 이해했고, 상태의 소유자와 스크립트 간 호출 방향을 정리해야 기능이 늘어나도 수정 범위를 통제할 수 있다는 점을 배웠다."
+            "시작 화면에서 전투와 보스전을 거쳐 성공이나 게임 오버 화면까지 이어지는 게임을 완성했다. 학과 우수작 연합PT(유니티 프로그래밍, 2026)에 선정됐다.",
+            "2026년 12월에 UI를 새로 만들어 유니티에 적용했다. 기존 화면에는 보스 체력과 대포 단계가 나오지 않았고, 보스를 잡아도 적이 계속 나와서 게임이 끝난 건지 헷갈렸다. 그래서 보스까지 남은 시간과 보스 체력, 대포 단계를 표시하고, 보물상자 옆에 획득하라는 안내를 붙였다. 팝업과 결과 화면도 다시 만들었다.",
+            "새 UI의 그래픽과 스크립트는 AI(Claude)와 함께 만들었다. 게임에 나오는 보스와 적 배, 배경 그림의 일부는 이미지 생성 AI로 만들었다."
           ]
         }
       },
@@ -2108,8 +2141,16 @@ window.PORTFOLIO = {
           "v": "Unity 2022.3 · C# · URP"
         },
         {
+          "k": "바탕 템플릿",
+          "v": "Space Shooter Template FREE (유니티 에셋스토어)"
+        },
+        {
           "k": "역할",
-          "v": "게임 기획 및 Unity 개발"
+          "v": "게임 기획 · 보스전과 보물상자 추가 · UI 개편"
+        },
+        {
+          "k": "업데이트",
+          "v": "2026.12 UI 개편, AI(Claude)와 함께 제작"
         }
       ],
       "media": {
@@ -2117,7 +2158,13 @@ window.PORTFOLIO = {
           {
             "kind": "youtube",
             "id": "koqXKQzEUtI",
-            "label": "2026 · Pirates Storm · Video 01"
+            "label": "Pirates Storm · 기존 게임 영상"
+          },
+          {
+            "kind": "local",
+            "src": "assets/video/PiratesStorm-UI.mp4",
+            "label": "Pirates Storm · 새 UI 플레이 영상 (1분 8초, 무음)",
+            "poster": "PiratesStorm-UI-Title"
           }
         ],
         "decks": [],
@@ -2127,26 +2174,42 @@ window.PORTFOLIO = {
             "label": "Start"
           },
           {
+            "src": "PiratesStorm-UI-Title",
+            "label": "Pirates Storm 새 UI · 타이틀"
+          },
+          {
+            "src": "PiratesStorm-UI-HowTo",
+            "label": "Pirates Storm 새 UI · 게임 방법"
+          },
+          {
+            "src": "PiratesStorm-UI-Battle",
+            "label": "Pirates Storm 새 UI · 전투"
+          },
+          {
+            "src": "PiratesStorm-UI-Boss",
+            "label": "Pirates Storm 새 UI · 보스 출현"
+          },
+          {
+            "src": "PiratesStorm-UI-Chest",
+            "label": "Pirates Storm 새 UI · 보물상자 안내"
+          },
+          {
+            "src": "PiratesStorm-UI-GameOver",
+            "label": "Pirates Storm 새 UI · 게임 오버"
+          },
+          {
+            "src": "PiratesStorm-UI-Success",
+            "label": "Pirates Storm 새 UI · 보물 획득"
+          },
+          {
             "src": "PiratesStorm-success",
-            "label": "Success"
+            "label": "Pirates Storm 기존 화면 · 성공"
           }
         ],
         "links": [
           {
-            "href": "https://github.com/yebum/PiratesStorm/blob/main/Assets/MySpaceShooter/Scipts/Wave.cs",
-            "label": "Wave.cs"
-          },
-          {
-            "href": "https://github.com/yebum/PiratesStorm/blob/main/Assets/MySpaceShooter/Scipts/PlayerShooting.cs",
-            "label": "PlayerShooting.cs"
-          },
-          {
             "href": "https://github.com/yebum/PiratesStorm/blob/main/Assets/MySpaceShooter/Scipts/Enemy.cs",
             "label": "Enemy.cs"
-          },
-          {
-            "href": "https://github.com/yebum/PiratesStorm/blob/main/Assets/MySpaceShooter/Scipts/PoolingController.cs",
-            "label": "PoolingController.cs"
           },
           {
             "href": "https://github.com/yebum/PiratesStorm/blob/main/Assets/Pirates/Scripts/TreasureChest.cs",
@@ -2155,6 +2218,10 @@ window.PORTFOLIO = {
           {
             "href": "https://github.com/yebum/PiratesStorm",
             "label": "GitHub"
+          },
+          {
+            "href": "https://assetstore.unity.com/packages/templates/packs/space-shooter-free-107260",
+            "label": "Space Shooter Template FREE · DinV Studio"
           }
         ]
       }

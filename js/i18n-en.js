@@ -143,14 +143,21 @@
       ['A completed real-time artwork', 'The final piece presents a cycle of emotional collapse through live media-art visuals.'],
       'Media-art concept and production'
     ),
-    Invader: P(
-      'Invader', 'Unity Programming',
-      'A 3D arcade shooter that puts a monkey with bananas against drones. It explores Unity components, collisions, prefab spawning and game-state management in a complete play loop.',
-      ['Make learned Unity systems work together', 'The project needed to become a coherent game rather than a collection of isolated programming exercises.'],
-      ['A compact 90-second shooter', 'C# components structure movement, attacks, enemies and progression across three stages.'],
-      ['Complete game loop', 'The finished game was selected as an outstanding department project for a joint presentation.'],
-      'Game concept and Unity development'
-    ),
+    Invader: (() => {
+      const copy = P(
+        'Invader', 'Unity Programming',
+        'A 3D arcade shooter that puts a monkey with bananas against drones. It explores Unity components, collisions, prefab spawning and game-state management in a complete play loop.',
+        ['Make learned Unity systems work together', 'The project needed to become a coherent game rather than a collection of isolated programming exercises.'],
+        ['A compact 90-second shooter', 'C# components structure movement, attacks, enemies and progression across three stages.'],
+        ['Complete game loop', 'The finished game was selected as an outstanding department project for a joint presentation.'],
+        'Game concept and Unity development'
+      );
+      copy.caseStudy.result.body.push(
+        'In December 2026 I redesigned the UI and put it into the Unity project. The rules and characters stayed the same. The old screen showed only the score and the time. Every drone in a stage has to be hit before the next one starts, and bananas can clear bullets, but the game never said so. The new UI explains the rule in one line at the start of each stage and draws an aiming line just before a drone fires. I also added pause and settings, and the result screen now shows how long the player lasted and the best score.',
+        'The buttons and pop-ups are pixel art based on the soil and grass of the game’s ground, and the titles are built from voxels like the characters. The graphics and scripts of the new UI were made together with AI (Claude). The game’s background is the American Forest asset from the Unity Asset Store.'
+      );
+      return copy;
+    })(),
     JalTayo: P(
       'JalTayo VR', 'Dalant Startup Competition',
       'An educational VR experience that lets children practise using a bus safely. They wait, board, tap a transit card, press the stop bell and get off inside a virtual environment.',
@@ -159,14 +166,28 @@
       ['A full bus-ride learning experience', 'The prototype covers the journey from waiting at the stop to leaving the bus safely, and the startup plan built on it won the Excellence Award at the Dalant Startup Competition. The current build ends with a bus-licence stamp board that shows which of nine actions the child managed alone. In November 2026 the visuals were also rebuilt in Blender: a neighbourhood by the school, the bus body, eleven people and passing cars. Scenes from this build were recorded as images.'],
       'Concept and VR development'
     ),
-    PiratesStorm: P(
-      'Pirates Storm', 'Unity Programming',
-      'A vertical 2D shooter in which a pirate ship breaks through a fleet, collects coins, defeats a boss and reaches a treasure chest.',
-      ['Give the shooting loop a destination', 'The game was designed to go beyond score chasing with a clear adventure objective.'],
-      ['Modular C# combat and progression', 'Separate components manage movement, enemies, combat, rewards and scene transitions.'],
-      ['Playable start-to-finish journey', 'The completed game connects its intro, battles, boss and success scene.'],
-      'Game concept and Unity development'
-    ),
+    PiratesStorm: (() => {
+      const copy = P(
+        'Pirates Storm', 'Unity Programming',
+        'A vertical 2D shooter in which a pirate ship breaks through a fleet, collects coins and defeats a boss. It is built on a free template from the Unity Asset Store, with a boss battle and a treasure chest added.',
+        ['Give the shooter somewhere to go', 'This game was made in a Unity programming class, starting from Space Shooter Template FREE, a free template on the Unity Asset Store. Ship movement, auto-fire, the four weapon levels, timed enemy waves on curved paths and the repeating background are part of the template.'],
+        ['A pirate voyage that ends with a treasure chest', 'The space battle became a pirate voyage, and the timing, number and speed of the enemies were set again. After 60 seconds against the fleet a boss appears, and when it is destroyed a treasure chest comes down. Touching the chest leads to the success screen.'],
+        ['A game that runs from start to finish', 'The finished game goes from the start screen through the battles and the boss to a success or game-over screen. It was selected as an outstanding department project for a joint presentation.'],
+        'Game concept, boss battle and treasure chest, UI redesign'
+      );
+      copy.caseStudy.problem.body.push('The template has no way to win, so the game does not end even when every enemy is gone. The task was to add a clear goal and a winning condition, so the player has a reason to keep moving forward.');
+      copy.caseStudy.solution.body.push('The ship sinks after three hits and cannot be hurt for two seconds after each one. Sinking an enemy adds to the score and sometimes drops a coin. The start screen has a how-to-play window, and the game-over screen shows the score and a restart button.');
+      copy.caseStudy.solution.points = [
+        { label: 'Boss · Enemy.cs', body: 'A value that marks the boss was added to the template’s enemy script. The boss has 60 health and keeps circling a set path while firing. When it is destroyed, a treasure chest appears above it.' },
+        { label: 'Treasure chest · TreasureChest.cs', body: 'The chest drifts down slowly. When the ship touches it, the success screen loads, and repeated contact is handled only once.' },
+        { label: 'Overlapping background', body: 'During testing the background broke up or overlapped. Logging its coordinates showed that the scale of the parent object was shifting its position, and I fixed it.' },
+      ];
+      copy.caseStudy.result.body.push(
+        'In December 2026 I redesigned the UI and put it into the Unity project. The old screen did not show the boss’s health or the cannon level, and because enemies kept coming after the boss was beaten, it was hard to tell whether the game had ended. The new UI shows the time left until the boss, the boss’s health and the cannon level, and a note beside the treasure chest tells the player to collect it. The pop-ups and result screens were also remade.',
+        'The graphics and scripts of the new UI were made together with AI (Claude). Some of the boss, enemy ship and background pictures in the game were made with an image-generation AI.'
+      );
+      return copy;
+    })(),
     Dolbom: (() => {
       const copy = P(
         'Caring for Carers', 'World Human Bridge, young-carer campaign',
@@ -360,6 +381,27 @@
     '세 사람의 이야기 (실제 영케어러 사진을 바탕으로 일부 AI 보정)': 'Three people’s stories (photos based on real young carers, partly AI-retouched)',
     '후원과 사용처': 'Donation and where it goes',
     'Neuroscape · 2026 실감미디어 경진대회 현장 발표': 'Neuroscape · On-site presentation, 2026 Immersive Media Competition',
+    'Invader · 기존 게임 영상': 'Invader · Original game',
+    'Invader · 새 UI 플레이 영상 (1분 6초, 무음)': 'Invader · New UI, gameplay film (1 min 6 sec, silent)',
+    'Invader 새 UI · 타이틀': 'Invader, new UI · Title',
+    'Invader 새 UI · 조작 방법': 'Invader, new UI · Controls',
+    'Invader 새 UI · 1단계 안내': 'Invader, new UI · Stage 1 guide',
+    'Invader 새 UI · 드론이 쏘기 직전의 조준선': 'Invader, new UI · Aiming line just before a drone fires',
+    'Invader 새 UI · 일시정지': 'Invader, new UI · Pause',
+    'Invader 새 UI · 마지막 10초': 'Invader, new UI · Last ten seconds',
+    'Invader 새 UI · 실패': 'Invader, new UI · Failure',
+    'Invader 새 UI · 성공': 'Invader, new UI · Success',
+    'Invader 기존 화면 · 성공': 'Invader, original screen · Success',
+    'Pirates Storm · 기존 게임 영상': 'Pirates Storm · Original game',
+    'Pirates Storm · 새 UI 플레이 영상 (1분 8초, 무음)': 'Pirates Storm · New UI, gameplay film (1 min 8 sec, silent)',
+    'Pirates Storm 새 UI · 타이틀': 'Pirates Storm, new UI · Title',
+    'Pirates Storm 새 UI · 게임 방법': 'Pirates Storm, new UI · How to play',
+    'Pirates Storm 새 UI · 전투': 'Pirates Storm, new UI · Battle',
+    'Pirates Storm 새 UI · 보스 출현': 'Pirates Storm, new UI · Boss appears',
+    'Pirates Storm 새 UI · 보물상자 안내': 'Pirates Storm, new UI · Treasure chest guide',
+    'Pirates Storm 새 UI · 게임 오버': 'Pirates Storm, new UI · Game over',
+    'Pirates Storm 새 UI · 보물 획득': 'Pirates Storm, new UI · Treasure collected',
+    'Pirates Storm 기존 화면 · 성공': 'Pirates Storm, original screen · Success',
   };
   const translateCaption = label => {
     if (captionCopy[label]) return captionCopy[label];
@@ -389,6 +431,8 @@
       ...(p.id === 'FlatDepth' ? [{ k: 'Status', v: 'Spatial simulation and technical demo · before physical installation' }] : []),
       ...(p.id === 'JalTayo' ? [{ k: 'Status', v: 'Development build in progress · November 2026' }] : []),
       ...(p.id === 'MATMI' ? [{ k: 'Update', v: 'November 2026: 60 dishes and sample-menu demo · December 2026: UI redesign' }] : []),
+      ...(p.id === 'PiratesStorm' ? [{ k: 'Base template', v: 'Space Shooter Template FREE (Unity Asset Store)' }] : []),
+      ...(['Invader', 'PiratesStorm'].includes(p.id) ? [{ k: 'Update', v: 'December 2026: UI redesign, made together with AI (Claude)' }] : []),
       ...(p.media.artists?.length ? [{ k: 'Artists', v: p.media.artists.map(a => a.nameEn || a.name).join(' · ') }] : []),
     ];
     p.awards = p.awards.map(a => awardNames[a] || a);
