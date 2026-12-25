@@ -133,12 +133,12 @@ window.PORTFOLIO_MAKING = {
         body: [
           ['안내는 카드 하나에 단계 표시, 제목, 설명, 버튼을 모두 담아 시선이 흩어지지 않게 했다. 카드 아래 미니맵은 정류장과 목적지까지 남은 거리를 보여준다.',
             'Every instruction sits on one card with progress, title, text and buttons, so the child’s eyes stay in one place. A minimap below shows the stops and the distance left.'],
-          ['2026년 11월에는 블렌더로 학교 앞 동네와 버스 차체, 사람 11종, 지나가는 차를 새로 만들어 비주얼을 모두 바꿨다.',
-            'In November 2026 the whole look was rebuilt in Blender: the street outside school, the bus body, eleven kinds of people and passing cars.'],
+          ['2026년 12월에 학교 앞 동네와 버스, 사람, 안내판을 모두 새 모습으로 바꿨다. 안내판은 그림일기, 자리 문제는 문제지, 지도는 종이 지도처럼 아이가 학교에서 쓰는 물건 모양으로 만들었다. 사람은 Microsoft Rocketbox(MIT)의 모델과 동작을 로우폴리로 고쳐 썼다.',
+            'In December 2026 the street outside school, the buses, the people and the guide cards were all given a new look. The guide cards look like a picture diary, the seat question like a worksheet and the map like a paper map, all things a child uses at school. The people use models and motions from Microsoft Rocketbox (MIT), reworked in low poly.'],
         ],
         figures: [
-          { src: 'assets/decks/JalTayoVR-IR-Deck-2026/12.webp', w: 1600, h: 900, label: ['세 가지 차별점과 실제 화면', 'Three differentiators with real screens'] },
-          { src: 'JalTayo-NumberCheck', label: ['안내 카드 · 번호가 다른 버스 보내기', 'Guide card · letting the wrong bus go'] },
+          { src: 'JalTayo-NumberCheck', label: ['그림일기 모양의 안내 카드 · 번호가 다른 버스 보내기', 'Guide card as a picture diary · letting the wrong bus go'] },
+          { src: 'JalTayo-Priority', label: ['문제지 모양의 자리 문제', 'The seat question as a worksheet'] },
         ],
       },
       {
@@ -153,8 +153,8 @@ window.PORTFOLIO_MAKING = {
         figures: [
           { src: 'JalTayo-TagIn', label: ['버스 안 · 카드 태그 단계', 'Inside the bus · tapping the card'] },
         ],
-        ai: ['Unity 스크립트와 블렌더 제작 스크립트는 AI 코딩 에이전트와 함께 작성했고, 체험 순서와 난이도, 안내 문구는 직접 정했다.',
-          'Unity and Blender scripts were written with an AI coding agent; the sequence, difficulty and guide copy were my decisions.'],
+        ai: ['Unity 스크립트와 동네, 버스, 안내판을 만드는 스크립트는 AI 코딩 에이전트와 함께 작성했고, 체험 순서와 난이도, 안내 문구는 직접 정했다.',
+          'The Unity scripts and the scripts that build the street, buses and guide cards were written with an AI coding agent; the sequence, difficulty and guide copy were my decisions.'],
       },
     ],
   },

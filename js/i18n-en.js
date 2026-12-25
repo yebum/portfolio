@@ -163,7 +163,7 @@
       'An educational VR experience that lets children practise using a bus safely. They wait, board, tap a transit card, press the stop bell and get off inside a virtual environment.',
       ['Safety lessons need practice', 'Watching instructions alone does not help inexperienced children remember the order of a bus journey.'],
       ['Learn by doing in VR', 'The experience follows the real sequence of a bus trip and lets children repeat each action. The November 2026 development build adds a two-bus mission with a transfer, a look-alike bus for checking route numbers, a priority-seat quiz, a crosswalk with a pedestrian signal, a minimap, and comfort settings for seated or shorter children.'],
-      ['A full bus-ride learning experience', 'The prototype covers the journey from waiting at the stop to leaving the bus safely, and the startup plan built on it won the Excellence Award at the Dalant Startup Competition. The current build ends with a bus-licence stamp board that shows which of nine actions the child managed alone. In November 2026 the visuals were also rebuilt in Blender: a neighbourhood by the school, the bus body, eleven people and passing cars. Scenes from this build were recorded as images.'],
+      ['A full bus-ride learning experience', 'The prototype covers the journey from waiting at the stop to leaving the bus safely, and the startup plan built on it won the Excellence Award at the Dalant Startup Competition. The current build ends with a bus-licence stamp board that shows which of nine actions the child managed alone. In December 2026 the street outside school, the buses, the people and the guide cards were all given a new look. The full run of this build was recorded on film and in images.'],
       'Concept and VR development'
     ),
     PiratesStorm: (() => {
@@ -366,6 +366,7 @@
     '소멸의시간 · 차가운 귀환': 'Time of Extinction · Cold return',
     'FEELD · 플레이 영상 (30초)': 'FEELD · Play film (30 sec)',
     '참가 증명서': 'Certificate of participation',
+    "잘타요VR · 전체 플레이 영상 (에디터 녹화, 4분 35초)": "JalTayo VR · Full playthrough (recorded in the editor, 4 min 35 sec)",
     "잘타요VR · 손 연습 (카드 태그와 하차벨)": "JalTayo VR · Hand practice (card tap and stop bell)",
     "잘타요VR · 오늘의 미션 카드": "JalTayo VR · Today’s mission card",
     "잘타요VR · 버스에 타서 카드 태그": "JalTayo VR · Tapping the card after boarding",
@@ -429,7 +430,7 @@
       ...(p.id === 'MATMI' ? [{ k: 'Duration', v: 'Four days · 2026' }] : []),
       ...(p.id === 'Dolbom' ? [{ k: 'Team', v: 'FEELD team Itda, seven people (the live service was built by separate developers)' }, { k: 'Duration', v: 'From 25 November 2026, public in December' }] : []),
       ...(p.id === 'FlatDepth' ? [{ k: 'Status', v: 'Spatial simulation and technical demo · before physical installation' }] : []),
-      ...(p.id === 'JalTayo' ? [{ k: 'Status', v: 'Development build in progress · November 2026' }] : []),
+      ...(p.id === 'JalTayo' ? [{ k: 'Status', v: 'Development build in progress · December 2026' }] : []),
       ...(p.id === 'MATMI' ? [{ k: 'Update', v: 'November 2026: 60 dishes and sample-menu demo · December 2026: UI redesign' }] : []),
       ...(p.id === 'PiratesStorm' ? [{ k: 'Base template', v: 'Space Shooter Template FREE (Unity Asset Store)' }] : []),
       ...(['Invader', 'PiratesStorm'].includes(p.id) ? [{ k: 'Update', v: 'December 2026: UI redesign, made together with AI (Claude)' }] : []),
