@@ -49,26 +49,6 @@ window.PORTFOLIO_MAKING = {
           { src: 'assets/decks/FEELD/27.webp', w: 1600, h: 900, label: ['기술 구성 · 기록, 변환, Unity 반응, 출력', 'Pipeline · capture, convert, react in Unity, output'] },
           { src: 'assets/decks/FEELD/29.webp', w: 1600, h: 900, label: ['테스트에서 찾은 문제 8건과 해결 방법', 'Eight problems found in testing and how they were fixed'] },
         ],
-        code: {
-          file: 'FeeldHandFilter.cs', lang: 'C# · Unity',
-          label: ['손 위치 필터 (일부)', 'Hand position filter (excerpt)'],
-          text: `// 1) 튐 제거
-var step = input - raw;
-var maxStep = f.maxJumpSpeed * dt;
-if (step.magnitude > maxStep) step = step.normalized * maxStep;
-raw += step;
-
-// 2) One Euro: 손이 빠를수록 컷오프를 올려 지연을 줄인다
-var dx = (raw - euro) / dt;
-euroDeriv = Vector3.Lerp(euroDeriv, dx, Alpha(1f, dt));
-var cutoff = f.minCutoff + f.beta * euroDeriv.magnitude;
-euro = Vector3.Lerp(euro, raw, Alpha(cutoff, dt));
-
-// 3) 타원형 데드존: 작은 떨림은 기준점을 움직이지 않는다
-var d = euro - anchor;
-var m = new Vector3(d.x / r.x, d.y / r.y, d.z / r.z).magnitude;
-if (m > 1f) anchor += d * (1f - 1f / m);`,
-        },
         ai: ['Unity C# 코드의 초안은 Claude Code로 만들었고, 필터 값과 반응의 세기는 실제 손으로 테스트하며 정했다.',
           'First drafts of the Unity C# code came from Claude Code; filter values and response strength were tuned by testing with real hands.'],
       },
@@ -173,25 +153,6 @@ if (m > 1f) anchor += d * (1f - 1f / m);`,
         figures: [
           { src: 'JalTayo-TagIn', label: ['버스 안 · 카드 태그 단계', 'Inside the bus · tapping the card'] },
         ],
-        code: {
-          file: 'BusDriver.cs', lang: 'C# · Unity',
-          label: ['정류장 정차 곡선 (일부)', 'Stopping curve (excerpt)'],
-          text: `void BeginBrake(float d)
-{
-    float v0 = Speed, a0 = Acceleration;
-    float T = 2f * d / Mathf.Max(v0, 0.1f);
-    c1 = v0; c2 = a0 * 0.5f;
-    // 남은 거리 d에서 속도·가속도·저크가 모두 0이 되도록 c3~c5를 푼다
-    float A = d - c1 * T - c2 * T * T;
-    float B = -(c1 + 2f * c2 * T);
-    float C = -2f * c2;
-    float T2 = T * T, T3 = T2 * T, T4 = T3 * T, T5 = T4 * T;
-    c3 = (20f * A - 8f * B * T + C * T2) / (2f * T3);
-    c4 = (-30f * A + 14f * B * T - 2f * C * T2) / (2f * T4);
-    c5 = (12f * A - 6f * B * T + C * T2) / (2f * T5);
-    brakeT = T; braking = true;
-}`,
-        },
         ai: ['Unity 스크립트와 블렌더 제작 스크립트는 AI 코딩 에이전트와 함께 작성했고, 체험 순서와 난이도, 안내 문구는 직접 정했다.',
           'Unity and Blender scripts were written with an AI coding agent; the sequence, difficulty and guide copy were my decisions.'],
       },
@@ -253,34 +214,6 @@ if (m > 1f) anchor += d * (1f - 1f / m);`,
           ],
           note: ['테스트 메뉴판 12장 · 2026.11.29 측정', '12 test menus · measured 29 Nov 2026'],
         },
-        code: {
-          file: 'recognition.ts', lang: 'TypeScript',
-          label: ['오타를 허용하는 음식 이름 매칭 (일부)', 'Typo-tolerant dish matching (excerpt)'],
-          text: `// 편집 거리(레벤슈타인 + 인접 글자 뒤바뀜), cap을 넘으면 바로 멈춘다
-export function editDistance(a: string, b: string, cap = 3): number {
-  if (Math.abs(a.length - b.length) > cap) return cap + 1;
-  let prevPrev: number[] = [];
-  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    const row = [i];
-    let best = i;
-    for (let j = 1; j <= b.length; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      let value = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + cost);
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) value = Math.min(value, prevPrev[j - 2] + 1);
-      row.push(value); best = Math.min(best, value);
-    }
-    if (best > cap) return cap + 1;
-    prevPrev = prev; prev = row;
-  }
-  return prev[b.length];
-}
-
-// 긴 이름은 한두 글자 틀려도 인정하고, 짧은 이름은 정확히 맞아야 한다
-export function allowedEdits(length: number): number {
-  return length >= 10 ? 2 : length >= 6 ? 1 : 0;
-}`,
-        },
         ai: ['업데이트는 AI 코딩 에이전트와 함께 진행했고, 무엇을 남기고 고칠지는 직접 판단했다. 단계별 수정 기록은 Process 페이지에 있다.',
           'The update was built with an AI coding agent; what to keep and what to fix was my call. The step-by-step log is on the Process page.'],
         aiLink: '#/process/MATMI',
@@ -340,23 +273,6 @@ export function allowedEdits(length: number): number {
           { src: 'Dolbom-Mobile', label: ['모바일 화면 (사진은 실제 영케어러 사진을 바탕으로 일부 AI 보정)', 'Mobile screens (photos based on real young carers, partly AI-retouched)'] },
           { src: 'Dolbom-Handoff', label: ['개발 전달용 버튼 상태와 컴포넌트', 'Button states and components for handoff'] },
         ],
-        code: {
-          file: 'home.ts', lang: 'TypeScript, three.js',
-          label: ['웹 프로토타입의 화질 전환 (일부)', 'Quality switching in the web prototype (excerpt)'],
-          text: `// 스크롤 중에는 안티앨리어싱(MSAA)을 끄고, 멈추면 4배로 다시 켠다
-const setSamples = () => {
-  const n = moving ? 0 : 4;
-  for (const rt of [composer.renderTarget1, composer.renderTarget2])
-    if (rt.samples !== n) { rt.samples = n; rt.dispose(); }
-};
-
-function setMoving(mv) {
-  if (mv === moving) return;
-  moving = mv;
-  gtao.enabled = !mv;  // 구석 그림자(AO)도 멈춘 화면에서만
-  applyDpr();          // 움직일 때는 해상도를 낮춘다
-}`,
-        },
         ai: ['코드 작업에 Claude Code를 사용했다. 문제 정의와 장면의 방향은 팀의 논의와 피드백으로 정했다.',
           'Claude Code was used for coding. The problem definition and the direction of the scene came from team discussion and feedback.'],
       },
