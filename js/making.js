@@ -121,23 +121,6 @@ if (m > 1f) anchor += d * (1f - 1f / m);`,
         figures: [
           { src: 'assets/decks/14aEgKFRFp5sHhzpV5MRiNV2jdBPXoddr/07.webp', w: 1600, h: 900, label: ['MVP 시연 · 운영 화면과 VR 체험', 'MVP demo · console and VR experience'] },
         ],
-        code: {
-          file: 'backend.py', lang: 'Python',
-          label: ['감정 월드 분류 (일부)', 'World classification (excerpt)'],
-          text: `a_avg = sum(analysis3_vals) / len(analysis3_vals)
-base = self.baseline_avg if self.baseline_avg >= 1 else 1
-ratio = a_avg / base
-if self.bal_thresh is None:
-    # 첫 관객: 측정 로그로 정한 기준 1.8 (불안 1.5 ↔ 분노 2.06 사이)
-    self.bal_thresh = self.init_thresh
-emotion = 1 if ratio >= self.bal_thresh else 0   # 1 사막, 0 숲
-self.recent_emotions.append(emotion)
-if len(self.recent_emotions) >= 3:
-    # 한쪽으로 쏠리면 기준을 조금씩 옮긴다
-    rate = sum(self.recent_emotions) / len(self.recent_emotions)
-    self.bal_thresh += self.active_bal_step * (rate - 0.5) * 2
-self.send_emotion(emotion, ratio)   # OSC → TouchDesigner`,
-        },
         ai: ['운영 화면과 리포트 페이지는 Claude와 함께 코드를 작성했고, 분류 기준값은 실제 측정 로그를 보고 직접 정했다.',
           'The console and report pages were coded with Claude; the classification threshold was set by reading real measurement logs.'],
       },
