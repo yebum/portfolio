@@ -1811,7 +1811,7 @@ window.PORTFOLIO = {
       "awards": [
         "학과 우수작 연합PT"
       ],
-      "cover": "Invader",
+      "cover": "Invader-UI-Title",
       "thumb": "Invader-Mockup",
       "lead": "바나나를 던지는 원숭이가 드론과 싸우는 3D 아케이드 슈팅 게임. 이동, 충돌, 적 생성, 점수와 스테이지 전환을 Unity 컴포넌트로 나눠 완성했다.",
       "caseStudy": {
@@ -1882,58 +1882,49 @@ window.PORTFOLIO = {
       "media": {
         "films": [
           {
-            "kind": "youtube",
-            "id": "P43qHd_6m7I",
-            "label": "Invader · 기존 게임 영상"
-          },
-          {
             "kind": "local",
             "src": "assets/video/Invader-UI.mp4",
-            "label": "Invader · 새 UI 플레이 영상 (1분 6초, 무음)",
+            "label": "Invader · 플레이 영상 (1분 6초, 무음)",
             "poster": "Invader-UI-Title"
           }
         ],
         "decks": [],
         "images": [
           {
-            "src": "Invader",
-            "label": "Start"
-          },
-          {
             "src": "Invader-UI-Title",
-            "label": "Invader 새 UI · 타이틀"
+            "label": "Invader · 타이틀"
           },
           {
             "src": "Invader-UI-HowTo",
-            "label": "Invader 새 UI · 조작 방법"
+            "label": "Invader · 조작 방법"
           },
           {
             "src": "Invader-UI-Stage",
-            "label": "Invader 새 UI · 1단계 안내"
+            "label": "Invader · 1단계 안내"
           },
           {
             "src": "Invader-UI-Aim",
-            "label": "Invader 새 UI · 드론이 쏘기 직전의 조준선"
+            "label": "Invader · 드론이 쏘기 직전의 조준선"
+          },
+          {
+            "src": "Invader-UI-Stage3",
+            "label": "Invader · 3단계 안내"
           },
           {
             "src": "Invader-UI-Pause",
-            "label": "Invader 새 UI · 일시정지"
+            "label": "Invader · 일시정지"
           },
           {
             "src": "Invader-UI-Last10",
-            "label": "Invader 새 UI · 마지막 10초"
+            "label": "Invader · 마지막 10초"
           },
           {
             "src": "Invader-UI-Fail",
-            "label": "Invader 새 UI · 실패"
+            "label": "Invader · 실패"
           },
           {
             "src": "Invader-UI-Success",
-            "label": "Invader 새 UI · 성공"
-          },
-          {
-            "src": "Invader-success",
-            "label": "Invader 기존 화면 · 성공"
+            "label": "Invader · 성공"
           }
         ],
         "links": [
@@ -2097,7 +2088,7 @@ window.PORTFOLIO = {
       "awards": [
         "학과 우수작 연합PT"
       ],
-      "cover": "PiratesStorm",
+      "cover": "PiratesStorm-UI-Title",
       "thumb": "PiratesStorm-Mockup",
       "lead": "해적선을 움직여 함대를 뚫고 코인을 모은 뒤 보스를 쓰러뜨리는 2D 세로 슈팅 게임. 유니티 에셋스토어의 무료 템플릿에 보스전과 보물상자를 추가해 만들었다.",
       "caseStudy": {
@@ -2163,54 +2154,45 @@ window.PORTFOLIO = {
       "media": {
         "films": [
           {
-            "kind": "youtube",
-            "id": "koqXKQzEUtI",
-            "label": "Pirates Storm · 기존 게임 영상"
-          },
-          {
             "kind": "local",
             "src": "assets/video/PiratesStorm-UI.mp4",
-            "label": "Pirates Storm · 새 UI 플레이 영상 (1분 8초, 무음)",
+            "label": "Pirates Storm · 플레이 영상 (1분 8초, 무음)",
             "poster": "PiratesStorm-UI-Title"
           }
         ],
         "decks": [],
         "images": [
           {
-            "src": "PiratesStorm",
-            "label": "Start"
-          },
-          {
             "src": "PiratesStorm-UI-Title",
-            "label": "Pirates Storm 새 UI · 타이틀"
+            "label": "Pirates Storm · 타이틀"
           },
           {
             "src": "PiratesStorm-UI-HowTo",
-            "label": "Pirates Storm 새 UI · 게임 방법"
+            "label": "Pirates Storm · 게임 방법"
           },
           {
             "src": "PiratesStorm-UI-Battle",
-            "label": "Pirates Storm 새 UI · 전투"
+            "label": "Pirates Storm · 전투"
+          },
+          {
+            "src": "PiratesStorm-UI-Pause",
+            "label": "Pirates Storm · 일시정지"
           },
           {
             "src": "PiratesStorm-UI-Boss",
-            "label": "Pirates Storm 새 UI · 보스 출현"
+            "label": "Pirates Storm · 보스전"
           },
           {
             "src": "PiratesStorm-UI-Chest",
-            "label": "Pirates Storm 새 UI · 보물상자 안내"
+            "label": "Pirates Storm · 보물상자 안내"
           },
           {
             "src": "PiratesStorm-UI-GameOver",
-            "label": "Pirates Storm 새 UI · 게임 오버"
+            "label": "Pirates Storm · 게임 오버"
           },
           {
             "src": "PiratesStorm-UI-Success",
-            "label": "Pirates Storm 새 UI · 보물 획득"
-          },
-          {
-            "src": "PiratesStorm-success",
-            "label": "Pirates Storm 기존 화면 · 성공"
+            "label": "Pirates Storm · 보물 획득"
           }
         ],
         "links": [

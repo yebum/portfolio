@@ -22,7 +22,7 @@ Open http://localhost:5178. Use a local server instead of opening the file direc
 | `js/image-sizes.js` | Generated intrinsic dimensions for stable image layout and responsive sources |
 | `js/deck-pages.js` | Generated page count and size of each presentation deck (`assets/decks/<key>/NN.webp`) |
 | `js/making.js` | Making-of steps (planning, design, development) with intermediate results for the featured projects; `D.featured` in `data.js` picks the selected work |
-| `js/app.js` | Composition root, hash router (`#/`, `#/index`, `#/process`, `#/work/<id>`), shared navigation and contact interactions |
+| `js/app.js` | Composition root, hash router (`#/`, `#/index`, `#/work/<id>`), shared navigation and contact interactions |
 | `js/showreel.js` | First-screen gallery: full-colour artwork, direct project selection and arrow-key navigation |
 | `js/components/work-index.js` | Project list component: cards, animated discipline filters and layout control |
 | `js/components/about.js` | Capability cards component |
@@ -30,7 +30,7 @@ Open http://localhost:5178. Use a local server instead of opening the file direc
 | `js/components/project-detail.js` | Project detail, case study, media and image viewer component |
 | `js/inquiry.js` | Project inquiry validation and FormSubmit form submission |
 | `work/<id>/index.html` | Generated project page with static HTML and unique social/search metadata |
-| `process/index.html` | Generated directly accessible Process page |
+| `process/index.html` | Generated redirect from the removed Process page to the project list |
 | `assets/img/*.webp` | Optimized images (`-sm` = 900px thumbnails) |
 | `_work/` | Helper scripts: data extraction, image conversion, headless screenshots |
 | `_source/` | Clone of the original repo (reference only; not needed to deploy) |
@@ -44,7 +44,7 @@ Open http://localhost:5178. Use a local server instead of opening the file direc
 - **New images**: put the originals in `_source/img/` and run `python _work/opt.py` (it creates WebP files and fixes EXIF rotation).
 - **Image dimensions**: after generating WebP files, run `python _work/generate-image-sizes.py` so cards reserve the correct space before images load.
 - **Decks**: presentation decks are shown as page images, not PDFs, so there is no file to download. After adding a deck to `js/data.js`, run `python _work/render-decks.py` (Drive decks are fetched by id; a local PDF can be deleted once its pages exist).
-- **Project and Process pages**: after editing `js/data.js`, `index.html`, `css/style.css`, `js/boot.js` or `js/components/orbit-intro.js`, run `node _work/build-project-pages.mjs`. It updates all `/work/<id>/` pages, `/process/`, and `sitemap.xml`. Commit those generated files with the source changes.
+- **Project pages**: after editing `js/data.js`, `index.html`, `css/style.css`, `js/boot.js` or `js/components/orbit-intro.js`, run `node _work/build-project-pages.mjs`. It updates all `/work/<id>/` pages, `/process/`, and `sitemap.xml`. Commit those generated files with the source changes.
 - **First paint**: the home page carries its stylesheet, `js/boot.js`, `js/components/orbit-intro.js` and the orbit labels inside `index.html`, so it paints from a single response. Edit the source files, never the `inline:` blocks, then run `node _work/build-project-pages.mjs`; it refills the blocks and updates their CSP hashes. If it warns about missing intro glyphs, run `python _work/intro-fonts.py` and build again.
 - **Component changes**: edit the matching file in `js/components/`. Each component receives content and shared helpers from `js/app.js` and owns its own rendering and DOM events. The site uses native ES modules, with no runtime framework or bundler. Regenerate the project pages if the HTML shell or script URL changes.
 - **New external services**: update the Content Security Policy in `index.html` only for the domains the service needs.
