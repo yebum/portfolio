@@ -42,11 +42,11 @@ root.classList.add('is-booting');
 addEventListener('DOMContentLoaded', () => root.classList.remove('is-booting'));
 }
 })();</script>
-  <link rel="stylesheet" href="css/style.css?v=reel-20261229">
+  <link rel="stylesheet" href="css/style.css?v=story-20261229">
   <link rel="modulepreload" href="js/components/work-index.js?v=thumbs-16x9-20261128">
   <link rel="modulepreload" href="js/components/scroll-reveal.js">
   <link rel="modulepreload" href="js/components/recognition.js?v=camera-20261213">
-  <link rel="modulepreload" href="js/components/project-detail.js?v=reel-20261229">
+  <link rel="modulepreload" href="js/components/project-detail.js?v=story-20261229">
 </head>
 <body>
   <a class="skip" href="#/index">Skip to content</a>
@@ -155,7 +155,7 @@ addEventListener('DOMContentLoaded', () => root.classList.remove('is-booting'));
       </div>
       <figure class="pd-hero-media"><img src="/assets/img/MATMI-App.webp" alt="MATMI" width="1920" height="1080" srcset="/assets/img/MATMI-App-sm.webp 900w, /assets/img/MATMI-App.webp 1920w" sizes="(max-width: 820px) 100vw, 65vw" fetchpriority="high" decoding="async"></figure>
     </div></section>
-    <div class="static-project-copy"><p class="pd-lead">낯선 나라의 메뉴를 번역해도 어떤 음식인지는 알기 어렵다. MATMI는 메뉴를 스캔하면 음식의 3D 모습, 맛과 식감, 재료 정보, 취향에 맞을 가능성을 함께 보여주는 여행자용 서비스다.</p><section><h2>메뉴 이름은 번역되어도 음식의 경험은 전달되지 않는다</h2><p>글로벌 해커톤 첫날, 서로 다른 국가에서 온 팀원에게 김밥을 설명하며 음식 이름과 재료를 번역하는 것만으로는 실제 맛과 식감을 전하기 어렵다는 점을 발견했다. 여행자도 현지 메뉴를 번역한 뒤 이미지와 리뷰를 다시 검색하고 비교해야 음식을 고를 수 있다.</p><p>MATMI는 낯선 현지 음식에 관심이 있는 독립 여행자와 유학생이 별도의 검색 없이 음식의 모습과 특징을 이해하고, 자신의 취향에 맞는지 판단할 수 있도록 돕는 것을 목표로 했다.</p></section><section><h2>메뉴 스캔에서 3D 푸드 렌즈와 개인화 정보까지 한 흐름으로</h2><p>4일간의 해커톤에서 다섯 가지 음식(Tteokbokki, Phở, Pad Thai, Nasi Goreng, Lángos)을 지원하는 모바일 웹 MVP를 기획·디자인·구현했다. 로그인 없이 메뉴를 스캔하면 OCR로 음식명을 찾고, 인식 결과를 선택해 3D 음식 모델과 맛·식감·재료·주의 정보를 확인할 수 있다.</p><p>취향 프로필을 바탕으로 Taste Match 점수를 계산하고, Community Lens에서 문화권별 음식 경험을 공유하도록 설계했다. 기기와 환경에 따라 카메라 사용이 어려울 때는 사진 업로드 흐름을 제공했다.</p></section><section><h2>작동하는 웹 MVP 배포와 해커톤 Grand Award</h2><p>메뉴 촬영·음식 인식·3D 확인·Taste Match·Community Lens·개인 기록을 하나의 사용자 흐름으로 연결한 반응형 웹 MVP를 배포했다. 음식 데이터는 별도 catalog로 관리해 지원 음식과 3D 에셋을 추가할 수 있게 구성했다.</p><p>웹 서비스와 별도의 Unity XR 데모로 모바일에서 웨어러블로 이어지는 경험을 제시했으며, 2026 Global Start-up Design Thinking Hackathon에서 Grand Award를 수상했다.</p><p>해커톤 이후 웹 앱을 두 차례 더 손봤다. 2026년 11월에는 지원 음식을 한국·베트남·태국·인도네시아·헝가리 5개국 60종으로 늘리고, 메뉴 OCR에 Wikidata 별칭과 오타를 허용하는 매칭을 더해 자체 메뉴 테스트의 인식률을 9%에서 100%로 높였다. 카메라 없이 샘플 메뉴로 바로 체험할 수 있는 데모도 이때 추가했다.</p><p>12월에는 화면 디자인을 다시 정리했다. 로고와 블루·라임 색, 익숙한 음식에 빗대어 설명하는 방식은 그대로 두고, Figma에서 시안을 두 차례 만들어 비교한 뒤 검정 윤곽선을 모두 걷어 내고 흰 면과 옅은 그림자로 깊이를 내는 방향을 골랐다. 중심 그래픽은 새로 만들지 않고 MATMI 로고의 라면 그릇을 그대로 썼다. 홈은 음식을 하나씩 넘겨 보는 캐러셀로 바꾸고, 메뉴 스캔과 &#39;먹어 봤어요&#39; 같은 주요 동작은 화면 아래의 검정 버튼 하나로 모았다.</p><p>시안 제작과 코드 적용은 Claude Code와 함께 진행했다. 내가 레퍼런스와 방향을 정하고 시안을 보며 고칠 점을 짚으면, 에이전트가 Figma 시안과 코드를 고치고 휴대폰 크기와 데스크톱 화면을 캡처해 보여 주는 방식으로 반복했다. 배포 전에는 샘플 메뉴에서 Food Lens로 넘어갔다가 돌아오는 흐름을 자동 테스트로 다시 확인했다.</p></section></div>
+    <div class="static-project-copy"><p class="pd-lead">낯선 나라의 메뉴를 번역해도 어떤 음식인지는 알기 어렵다. MATMI는 메뉴를 스캔하면 음식의 3D 모습, 맛과 식감, 재료 정보, 취향에 맞을 가능성을 함께 보여주는 여행자용 서비스다.</p><section><h2>김밥을 설명하다 막힌 첫날</h2><p>글로벌 해커톤 첫날, 다른 나라에서 온 팀원에게 김밥을 설명했다. 음식 이름과 재료는 번역이 됐지만 실제 맛과 식감은 전하기 어려웠다. 여행자도 같은 일을 겪는다. 메뉴를 번역한 뒤에도 이미지와 리뷰를 다시 찾아봐야 음식을 고를 수 있다.</p><p>MATMI는 현지 음식에 관심이 있는 여행자와 유학생이 따로 검색하지 않고도 어떤 음식인지 알아보고 고를 수 있게 하려고 만들었다.</p></section><section><h2>메뉴판을 찍은 다음</h2><p>4일 동안 다섯 가지 음식(Tteokbokki, Phở, Pad Thai, Nasi Goreng, Lángos)을 지원하는 모바일 웹 MVP를 기획하고 디자인하고 구현했다. 로그인 없이 바로 쓸 수 있고, 카메라를 쓰기 어려우면 사진을 올려도 된다.</p><p>메뉴 스캔: Tesseract.js로 메뉴판의 글자를 읽고 표기를 정리해 지원하는 음식과 맞춰 본다.</p><p>Food Lens: 3D 음식 모델을 돌리고 확대해 보면서 맛과 식감, 재료, 주의할 점을 같은 화면에서 읽는다.</p><p>Taste Match: 좋아하는 맛과 피하고 싶은 재료를 적어 두면 음식마다 0–100점으로 적합도를 계산한다.</p><p>Community Lens, My MATMI: 문화권별 음식 후기를 남기고 보며, 저장한 음식과 먹어 본 음식을 모아 볼 수 있다.</p></section><section><h2>안경으로 옮겨 본 MATMI Glass</h2><p>Unity와 OpenXR, Meta XR로 음식 정보가 시야에 나타나는 HUD 프로토타입도 만들었다. Quest 3의 기기 권한과 ADB 연결 제한으로 실기기 카메라 인식은 검증하지 못했고, Unity Editor의 웹캠 영상과 발표용 선택 모드로 시연했다. 해커톤에서 Grand Award를 받았다.</p></section><section><h2>해커톤이 끝난 뒤</h2><p>2026년 11월에 지원 음식을 5개국 60종으로 늘렸다. Wikidata 별칭과 오타를 허용하는 매칭을 더해 자체 메뉴 테스트의 인식률이 9%에서 100%로 올랐다. 카메라 없이 샘플 메뉴로 써 볼 수 있는 데모도 추가했다.</p><p>12월에는 화면을 다시 디자인했다. 로고와 블루, 라임 색, 익숙한 음식에 빗대어 설명하는 방식은 그대로 두고 검정 윤곽선을 걷어 냈다. 홈은 음식을 하나씩 넘겨 보는 캐러셀이 됐고, 주요 동작은 화면 아래 버튼 하나로 모았다. 시안과 코드는 Claude Code와 함께 고쳤다. 방향과 고칠 점은 내가 정했다.</p></section></div>
   </article></main>
 
 
@@ -245,14 +245,14 @@ addEventListener('DOMContentLoaded', () => root.classList.remove('is-booting'));
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <script defer src="js/data.js?v=reel-20261229"></script>
-  <script defer src="js/image-sizes.js?v=reel-20261229"></script>
+  <script defer src="js/data.js?v=story-20261229"></script>
+  <script defer src="js/image-sizes.js?v=story-20261229"></script>
   <script defer src="js/deck-pages.js?v=camera-20261213"></script>
-  <script defer src="js/making.js?v=reel-20261229"></script>
-  <script defer src="js/i18n-en.js?v=reel-20261229"></script>
-  <script defer src="js/showreel.js?v=reel-20261229"></script>
+  <script defer src="js/making.js?v=story-20261229"></script>
+  <script defer src="js/i18n-en.js?v=story-20261229"></script>
+  <script defer src="js/showreel.js?v=story-20261229"></script>
   <script defer src="js/inquiry.js?v=direct-send-20261026"></script>
   <script defer src="js/guestbook.js?v=camera-20261213"></script>
-  <script type="module" src="js/app.js?v=reel-20261229"></script>
+  <script type="module" src="js/app.js?v=story-20261229"></script>
 </body>
 </html>

@@ -17,37 +17,21 @@
 
   document.documentElement.lang = 'en';
   const D = window.PORTFOLIO;
-  const P = (title, context, lead, problem, solution, result, role) => ({
-    title, context, lead, role,
-    caseStudy: {
-      problem: { summary: problem[0], body: [problem[1]] },
-      solution: { summary: solution[0], body: [solution[1]] },
-      result: { summary: result[0], body: [result[1]] },
-    },
-  });
+  const P = (title, context, lead, role) => ({ title, context, lead, role });
   const projects = {
     FEELD: P(
       'FEELD', 'Capstone project · interactive media art',
       'An interactive artwork made from six forests we visited, captured in 360 degrees, scanned, and recorded. Touching real natural materials awakens a colourless forest while sound responds to the visitor’s hand position.',
-      ['Feel, fill, and explore the forest', 'FEELD brings FEEL, FILL, and FIELD together: visitors feel natural materials, fill a forest with colour, and explore it at their own pace. Their touch changes the digital landscape rather than merely observing it.'],
-      ['Six recorded forests connected through touch', 'Our team visited six forests and combined 360-degree captures and scans with Gaussian Splatting to reconstruct the real locations. We used sounds recorded on site as the background. Placing a hand on the tactile station enters a colourless forest; touching moss and bark gradually restores its colour. Leap Motion tracks the hand, Pure Data changes the recorded sound in real time according to hand position, and Unity controls the visual response. When the colour gauge reaches 100%, the visitor closes a fist around a stone to move to the next forest. The next Gaussian Splatting scene is baked in advance to reduce transition latency.'],
-      ['Six forests to explore at your own pace', 'Visitors can stay with each forest and end the experience when they choose; there is no fixed playtime. Field recordings, physical textures, responsive colour and sound, and the stone gesture form one continuous journey.'],
       'Tech lead · Unity interaction and Gaussian Splatting visual development'
     ),
     OURNAMENTS: P(
       'OURNAMENTS', 'Interactive Christmas media art',
       'Visitors draw ornaments on their own phones and hang them together on one tree on the wall. Light raised by one person never reaches the star; it only lights when several people press together.',
-      ['Waiting for the same scene in front of one TV', 'Every Christmas in childhood, TV showed animations unlike those of other days. The plots are forgotten, but the feeling of waiting for Christmas in front of a snowy village and a soft, grainy picture remains. The work began with that memory. What we wanted to bring back was not only the old image but the way it was watched. People once gathered in front of one screen and waited for the next scene; now, even in the same room, each person looks at their own. We asked how we might look at one landscape together today.'],
-      ['From a personal screen to a shared one', 'The experience starts on a visitor’s phone. A QR code opens a drawing page with no sign-up, and a tap on the tree hangs the ornament there. On the wall, the visitor’s own gnome throws it into place, so visitors look up to find it. Each ornament rings as a bell: its shape sets the timbre and its height sets the pitch. Ringing someone else’s ornament sends them a greeting, and a reply joins the two with a thread of light. Wishes float in the sky until Santa collects them. About once a minute, bells call everyone to press and hold together. One person’s light does not reach the star; it lights when at least half of those present hold on, and then returns the light to their ornaments.'],
-      ['A Christmas to watch and wait for together', 'We completed a work in which phone screens, wall visuals and sound run as one. As children we watched Christmas on TV; here, people build that landscape together from their own memories and wishes. The wall film and stills on this page show the working piece with simulated visitors. The cover places the wall image in an LED wall mockup and is not a photograph of an exhibition.'],
       'Team project · concept and overall production'
     ),
     FlatDepth: P(
       'Flat Depth', 'Interactive projection mapping demo',
       'A proposed four-surface projection space where flat walls and a floor appear to have depth from the viewer’s position. A spatial simulation and two demo films show the transition from an everyday room to a neon grid and test how perspective changes with head position.',
-      ['Where vision and touch disagree', 'Flat Depth asks whether what we see is the whole space. A room appears to extend beyond flat walls, even after a visitor touches and confirms their physical surface. The difference between the optical illusion and the real space is the work’s central experience.'],
-      ['A room that becomes a grid', 'The proposed interaction begins with a hand cue on the front wall, transforming an ordinary room through a white grid into a green neon space. Wall and floor responses are planned as further interactions. The one-take film follows this sequence, while a separate technical demo tests perspective changes with head position across the walls and floor. Both films show simulations, not footage of a completed installation.'],
-      ['Spatial simulation and two demo films', 'The team produced spatial images, a one-take experience demo and a head-position perspective study. Flat Depth was selected for the National Science Museum’s experiential media call for its 2027 special exhibition, “The Illusion of the Body, Unfamiliar Senses.” Physical depth-camera and lidar integration, followed by calibration of four projectors on site, remain planned next steps.'],
       'Team project · co-planning, demo video production and installation planning'
     ),
     Seungmu: {
@@ -55,252 +39,976 @@
       context: '2026 HCF Media Art Show',
       lead: 'A media art performance created with a team for the 2026 HCF Media Art Show. Two dancers perform Seungmu, a dance that prays for the peace of the departed, alongside stage visuals.',
       role: 'Team member',
-      sections: [
-        { label: 'Performance', body: 'The video sequence and its transitions were designed around the two dancers’ paths, the drum at the centre of the stage and the rhythm of the performance. Movement and imagery together convey Seungmu’s wish for the peace of the departed.' },
-        { label: 'Visual sequence', body: 'The film opens with a night view of Yongjusa Temple, one of Hwaseong’s Eight Scenic Views and the setting of Jo Ji-hun’s poem “Seungmu,” and closes there in daylight. Monochrome ink scenes give way to the colours of dancheong, the traditional five colours and saekdong stripes before returning to colourless ink. The shift between black and white and vivid colour marks the boundary between death and life.' },
-      ],
     },
     AllAllowed: {
       title: 'All Allowed',
       context: '2026 HCF Media Art Show · video-based media art',
       lead: 'All Allowed portrays people who gradually hand over judgement and choice to AI until they begin to move like machines.',
       role: 'Visual concept and TouchDesigner production',
-      sections: [
-        { label: 'About the work', body: 'A small permission becomes a habit of dependence. Rather than depicting AI itself, the work looks at what happens when people let go of their own capacity to think and choose. What, and how much, have we allowed?' },
-        { label: 'Figures on screen', body: 'Human-shaped figures walk in one direction, fall, push against an invisible wall and hang from lines. Their smooth surfaces and repeated gestures suggest a loss of autonomy and individuality.' },
-        { label: 'Final scene', body: 'Seen from above, the synchronized crowd forms one enormous human figure. A red glow near its heart suggests that feeling and humanity still remain within the mechanical movement.' },
-      ],
     },
     XMF2026: P(
       'XMF 2026 — Korean artist stage visuals', 'XMF FESTIVAL · live stage visuals',
       'At XMF 2026 I led the stage visuals for five Korean acts — Younha, LUCY, HI-FI UN!CORN, HRTZWAV and THE FIX — and produced sound-interactive visuals for each song. The work is organised by artist, with on-site footage, stage-preview mock-ups and audio-reactive videos.',
-      ['Five acts, a different screen for every song', 'The festival brought together five artists with different genres and moods. Each song needed its own colour and imagery, and every scene had to read clearly on a wide LED stage and from the audience.'],
-      ['A visual direction per artist, driven by sound', 'I set a visual direction for each artist first, then built song-specific scenes as audio-reactive visuals in TouchDesigner and checked them in stage previews showing the full stage and individual screens.'],
-      ['Five artists on stage', 'Choose an artist below to watch footage from the show and see the screen studies made for each song.'],
       'Visual lead for Korean artists · sound-interactive visual production'
     ),
     MATMI: P(
       'MATMI', '2026 Global Start-up Design Thinking Hackathon · Team 13 Hexagon',
       'MATMI helps travellers understand unfamiliar food before ordering. A menu scan leads to a 3D food preview, taste and texture details, ingredient warnings and a personal Taste Match score.',
-      ['A translated name does not explain a meal', 'Travellers still need to search for photos, ingredients and reviews after translating a menu item.'],
-      ['Scan, explore and compare', 'The team built a responsive web MVP with menu OCR, five 3D food models, preference matching and a community view. A separate Unity XR prototype explored a wearable interface.'],
-      ['Working MVP and Grand Award', 'The end-to-end flow was deployed during the four-day hackathon and received the Grand Award. In November 2026 the catalogue grew to 60 dishes from Korea, Vietnam, Thailand, Indonesia and Hungary, menu OCR gained Wikidata aliases and typo-tolerant matching (recognition on our menu test rose from 9% to 100%), and a sample-menu demo that needs no camera was added. In December the interface was redesigned. It keeps the MATMI logo, blue and lime palette and “familiar food” comparisons; after comparing two Figma proposals I removed every black outline in favour of white surfaces and soft shadows, used the bowl from the MATMI logo as the central graphic, turned the home screen into a dish carousel and moved the main actions into one black button at the bottom. The proposals and code changes were made with Claude Code: I set the references and direction and pointed out what to change, and the agent revised the Figma frames and code, then captured phone and desktop screens for review. Before release the sample menu to Food Lens and back flow was re-checked with an automated test.'],
       'Service planning, UX/UI design, web MVP development and Unity XR prototyping'
     ),
     TimeOfExtinction: P(
       'Jambinai — Time of Extinction', 'KALEIDOSCOPE · live audiovisual performance',
       'An audiovisual work made for Jambinai’s performance Time of Extinction. Visual motion extends the density and emotional arc of the music across the stage.',
-      ['Make sound visible at stage scale', 'The piece needed to carry the music’s intensity and changing emotion on a large LED screen.'],
-      ['Real-time visuals in TouchDesigner', 'Ink-like forms spread and collide as the palette moves from icy cyan through red and pink, then returns to cyan. The changing colour and density follow the music and stage atmosphere.'],
-      ['Presented during the live performance', 'The visuals were shown on the LED screen as part of Jambinai’s stage production.'],
       'Audiovisual concept, production and live visuals'
     ),
     SilgamSujevi: P(
       'Silgam Sujebi', '2026 SUMMER WEEK AI+XR Competition',
       'A Unity 6 experience that recreates the memory of skipping stones on a Jeju beach. MediaPipe tracks an arm gesture so visitors can throw a virtual stone with their bodies.',
-      ['Turn a remembered scene into an embodied experience', 'A conventional screen could show the beach but could not reproduce the physical feeling of throwing a stone.'],
-      ['Gesture-controlled play', 'The prototype combines webcam motion tracking, a real-time 3D environment and an intuitive throwing gesture.'],
-      ['Interactive game prototype', 'A working camera-based prototype connects the player’s movement to the virtual stone and water.'],
       'Concept, character assets and Unity game development'
     ),
     GetTheOceanSummerReady: P(
       'Get The Ocean Summer Ready', 'MAD STARS Young Stars Competition',
       'A campaign that asks whether the ocean is ready for summer too. It turns exercise and walking into repeatable everyday actions for marine protection.',
-      ['Summer preparation overlooks the sea', 'People prepare themselves for summer, while the environmental cost to the coast can feel distant and overwhelming.'],
-      ['WALKOUT: move for the ocean', 'The campaign reframes familiar movement as an accessible invitation to act for the marine environment.'],
-      ['Campaign concept and presentation', 'The idea was developed into a visual board and film for the Young Stars competition.'],
       'Campaign strategy, concept and visual boards'
     ),
     BioAx: P(
       'Yeongyeol', 'Jeju Bio AX Hackathon',
       'A travel service that connects scattered Jeju bio-related places and activities into a personal route. It uses location, time and interests to suggest experiences around citrus, camellia, lava seawater and local food.',
-      ['Valuable places remain disconnected', 'Bio-related places already exist across Jeju, but visitors rarely discover them as one coherent travel experience.'],
-      ['Personalised routes through local resources', 'The mobile service links places and activities into itineraries tailored to a visitor’s context and interests.'],
-      ['Mobile MVP and Excellence Award', 'The team completed a mobile service MVP and won an Excellence Award at the hackathon.'],
       'Project planning and front-end design'
     ),
     Neuroscape: P(
       'Neuroscape', '2026 BCM Academy AI X Media Startup Project',
       'An EEG-driven VR meditation experience designed around teachers’ short breaks. Live brainwave changes shape the motion and form of a personal immersive environment.',
-      ['A break is not always restorative', 'Teachers may have short gaps in the day without a quiet space or an effective way to recover.'],
-      ['A ten-minute responsive VR experience', 'VR reduces outside stimuli while EEG input drives generative media art for a different experience each time.'],
-      ['EEG and VR MVP, top prize', 'The team built an EEG and VR recovery-content MVP and won a top prize at the 2026 Immersive Media Competition, awarded by the National Research Foundation of Korea.'],
       'Concept and interactive content development'
     ),
     BeyondTheCenter: P(
       'Beyond the Center', '2nd Immersive Exhibition',
       'An immersive media-art work about people and AI forming a shared ecosystem. A single point grows into synapses, urban networks and cosmic structures across a three-sided projection space.',
-      ['Visualising a changing relationship with AI', 'The work asks how to show AI as something woven into daily life rather than a tool outside it.'],
-      ['From a point to a universe', 'A four-part visual sequence expands small traces of behaviour into connected systems and then returns to its point of origin.'],
-      ['Three-sided immersive installation', 'The sequence was completed as projection content for an exhibition environment.'],
       'Projection mapping and media-art production'
     ),
     XrStudio: P(
       'Orbit of Ruin', 'XR Studio Showcase',
       'A media-art interpretation of lust, violence and betrayal from Dante’s Divine Comedy. The three circles become stages in the collapse of a relationship.',
-      ['Connect three circles into one story', 'The challenge was to make separate scenes feel like a continuous emotional progression.'],
-      ['A three-act real-time visual system', 'Rising tension, recurring red eyes and changing graphic forms link desire to violence and betrayal.'],
-      ['A completed real-time artwork', 'The final piece presents a cycle of emotional collapse through live media-art visuals.'],
       'Media-art concept and production'
     ),
-    Invader: (() => {
-      const copy = P(
-        'Invader', 'Unity Programming',
-        'A 3D arcade shooter that puts a monkey with bananas against drones. It explores Unity components, collisions, prefab spawning and game-state management in a complete play loop.',
-        ['Make learned Unity systems work together', 'The project needed to become a coherent game rather than a collection of isolated programming exercises.'],
-        ['A compact 90-second shooter', 'C# components structure movement, attacks, enemies and progression across three stages.'],
-        ['Complete game loop', 'The finished game was selected as an outstanding department project for a joint presentation.'],
-        'Game concept and Unity development'
-      );
-      copy.caseStudy.result.body.push(
-        'In December 2026 I redesigned the UI and put it into the Unity project. The rules and characters stayed the same. The old screen showed only the score and the time. Every drone in a stage has to be hit before the next one starts, and bananas can clear bullets, but the game never said so. The new UI explains the rule in one line at the start of each stage and draws an aiming line just before a drone fires. I also added pause and settings, and the result screen now shows how long the player lasted and the best score.',
-        'The buttons and pop-ups are pixel art based on the soil and grass of the game’s ground, and the titles are built from voxels like the characters. The graphics and scripts of the new UI were made together with AI (Claude). The game’s background is the American Forest asset from the Unity Asset Store.'
-      );
-      return copy;
-    })(),
+    Invader: P(
+      'Invader', 'Unity Programming',
+      'A 3D arcade shooter that puts a monkey with bananas against drones. It explores Unity components, collisions, prefab spawning and game-state management in a complete play loop.',
+      'Game concept and Unity development'
+    ),
     JalTayo: P(
       'JalTayo VR', 'Dalant Startup Competition',
       'An educational VR experience that lets children practise using a bus safely. They wait, board, tap a transit card, press the stop bell and get off inside a virtual environment.',
-      ['Safety lessons need practice', 'Watching instructions alone does not help inexperienced children remember the order of a bus journey.'],
-      ['Learn by doing in VR', 'The experience follows the real sequence of a bus trip and lets children repeat each action. The November 2026 development build adds a two-bus mission with a transfer, a look-alike bus for checking route numbers, a priority-seat quiz, a crosswalk with a pedestrian signal, a minimap, and comfort settings for seated or shorter children.'],
-      ['A full bus-ride learning experience', 'The prototype covers the journey from waiting at the stop to leaving the bus safely, and the startup plan built on it won the Excellence Award at the Dalant Startup Competition. The current build ends with a bus-licence stamp board that shows which of nine actions the child managed alone. In December 2026 the street outside school, the buses, the people and the guide cards were all given a new look. The full run of this build was recorded on film and in images.'],
       'Concept and VR development'
     ),
-    PiratesStorm: (() => {
-      const copy = P(
-        'Pirates Storm', 'Unity Programming',
-        'A vertical 2D shooter in which a pirate ship breaks through a fleet, collects coins and defeats a boss. It is built on a free template from the Unity Asset Store, with a boss battle and a treasure chest added.',
-        ['Give the shooter somewhere to go', 'This game was made in a Unity programming class, starting from Space Shooter Template FREE, a free template on the Unity Asset Store. Ship movement, auto-fire, the four weapon levels, timed enemy waves on curved paths and the repeating background are part of the template.'],
-        ['A pirate voyage that ends with a treasure chest', 'The space battle became a pirate voyage, and the timing, number and speed of the enemies were set again. After 60 seconds against the fleet a boss appears, and when it is destroyed a treasure chest comes down. Touching the chest leads to the success screen.'],
-        ['A game that runs from start to finish', 'The finished game goes from the start screen through the battles and the boss to a success or game-over screen. It was selected as an outstanding department project for a joint presentation.'],
-        'Game concept, boss battle and treasure chest, UI redesign'
-      );
-      copy.caseStudy.problem.body.push('The template has no way to win, so the game does not end even when every enemy is gone. The task was to add a clear goal and a winning condition, so the player has a reason to keep moving forward.');
-      copy.caseStudy.solution.body.push('The ship sinks after three hits and cannot be hurt for two seconds after each one. Sinking an enemy adds to the score and sometimes drops a coin. The start screen has a how-to-play window, and the game-over screen shows the score and a restart button.');
-      copy.caseStudy.solution.points = [
-        { label: 'Boss · Enemy.cs', body: 'A value that marks the boss was added to the template’s enemy script. The boss has 60 health and keeps circling a set path while firing. When it is destroyed, a treasure chest appears above it.' },
-        { label: 'Treasure chest · TreasureChest.cs', body: 'The chest drifts down slowly. When the ship touches it, the success screen loads, and repeated contact is handled only once.' },
-        { label: 'Overlapping background', body: 'During testing the background broke up or overlapped. Logging its coordinates showed that the scale of the parent object was shifting its position, and I fixed it.' },
-      ];
-      copy.caseStudy.result.body.push(
-        'In December 2026 I redesigned the UI and put it into the Unity project. The old screen did not show the boss’s health or the cannon level, and because enemies kept coming after the boss was beaten, it was hard to tell whether the game had ended. The new UI shows the time left until the boss, the boss’s health and the cannon level, and a note beside the treasure chest tells the player to collect it. The pop-ups and result screens were also remade.',
-        'The graphics and scripts of the new UI were made together with AI (Claude). Some of the boss, enemy ship and background pictures in the game were made with an image-generation AI.'
-      );
-      return copy;
-    })(),
-    Dolbom: (() => {
-      const copy = P(
-        'Caring for Carers', 'World Human Bridge, young-carer campaign',
-        'A campaign site by World Human Bridge that introduces children, teenagers and young adults who care for their families and connects visitors to donation. I reworked the flow so that scattered information follows one person’s day, and built a web prototype that shows that day inside a 3D house.',
-        ['A donate button before the reason to donate', 'A finished draft already existed when the team was asked to improve its UX. The content had to stay, and the reality of being held at home had to come across more vividly. In the draft, the donate button came before any explanation. The definition, statistics and spending comparison sat apart and never joined into one person’s day. All three stories appeared at once, so readers had to finish long texts to tell them apart. The reason to donate, the amounts and how the money is used came late, after the messages of support.'],
-        ['A day at home and a reordered flow', 'Visitors now learn the problem, see the day, hear the stories, and then donate. The button on the first screen stayed for people ready to donate right away.'],
-        ['A public campaign site and handoff materials', 'The team organised desktop and mobile screens, components, transitions, button states and pop-ups in Figma and handed them over with the web prototype. Separate developers built the live service from them, and it opened in December 2026. Making the day scene four times taught me that it reads better when information is taken away than when it is added.'],
-        'Problem analysis, user flow, web prototype, 3D scene and motion tuning, Figma handoff'
-      );
-      copy.caseStudy.solution.points = [
-        { label: 'A day in 3D', body: 'Scrolling moves a day through the house. The carer goes between the bedside, kitchen and front door until night, and time for themselves is put off.' },
-        { label: 'Two receipts', body: 'Example spending by two people of the same age is set side by side as receipts.' },
-        { label: 'One story at a time', body: 'The three stories are read one person per screen.' },
-        { label: 'Closer to taking part', body: 'Donate buttons sit between the stories, and donation and its uses moved ahead of the messages. A message starts with one line, and consent is asked for in a pop-up.' },
-      ];
-      return copy;
-    })(),
+    PiratesStorm: P(
+      'Pirates Storm', 'Unity Programming',
+      'A vertical 2D shooter in which a pirate ship breaks through a fleet, collects coins and defeats a boss. It is built on a free template from the Unity Asset Store, with a boss battle and a treasure chest added.',
+      'Game concept, boss battle and treasure chest, UI'
+    ),
+    Dolbom: P(
+      'Caring for Carers', 'World Human Bridge, young-carer campaign',
+      'A campaign site by World Human Bridge that introduces children, teenagers and young adults who care for their families and connects visitors to donation. I reworked the flow so that scattered information follows one person’s day, and built a web prototype that shows that day inside a 3D house.',
+      'Problem analysis, user flow, web prototype, 3D scene and motion tuning, Figma handoff'
+    ),
     TeamPL: P(
       'TeamPL!', '3rd COSS Startup Competition',
       'An AI-based collaboration platform for university group work. It helps absent members recover the context behind a meeting, not just its minutes.',
-      ['Minutes miss the reasons behind decisions', 'Schedules and part-time jobs prevent every member from attending every group meeting.'],
-      ['Restore the flow of a discussion', 'Four core functions and six MVP screens were designed around meeting context, decisions and task coordination. After the competition, the website and demo were redesigned in one visual language, and the demo was rebuilt as a single journey that brings an absent member back into the team’s flow on desktop and mobile.'],
-      ['Excellence Award and a live demo', 'The concept was developed into a presentation-ready MVP and won an Excellence Award. The redesigned website and interactive demo are public, and the demo can be tried directly on this page.'],
       'Service planning, presentation design, website and demo redesign'
     ),
     dndn: P(
       'Dundeun AI', 'Y-Startup',
       'An AI-assisted service designed to make short-form content creation and publishing easier for people with little production experience, while exploring new ways to earn from their work.',
-      ['A high barrier to making short videos', 'Many middle-aged users are interested in content creation but find existing production tools difficult.'],
-      ['A simpler AI-assisted workflow', 'The service guides users through making and uploading short videos in a small number of steps.'],
-      ['Six-week proof of concept', 'The team surveyed 50 people and tested a channel that passed 10,000 views within five days.'],
       'UI/UX planning and design'
     ),
     CITY: P(
       'CITY: Civic Innovation Through You', 'NextGen Startup Challenge',
       'A civic participation platform for proposing, discussing and following up on urban issues. It aims to create a more useful dialogue between residents and public administration.',
-      ['Civic feedback is often one-way', 'Conventional complaint channels rarely show how ideas develop or why a decision is made.'],
-      ['Proposals, discussion and feedback', 'The concept brings resident ideas, community deliberation and administrative responses into one transparent flow. After the competition, the web prototype was rebuilt from scratch on an approved Figma design. Residents pass a three-step location check, submit ideas, join discussions and polls, and can always see whether their idea is submitted, in review or decided. In the city view, duplicate reports are merged into one theme as a priority signal, and a decision to adopt or hold an idea can only be published together with a reason. Badges reward taking part, while impact rank rises only when an idea is adopted. Because the project began with a US team, the prototype is English-first, with Korean available throughout.'],
-      ['Resident response and third prize', 'In concept interviews, 61% of 18 residents responded positively; the project received third prize at NextGen. The rebuilt prototype is public and can be tried on this page, from both the resident side and the city side.'],
       'Service planning, UX/UI design and web prototype rebuild'
     ),
     Jeonger: P(
       'Jeonger', 'Think City 2026 Hackathon',
       'A community matching concept that connects older residents who need everyday help with neighbours who can provide it. It is rooted in jeong, the Korean idea of enduring human connection.',
-      ['A gap in local elder support', 'An ageing population and more older people living alone create needs that formal services do not always meet.'],
-      ['Neighbour-to-neighbour matching', 'The service model pairs practical help with opportunities for intergenerational contact. After the hackathon, the web prototype was rebuilt from scratch on an approved Figma design: an older resident asks for help by voice, the AI helper Jeongi separates what can be solved on the spot from what needs a person, and nearby neighbours are matched by skill and distance. Large type, identity checks and a shared calendar answer three gaps the team found in existing platforms: complex screens, weak trust, and one-off matching. Because the hackathon team spanned Korea and the US, the prototype is English-first, with Korean available everywhere in the site and app.'],
-      ['Community Impact Award and a live prototype', 'The hackathon project received the Community Impact Award. The rebuilt prototype is public and can be tried on this page, from both the resident and the helper side.'],
       'Service concept, presentation design and web prototype rebuild'
     ),
     toss: P(
       'Toss Securities Ad', '3D Motion Graphics',
       'A 3D motion-graphics advertisement that expresses Toss Securities’ message of “investing for everyone” through an approachable mobile interface and financial imagery.',
-      ['Translate accessibility into motion', 'The brand message needed to feel understandable and welcoming rather than technical.'],
-      ['Interface and 3D graphics in one flow', 'Phone screens, graphs and objects move through a continuous visual sequence.'],
-      ['Selected department work', 'The finished ad was chosen as an outstanding project for a joint presentation.'],
       'Concept, production and presentation'
     ),
     sds: P(
       'Student Life in Switzerland', 'Content Design',
       'A web-service concept for students living in Switzerland to find practical local information and share experiences with one another.',
-      ['Scattered information and isolation', 'International students can struggle to find trustworthy everyday guidance and community support.'],
-      ['One place for daily student life', 'The interface combines living information, language exchange, community and a marketplace.'],
-      ['Integrated web UI', 'Four functions were brought together in one coherent user flow.'],
       'Service concept, web design and presentation'
     ),
     supporters: P(
       'Superplay Supporters, Season 2', 'Superplay',
       'Card-news posts and videos introducing esports and gaming-culture spaces. The work conveys the atmosphere, experiences and brand identity of places fans can visit.',
-      ['Convey a place from a distance', 'Online audiences need more than a location listing to imagine the feel of a gaming venue.'],
-      ['Stories tailored to each format', 'Two card-news posts and three videos use different rhythms to introduce the spaces.'],
-      ['Five pieces of place-focused content', 'The series introduced gaming-culture venues through visual stories shared online.'],
       'Visit, concept and content production'
     ),
     learncation: P(
       'Value Jeju, Together Jeju', 'Jeju Value & Learncation Hackathon',
       'A participatory travel concept combining Jeju’s environmental challenges with local culture. Visitors experience conservation and community life as part of the same journey.',
-      ['Tourism can damage what it celebrates', 'Growing visitor numbers put pressure on local environments and communities.'],
-      ['Participatory, sustainable travel', 'The programme combines environmental action with cultural activities rather than treating them separately.'],
-      ['ESG travel model and Encouragement Award', 'The concept was proposed at the hackathon and received an Encouragement Award.'],
       'Programme planning and presentation design'
     ),
     hana: P(
       'Fill The [ ], Feel My [ ]', '3rd Hana Card Plate Design Competition',
       'A Young Premium Card concept that lets people express their tastes and feelings through the design of the card itself.',
-      ['A card as a medium for self-expression', 'The challenge was to move beyond a purely functional view of a payment card.'],
-      ['Fill and Feel', 'The concept invites users to fill a blank with their preferences and show how they feel.'],
-      ['Competition entry', 'The Young Premium Card concept was submitted to the Hana Card Plate Design Competition.'],
       'Concept and card design'
     ),
     climate: P(
       'Climate Card Ad', '3D Motion Graphics',
       'A motion-graphics advertisement for Seoul’s Climate Card, a public-transport pass intended to encourage greener travel.',
-      ['Show the value beyond the physical card', 'The policy needed a memorable story that connected the card to everyday movement.'],
-      ['A character-led transformation', 'The Haechi character leads a playful sequence in which the card transforms and moves.'],
-      ['Completed motion advertisement', 'The finished film brings Haechi and the Climate Card together in one visual story.'],
       'Concept and motion production'
     ),
     naver: P(
       'Naver Map Ad', 'Video Production',
       'An advertisement combining live-action footage and 2D graphics to communicate Naver Map’s features through the experience of finding a destination.',
-      ['Show more than navigation', 'The film needed to express the everyday value of a map service, not merely demonstrate route finding.'],
-      ['Live action with graphic overlays', 'The concept “Moments for a Destination” places map graphics over filmed scenes.'],
-      ['Selected department work', 'The ad was chosen as an outstanding project for a joint presentation.'],
       'Concept, filming and editing'
     ),
     dmd: P(
       'DMD, Like the Universe', 'Design Planning',
       'A motion film about the character of Digital Media Design students. Survey responses were interpreted through MBTI patterns and developed into a cosmic visual metaphor for a large LED display.',
-      ['Express a department’s identity at scale', 'The project sought a visual form for the personalities and interests found in a student survey.'],
-      ['From survey to space imagery', 'A doodle-wall survey informed an INTP-like profile that became the basis for the film’s universe motif.'],
-      ['Completed LED-wall film', 'The final signage piece turns the department’s character into an animated cosmic story.'],
       'Concept and motion production'
     ),
+  };
+  // Story sections follow the same order as `story` in data.js.
+  const stories = {
+    "OURNAMENTS": [
+      {
+        "title": "Christmas on a childhood TV",
+        "body": [
+          "As Christmas came near, TV showed animations unlike those of other days. The plots are forgotten, but the feeling of waiting for Christmas in front of a snowy village and a soft, grainy picture remains. The work began with that memory.",
+          "What we wanted to bring back was the old image and the way it was watched. People once gathered in front of one screen and waited for the next scene. Now, even in the same room, each person looks at their own. We asked how we might look at one landscape together today."
+        ]
+      },
+      {
+        "title": "From a phone to the tree on the wall",
+        "body": [
+          "The experience starts on a visitor’s phone. A QR code opens a drawing page with no sign-up, and a tap on the tree hangs the ornament there. On the wall, the visitor’s own gnome throws it into place, so visitors look up to find it.",
+          "Each ornament rings as a bell. Its shape sets the timbre and its height sets the pitch. Ringing someone else’s ornament sends them a greeting, and a reply joins the two with a thread of light. Wishes float in the sky until Santa passes by and collects them."
+        ]
+      },
+      {
+        "title": "A star that needs more than one person",
+        "body": [
+          "About once a minute, bells call everyone to press and hold together, and light climbs the tree. One person’s light does not reach the star. It lights when at least half of those present hold on, and then returns the light to their ornaments.",
+          "A scene that one person cannot finish makes time for people to wait for each other. As children we watched Christmas on TV. Here, people build that landscape together from their own memories and wishes."
+        ]
+      },
+      {
+        "title": "A village drawn in particles",
+        "body": [
+          "The snowy village, the tree and the gnomes are drawn with glowing particles to recall the soft, rough picture of an old TV. Phone screens, wall visuals and sound run as one.",
+          "The wall film and stills on this page show the working piece with simulated visitors. The cover places the wall image in an LED wall mockup and is not a photograph of an exhibition."
+        ]
+      }
+    ],
+    "FlatDepth": [
+      {
+        "title": "Depth that stays when you touch the wall",
+        "body": [
+          "Flat Depth starts from a question: is what we see all there is? Three walls and a floor are flat, but when the image is projected for one person’s viewpoint, a room and a corridor seem to continue beyond them. The depth remains even after a visitor touches the wall and finds it flat. That moment, when eye and hand disagree, is the centre of the work."
+        ]
+      },
+      {
+        "title": "How the room turns into a grid",
+        "body": [
+          "Pressing a hand cue on the front wall turns an ordinary room through a white grid into a green neon space. The side walls are planned to give way or ripple when touched, and floor blocks to appear to sink as the visitor walks. The real walls and floor do not move."
+        ]
+      },
+      {
+        "title": "Two demo films",
+        "body": [
+          "The one-take demo follows the whole sequence from the room to the grid and back. The technical demo tests how perspective continues across the walls and floor as the head moves. Both films and the spatial images are simulations, not footage of a completed installation."
+        ]
+      },
+      {
+        "title": "Selection and what comes next",
+        "body": [
+          "Flat Depth was selected for the National Science Museum’s experiential media call for its 2027 special exhibition, “The Illusion of the Body, Unfamiliar Senses.” Depth-camera and lidar integration and on-site calibration of four projectors are planned for the next stage. It is a team project; Yebum Ko took part in planning, film production and installation planning."
+        ]
+      }
+    ],
+    "FEELD": [
+      {
+        "title": "Six forests we visited",
+        "body": [
+          "The name FEELD holds FEEL, FILL and FIELD. Our team visited the forests, captured and scanned them in 360 degrees, and rebuilt six different places with Gaussian Splatting. Sound recorded at the same sites plays in the background, so the forest you see and the one you hear are the same place."
+        ]
+      },
+      {
+        "title": "Colour that returns through moss",
+        "body": [
+          "Placing a hand on the tactile station opens a forest without colour. While visitors touch real moss and bark, Leap Motion reads the position and movement of the hand, and the forest on screen regains its colour as the touch builds up.",
+          "The field recordings run through Pure Data and change with the position of the hand, while Unity controls the colour and the progress of each scene. One gesture reaches touch, image and sound together."
+        ]
+      },
+      {
+        "title": "Holding a stone to move on",
+        "body": [
+          "When the colour gauge reaches 100%, the visitor closes a fist around a stone to move to the next forest. The next Gaussian Splatting scene is baked in advance to shorten the wait.",
+          "There is no fixed playtime. Visitors move through the six forests at their own pace and stop when they choose."
+        ]
+      }
+    ],
+    "Seungmu": [
+      {
+        "title": "Performance",
+        "body": [
+          "The video sequence and its transitions were designed around the two dancers’ paths, the drum at the centre of the stage and the rhythm of the performance. Movement and imagery together convey Seungmu’s wish for the peace of the departed."
+        ]
+      },
+      {
+        "title": "Visual sequence",
+        "body": [
+          "The film opens with a night view of Yongjusa Temple, one of Hwaseong’s Eight Scenic Views and the setting of Jo Ji-hun’s poem “Seungmu,” and closes there in daylight. Monochrome ink scenes give way to the colours of dancheong, the traditional five colours and saekdong stripes before returning to colourless ink. The shift between black and white and vivid colour marks the boundary between death and life."
+        ]
+      }
+    ],
+    "AllAllowed": [
+      {
+        "title": "About the work",
+        "body": [
+          "A small permission becomes a habit of dependence. Rather than depicting AI itself, the work looks at what happens when people let go of their own capacity to think and choose. What, and how much, have we allowed?"
+        ]
+      },
+      {
+        "title": "Figures on screen",
+        "body": [
+          "Human-shaped figures walk in one direction, fall, push against an invisible wall and hang from lines. Their smooth surfaces and repeated gestures suggest a loss of autonomy and individuality."
+        ]
+      },
+      {
+        "title": "Final scene",
+        "body": [
+          "Seen from above, the synchronized crowd forms one enormous human figure. A red glow near its heart suggests that feeling and humanity still remain within the mechanical movement."
+        ]
+      }
+    ],
+    "XMF2026": [
+      {
+        "title": "Five acts, a different screen for every song",
+        "body": [
+          "I took on the stages of five artists with different genres and moods within one festival. I set a visual direction for each artist first, then built scenes in TouchDesigner with their own colour and imagery for each song. The visuals respond to sound."
+        ]
+      },
+      {
+        "title": "Checking the stage in advance",
+        "body": [
+          "Every scene had to read clearly across a wide LED stage and from distant seats. I checked each one in stage previews that show the full stage together with the individual screens.",
+          "Choose an artist below to see footage from the show, preview mock-ups and audio-reactive videos. In the stacked films, the top half is on-site footage and the bottom half is the preview."
+        ]
+      }
+    ],
+    "MATMI": [
+      {
+        "title": "Stuck on explaining gimbap",
+        "body": [
+          "On the first day of a global hackathon, we tried to explain gimbap to teammates from other countries. The name and ingredients translated easily; the taste and texture did not. Travellers face the same thing. Even after translating a menu, they have to look up photos and reviews before they can choose.",
+          "MATMI helps travellers and international students who are curious about local food understand a dish and choose it without a separate search."
+        ]
+      },
+      {
+        "title": "After scanning a menu",
+        "body": [
+          "In four days we planned, designed and built a mobile web MVP that covers five dishes: tteokbokki, phở, pad thai, nasi goreng and lángos. It works without a login, and a photo can be uploaded when the camera is not available."
+        ],
+        "points": [
+          {
+            "label": "Menu scan",
+            "body": "Tesseract.js reads the text on the menu, tidies the spelling and matches it with supported dishes."
+          },
+          {
+            "label": "Food Lens",
+            "body": "A 3D model can be turned and enlarged next to notes on taste, texture, ingredients and cautions."
+          },
+          {
+            "label": "Taste Match",
+            "body": "Favourite tastes and ingredients to avoid give each dish a score from 0 to 100."
+          },
+          {
+            "label": "Community Lens, My MATMI",
+            "body": "People share food notes across cultures and keep the dishes they saved or tried."
+          }
+        ]
+      },
+      {
+        "title": "MATMI Glass",
+        "body": [
+          "We also built a HUD prototype with Unity, OpenXR and Meta XR in which food information appears in view. Device permissions and ADB limits on Quest 3 kept us from testing camera recognition on the headset, so we showed it with webcam footage in the Unity Editor and a selection mode for the presentation. The project received the Grand Award at the hackathon."
+        ]
+      },
+      {
+        "title": "After the hackathon",
+        "body": [
+          "In November 2026 the catalogue grew to 60 dishes from five countries. Wikidata aliases and typo-tolerant matching raised recognition on our own menu test from 9% to 100%, and a sample-menu demo that needs no camera was added.",
+          "In December the interface was redesigned. The logo, the blue and lime palette and the comparisons with familiar food stayed, while the black outlines went. The home screen became a dish carousel, and the main actions moved into one button at the bottom. I set the direction and pointed out what to change, and revised the drafts and code with Claude Code."
+        ]
+      }
+    ],
+    "Dolbom": [
+      {
+        "title": "Where the first design got stuck",
+        "body": [
+          "We were asked to improve the UX of a finished design. The content had to stay, and the reality of a life held in place at home had to come across with more depth.",
+          "The donate button appeared before the situation was explained. The definition, statistics and spending comparison sat apart and never became one young person’s day. Three stories came at once, so readers had to finish long text to tell them apart, and the reasons, amounts and uses of a donation came late, after the messages of support."
+        ]
+      },
+      {
+        "title": "The issue, a day, the stories, then giving",
+        "body": [
+          "We reordered the page so that visitors learn about the issue, see a day, hear the stories and then donate. The button on the first screen stayed for people who are ready to give. Donate buttons now sit between the stories, and donation and its uses moved ahead of the messages.",
+          "Example spending by two people of the same age is set side by side as two receipts. The stories are read one person per screen. A message starts with one line, and consent is asked for in a pop-up."
+        ]
+      },
+      {
+        "title": "A day inside the house",
+        "body": [
+          "Scrolling moves a day through a 3D house. The carer goes between the bedside, kitchen and front door until night, and time for themselves is put off. We made this scene four times. It read better when we took information away."
+        ]
+      },
+      {
+        "title": "Handover and launch",
+        "body": [
+          "The team organised PC and mobile screens, components, transitions, button states and pop-ups in Figma and handed them over with the web prototype. Separate developers built the live service from them, and it opened in December 2026."
+        ]
+      }
+    ],
+    "TimeOfExtinction": [
+      {
+        "title": "A storm of ink",
+        "body": [
+          "Time of Extinction is music with fierce energy and tension, and with feelings that vanish and form again. I carried that movement into an abstract landscape in which ink spreads, collides and changes shape, as if the music were seeping through the space."
+        ]
+      },
+      {
+        "title": "From cyan to pink and back",
+        "body": [
+          "The screen moves from icy cyan through red and pink, then returns to cyan. I built the spreading, bursting images in TouchDesigner so that the density and colour of each scene could follow the music."
+        ]
+      },
+      {
+        "title": "On the stage screen",
+        "body": [
+          "Strong contrast between cyan and white keeps the forms readable on a dark stage and from distant seats. I checked the output for aspect ratio, brightness and how much of the view the visuals fill. I handled the concept, the production and the playback for the show, and the visuals were shown on the LED screen at the performance."
+        ]
+      }
+    ],
+    "SilgamSujevi": [
+      {
+        "title": "A beach on Jeju",
+        "body": [
+          "As a child I picked stones and skipped them across the water with my family on a Jeju beach. I wanted that memory to be something you do with your body rather than watch. The action was cut down to one gesture so that anyone could understand it quickly."
+        ]
+      },
+      {
+        "title": "From an arm swing to a flying stone",
+        "body": [
+          "The player stands in front of a camera with both arms out in a T, then swings one arm to the side. MediaPipe in Python reads the shoulder, elbow and wrist. Judging the ready pose and the throw separately cuts down on accidental throws.",
+          "The result goes to Unity 6 over localhost UDP and moves the character’s arm and the stone. How often the stone skips depends on its speed, angle, spin and the way it meets the water."
+        ]
+      },
+      {
+        "title": "One round",
+        "body": [
+          "Start, play, result and retry follow each other without a break. The result becomes a score on a local top-ten board.",
+          "I handled the concept, character assets and Unity development. Varco 3D was used for the character assets, Suno AI for the background music, and Codex for developing the input, physics and scoring systems."
+        ]
+      }
+    ],
+    "GetTheOceanSummerReady": [
+      {
+        "title": "Is the ocean ready for summer?",
+        "body": [
+          "People spend months getting in shape for summer but rarely ask whether the ocean is ready for them. Marine problems feel large and distant, so they seldom turn into something people do every day."
+        ]
+      },
+      {
+        "title": "From WORK OUT to WALK OUT",
+        "body": [
+          "We turned the summer workout into a walk. The key action is replacing a short car trip with walking, which anyone can repeat without equipment or special knowledge.",
+          "People start from a QR marker on the pavement or the campaign page, choose a beach they want to help and add the distance they walk."
+        ]
+      },
+      {
+        "title": "One kilometre per visitor",
+        "body": [
+          "Each beach has a target distance equal to its previous official annual visitor count: “1 visitor = 1 kilometer for the ocean.” A gauge shows the total distance and number of participants, and at 100% the beach becomes SUMMER READY.",
+          "The figure is a symbolic goal and does not claim that the beach has been scientifically cleaned. Environmental effect was not applied to every step either. An estimate of reduced tyre wear counts only for distance that really replaced a car or taxi."
+        ]
+      },
+      {
+        "title": "Board and film",
+        "body": [
+          "We entered the MAD STARS Young Stars competition with a campaign board and a film showing the distance markers, QR codes, shared goals and progress by beach. I worked on campaign planning, creative strategy and the board."
+        ]
+      }
+    ],
+    "BioAx": [
+      {
+        "title": "A clue in public data",
+        "body": [
+          "Jeju has many bio-related resources, such as citrus, camellia, lava seawater and fermented food. Public data showed that these places draw less attention than popular sights, yet 73% of popular sights already had one nearby.",
+          "They were close but scattered across farming, food and nature activities, so they did not look like one trip. Companies and the province also had no easy way to see whether visits led to purchases."
+        ]
+      },
+      {
+        "title": "Choose a route, walk it, get something back",
+        "body": [
+          "“Bio” can sound unfamiliar, so industry information does not come first. People meet the stories while choosing a route, moving, recording and receiving benefits."
+        ],
+        "points": [
+          {
+            "label": "Route suggestion",
+            "body": "Location, time left and interests give one route that can be finished."
+          },
+          {
+            "label": "Drawing course",
+            "body": "The path traces the shape of a local ingredient such as a citrus fruit, with a short mission at each stop."
+          },
+          {
+            "label": "Step-by-step vouchers",
+            "body": "Product and activity benefits grow with the number of places visited."
+          },
+          {
+            "label": "Operator dashboard",
+            "body": "We proposed a view of route choices, visits, completions and coupon use for companies and operators."
+          }
+        ]
+      },
+      {
+        "title": "Data and the recommendation model",
+        "body": [
+          "We combined Jeju POI data, VisitJeju information and data from the lava-seawater industrial complex, cleaned the places and coordinates, and filled gaps with what we checked on site. A CatBoost Regressor uses traveller personas and place features to predict satisfaction, and the suggested places lead into routes, missions and vouchers."
+        ]
+      },
+      {
+        "title": "At the hackathon",
+        "body": [
+          "We finished a mobile MVP that runs from home and trip conditions to route suggestions, a map tour, drawing courses and vouchers, and won an Excellence Award. I was responsible for UI/UX design, user flow and the presentation."
+        ]
+      }
+    ],
+    "Neuroscape": [
+      {
+        "title": "A teacher’s break",
+        "body": [
+          "Even in a free period, teachers find it hard to get away from paperwork, calls with parents and the noise and eyes of the staff room. We looked less at whether there is a break and more at whether those few minutes can separate the mind from work."
+        ]
+      },
+      {
+        "title": "Ten minutes",
+        "body": [
+          "The session lasts about ten minutes so that it fits a free period or lunch. The visitor puts on the headset, checks in, has a personal baseline measured, meditates from a fixed viewpoint and sees the result. The viewpoint hardly moves; the landscape changes within one space."
+        ]
+      },
+      {
+        "title": "A landscape changed by brainwaves",
+        "body": [
+          "EEG is not shown as a score. It drives the particles, light, colour and movement of objects in the TouchDesigner visuals. Later changes are read against the state measured at the start, so visitors can stay with the landscape instead of interpreting numbers."
+        ]
+      },
+      {
+        "title": "Research and awards",
+        "body": [
+          "We asked more than 20 teachers and more than five people at educational institutions about the problem and possible adoption. 87% agreed that places to recover are lacking, 79% saw a budget or a chance of adoption, and 54.5% were willing to join an early trial. These answers describe awareness and intent, not a measured recovery effect.",
+          "As a team project it won the top prize at the 2026 Immersive Media Competition (National Research Foundation of Korea Chairperson’s Award), the Grand Prix at the MAD STARS Immersive Media Competition 2026 and the BCM Academy Creativity Award. I took part in planning, experience design and interactive content development."
+        ]
+      }
+    ],
+    "BeyondTheCenter": [
+      {
+        "title": "A story that starts from one point",
+        "body": [
+          "AI is no longer only a tool we pick up when needed; it runs through how people think and act and through social systems. The work looks at that relationship from a posthumanist view, where the line between people and technology blurs.",
+          "Everyday actions such as messages, searches and payments become points, the smallest unit of data. The points join into synapses, grow into a city’s networks and the orbits of the universe, and return to a single point."
+        ]
+      },
+      {
+        "title": "Four scenes",
+        "body": [
+          "The film runs for about 1 minute 35 seconds, and its end meets its beginning when it loops."
+        ],
+        "points": [
+          {
+            "label": "LOG",
+            "body": "Points and text that stand for human behaviour appear in a black space."
+          },
+          {
+            "label": "WEAVE",
+            "body": "Separate data connects into synapses and grows into the data network of a city."
+          },
+          {
+            "label": "COSMOS",
+            "body": "The connections widen into constellations and orbits."
+          },
+          {
+            "label": "LOOP",
+            "body": "The expanded network returns to one point."
+          }
+        ]
+      },
+      {
+        "title": "Filling three walls",
+        "body": [
+          "The direction in which the image expands and the way objects travel were set for the three-sided projection space of the 2nd Immersive Exhibition, so that visitors feel they are inside the data.",
+          "The network of points and lines was made in TouchDesigner, with AI-generated images of synapses, cities and space as video sources. Blob tracking and compositing join the scenes. The tools were TouchDesigner and MadMapper. I took part in exhibition planning, story structure and film production."
+        ]
+      }
+    ],
+    "XrStudio": [
+      {
+        "title": "The Divine Comedy as one relationship",
+        "body": [
+          "Dante’s Divine Comedy divides hell by kinds of sin. This work joins three of its circles, lust, violence and betrayal, into the collapse of a single relationship. A feeling that begins as desire passes through violence and betrayal to ruin. Colour, movement and mood carry the story for people who do not know the original."
+        ]
+      },
+      {
+        "title": "Three circles",
+        "body": [
+          "The movement and form of objects, the colour and the speed change step by step so that tension rises towards the end."
+        ],
+        "points": [
+          {
+            "label": "Lust",
+            "body": "Repeated movements of attraction and obsession show the desire within the relationship."
+          },
+          {
+            "label": "Violence",
+            "body": "Movement turns faster and rougher, and the collisions on screen grow."
+          },
+          {
+            "label": "Betrayal",
+            "body": "It closes with the impression of a bond cut off and falling apart."
+          }
+        ]
+      },
+      {
+        "title": "A red eye at both ends",
+        "body": [
+          "The work opens with a red eye and ends with the same one. It watches human choices and suggests that hell is the outcome of those choices. I planned the concept and visual direction and made the real-time graphics in TouchDesigner for the XR Studio Showcase. Suno was used for the music."
+        ]
+      }
+    ],
+    "Invader": [
+      {
+        "title": "A monkey and drones",
+        "body": [
+          "A monkey, not a spaceship, holds off drones by throwing bananas. I made it to join the input, prefabs, collisions and scene changes learned in a Unity programming class into one round of a game. The controls are the up and down keys to move and Space to throw. It was selected as an outstanding department project."
+        ]
+      },
+      {
+        "title": "Three stages in 90 seconds",
+        "body": [
+          "Stage 1 teaches the controls with drones that move in a line. In stage 2 the drones begin to aim at the player. In stage 3 a new drone appears every 1.5 seconds, and lasting until 90 seconds wins the game. Bananas can also clear incoming bullets."
+        ]
+      },
+      {
+        "title": "Screens and UI",
+        "body": [
+          "One line at the start of each stage explains the rule, such as having to hit every drone before moving on. An aiming line appears just before a drone fires, which leaves a moment to dodge. There are pause and settings, and the result screen shows the time survived and the best score.",
+          "Buttons and pop-ups are pixel art based on the soil and grass of the game’s ground, and the titles are built from voxels like the characters. The UI graphics and scripts were made together with AI (Claude). The background is the American Forest asset from the Unity Asset Store."
+        ]
+      },
+      {
+        "title": "How the C# is organised",
+        "body": [
+          "A single drone prefab covers all three stages. A stage value changes how it moves and fires."
+        ],
+        "points": [
+          {
+            "label": "GameMaster.cs",
+            "body": "Checks the time limit and the drones left, moves the stages on and decides success or failure."
+          },
+          {
+            "label": "Monkey.cs, Banana.cs",
+            "body": "Handle movement and throwing. After a hit, the sound finishes before the game-over screen appears."
+          },
+          {
+            "label": "Drone.cs",
+            "body": "Changes speed and firing interval by stage. Drones move together in stage 1 and separately in stage 3."
+          },
+          {
+            "label": "EnemyBullet.cs",
+            "body": "Flies straight towards the player at a constant speed. All hits are judged on one plane, so collisions stay reliable in 3D."
+          }
+        ]
+      }
+    ],
+    "JalTayo": [
+      {
+        "title": "The first bus ride alone",
+        "body": [
+          "As more parents work, more children have to use public transport by themselves. Safety lessons rely on videos and theory, so tapping a card, pressing the bell and getting off are first tried on a real bus. JalTayo VR lets children practise that order with their own bodies beforehand."
+        ]
+      },
+      {
+        "title": "Two buses",
+        "body": [
+          "The child rides blue bus 101 to Pureun Park, crosses the road and changes to green bus 7. The first leg follows a guide, and the second is done alone with a map. Everything runs in the real order: lining up, checking the number, tapping the card, pressing the bell, getting off and crossing on green."
+        ]
+      },
+      {
+        "title": "Practice where mistakes are fine",
+        "body": [
+          "A bus with a similar number arrives first, so the child has to read the number to the end. Stepping over the yellow line or getting off at the wrong stop brings a one-line reason on the spot. Guidance uses text, voice and on-screen cues together.",
+          "The ride ends with a bus licence. Stamps show which of nine actions the child did alone or with help, along with one thing done well and one to practise next. The result is also saved to a file for teachers."
+        ]
+      },
+      {
+        "title": "Keeping motion comfortable",
+        "body": [
+          "There are settings for eye height for seated or shorter children, vignetting and snap turning. Bus meshes were merged and foveated rendering applied so that it runs on a Quest alone with fewer stutters.",
+          "The startup plan based on it won the Excellence Award at the Dalant Startup Competition. The flow was redesigned in November 2026, and in December the street outside school, the buses, the people and the signs were all given a new look. The film and pictures show this version."
+        ]
+      }
+    ],
+    "PiratesStorm": [
+      {
+        "title": "Starting from a template",
+        "body": [
+          "I made this in a Unity programming class on top of Space Shooter Template FREE, a free template from the Asset Store. Ship movement, auto-fire, four weapon levels, timed enemies on curved paths and the repeating background come with the template.",
+          "The template has no ending: the game goes on even when every enemy is gone. I turned the space battle into a pirate voyage and gave it a goal and an end."
+        ]
+      },
+      {
+        "title": "A boss and a treasure chest",
+        "body": [
+          "After 60 seconds against the fleet, a boss appears. It has 60 health and fires while circling a set path. When it falls, a treasure chest drifts down, and touching it wins the game. The ship sinks after three hits and cannot be hurt for two seconds after each one. Sinking an enemy adds to the score and sometimes drops a coin.",
+          "The boss uses the template’s enemy script (Enemy.cs) with a value that marks it as the boss. The chest (TreasureChest.cs) handles repeated contact only once."
+        ]
+      },
+      {
+        "title": "Screens and UI",
+        "body": [
+          "The time left until the boss and the cannon level stay visible during the fight, and the boss’s health appears with the boss. A note beside the treasure chest tells the player to collect it. The start screen has a how-to-play window, and the result screen can restart the game right away.",
+          "The UI graphics and scripts were made together with AI (Claude). Some of the boss, enemy ship and background pictures were made with an image-generation AI."
+        ]
+      },
+      {
+        "title": "The overlapping background",
+        "body": [
+          "During testing the background broke up or overlapped. Logging its coordinates showed that the scale of the parent object was shifting its position, and I fixed it. The finished game was selected as an outstanding department project."
+        ]
+      }
+    ],
+    "TeamPL": [
+      {
+        "title": "The day after a missed meeting",
+        "body": [
+          "Class schedules and part-time jobs make it hard for every member of a student team to attend every meeting. Those who miss one get the minutes, but carry on without knowing why things were decided. TeamPL! was planned to help them catch up on the reasons too."
+        ]
+      },
+      {
+        "title": "Four ways to catch up",
+        "body": [
+          "We wrote a day in the life of a member who missed a meeting and drew the functions from it. The goal was to understand the last meeting and one’s own tasks in about five minutes."
+        ],
+        "points": [
+          {
+            "label": "Discussion summary",
+            "body": "Organised by the order of the discussion and its decisions."
+          },
+          {
+            "label": "Context replay",
+            "body": "Team characters replay the meeting as a conversation."
+          },
+          {
+            "label": "Task cards",
+            "body": "Turn what was decided into things to do."
+          },
+          {
+            "label": "Ask AI",
+            "body": "Someone who was absent can ask questions right away."
+          }
+        ]
+      },
+      {
+        "title": "The competition demo",
+        "body": [
+          "With a live presentation in mind, we focused on a web demo over integrations with other tools. It had six screens: landing page, upload, AI analysis, summary, context replay and task cards. I planned the project and made the presentation. It won an Excellence Award at the 3rd COSS Startup Competition."
+        ]
+      },
+      {
+        "title": "A rebuilt website and demo",
+        "body": [
+          "After the competition the website and demo were rebuilt in one design: a black background with a cobalt gradient and rounded dark-grey cards. Ten website sections and seven demo screens were settled in Figma before they moved to the web.",
+          "The demo follows a member coming back to the team. The three-minute catch-up, upload and analysis, minutes, roles and deadlines, and the next meeting time can all be tried. On mobile, a bottom tab bar carries the same flow."
+        ]
+      }
+    ],
+    "dndn": [
+      {
+        "title": "People new to making videos",
+        "body": [
+          "YouTube Shorts and TikTok have opened more ways for individuals to earn from video. Planning and editing still take time and skill, and for middle-aged people who are not used to production tools, even starting is hard."
+        ]
+      },
+      {
+        "title": "An app in a few steps",
+        "body": [
+          "Pick an idea, make a script, produce a short video and upload it. The steps are divided so that a first-time user reaches the end by following them in order. A flow that is easy to follow came before complex functions.",
+          "Generating a video with AI takes time. I designed separate loading screens and interactions that show progress so that people do not leave. I joined as an outside member and handled UI/UX planning and design in Figma."
+        ]
+      },
+      {
+        "title": "Six weeks of testing",
+        "body": [
+          "Over six weeks the team tested the service through a survey, a community, real production and an offline class. Of 50 middle-aged respondents, 90% said they needed one combined AI tool and 80% were willing to pay. A newly opened YouTube channel passed 10,000 views within five days.",
+          "The offline class filled up within 24 hours, and participants made and published a video within an hour."
+        ]
+      }
+    ],
+    "CITY": [
+      {
+        "title": "After a complaint is filed",
+        "body": [
+          "A civic complaint often ends when the resident sends it. How far it has been reviewed and why a decision was made stay out of sight, so it is hard to keep taking part. CITY keeps the steps after a proposal on screen."
+        ]
+      },
+      {
+        "title": "The resident view and the city view",
+        "body": [
+          "Residents post urban problems, read other opinions, discuss and vote. They can always see whether an idea is submitted, in review or decided. The city sees duplicate reports merged into one theme as a priority signal. Adopting or holding an idea can only be published together with a reason.",
+          "Badges come from taking part, while impact rank rises only when an idea is adopted."
+        ]
+      },
+      {
+        "title": "Interviews with a US team",
+        "body": [
+          "I joined a project led by US university students as a team member in Korea and worked on the service structure, functions and participation flow. We explained the concept to 18 local residents and interviewed each for about three minutes. Eleven were positive, five neutral and two negative.",
+          "Many liked seeing progress openly and being rewarded. Long-term operation, the reward model and privacy remained to be improved. The project received third prize at the final of the NextGen Startup Challenge."
+        ]
+      },
+      {
+        "title": "A rebuilt web prototype",
+        "body": [
+          "After the competition the web prototype was rebuilt from a Figma design. Both the resident and city views can be tried on this page. Because the project began with a US team, it is in English first and can be switched to Korean."
+        ]
+      }
+    ],
+    "Jeonger": [
+      {
+        "title": "The same problem in two countries",
+        "body": [
+          "Talking together at a hackathon, teammates from Korea and the US found the same problem in both societies. More older people live alone, and those who need everyday help do not know the neighbours who could give it. We decided to connect neighbours where public services cannot fill the gap alone."
+        ]
+      },
+      {
+        "title": "Asking out loud",
+        "body": [
+          "An older resident asks for help by voice, and the AI helper Jeongi separates what can be solved on the spot from what needs a person. Requests that need someone go to a nearby neighbour, matched by skill and distance.",
+          "Type is large, and each helper’s identity check and safety training are shown. A calendar gathers the days spent together so that the connection does not end with one errand."
+        ]
+      },
+      {
+        "title": "At the hackathon",
+        "body": [
+          "I planned the service, organised its structure and user flow, and made the presentation in Figma. Within limited time we brought together opinions across languages and cultures, and received the Community Impact Award at ThinkCity 2026."
+        ]
+      },
+      {
+        "title": "A rebuilt web prototype",
+        "body": [
+          "After the hackathon the web prototype was rebuilt from scratch. A lavender background, round characters with faces and purple pill buttons set a friendly mood, and the Figma design was settled first. Both the resident and helper sides can be tried on this page. It is in English first, with Korean available everywhere."
+        ]
+      }
+    ],
+    "toss": [
+      {
+        "title": "Investing for everyone",
+        "body": [
+          "Toss Securities is known for simple screens and easy access. To show “investing for everyone” without making it difficult, the ad follows the process of investing as a phone screen, graphs and icons move one after another."
+        ]
+      },
+      {
+        "title": "Scenes without a break",
+        "body": [
+          "A storyboard set the whole flow first. Camera and object movement carry something from each scene into the next, so the cuts do not feel separate. 2D graphics among the 3D objects balance the picture."
+        ]
+      },
+      {
+        "title": "From modelling to compositing",
+        "body": [
+          "I modelled and textured the phone, financial graphs and icons in Blender and Maya, then combined the renders and graphics in After Effects and adjusted colour and timing. It was chosen as an outstanding work in the 3D Motion Graphics class and presented at the joint presentation."
+        ]
+      }
+    ],
+    "sds": [
+      {
+        "title": "What students face in Switzerland",
+        "body": [
+          "High living costs and cultural differences make it hard for students new to Switzerland to find the practical information they need. With a language barrier, finding someone to ask is not easy either. I researched services for living abroad and online communities to decide on the functions."
+        ]
+      },
+      {
+        "title": "Four menus",
+        "body": [
+          "Four functions sit in one service, so that a student looking for information also connects with others."
+        ],
+        "points": [
+          {
+            "label": "Living information",
+            "body": "Practical information for life in Switzerland."
+          },
+          {
+            "label": "Language exchange",
+            "body": "A programme in which students learn each other’s languages."
+          },
+          {
+            "label": "Community",
+            "body": "A place to share experience and information."
+          },
+          {
+            "label": "Marketplace",
+            "body": "A market for sharing what is useful in daily life there."
+          }
+        ]
+      },
+      {
+        "title": "The web screens",
+        "body": [
+          "After setting the user flow, I made the web UI in Figma as a working service would look. Rules for colour, type and layout tie the four menus together. I handled planning, production and presentation."
+        ]
+      }
+    ],
+    "supporters": [
+      {
+        "title": "Five places we visited",
+        "body": [
+          "As part of Superplay Supporters Season 2, I introduced places gaming fans can actually visit through two card-news posts and three videos."
+        ],
+        "points": [
+          {
+            "label": "Card news, Superplay Uiwang",
+            "body": "The goods shop, gaming gear and play area follow the order of a walk through the store."
+          },
+          {
+            "label": "Card news, T1 Base Camp PC café",
+            "body": "Location, hours, facilities, goods and food come in turn, with red for an esports mood."
+          },
+          {
+            "label": "Video, PUBG Seongsu",
+            "body": "A vlog of visiting and trying the store. I filmed and edited it."
+          },
+          {
+            "label": "Video, Maple Agit",
+            "body": "A one-day part-time job at a newly opened store. I edited it."
+          },
+          {
+            "label": "Video, Superplay Hongdae",
+            "body": "Staff interviews combined with scenes from the store. I edited it."
+          }
+        ]
+      },
+      {
+        "title": "Card news and video",
+        "body": [
+          "People flick through card news quickly on social media, so the information they need comes first. The videos keep the flow of walking around, so that someone who has never been there can sense the mood. They were made with Figma, After Effects and Premiere Pro."
+        ]
+      }
+    ],
+    "learncation": [
+      {
+        "title": "More visitors on Jeju",
+        "body": [
+          "As visitor numbers grow, Jeju also faces marine waste and damage to its ecosystems. We looked for a way to connect travel with protecting the environment and with the local community. The team mapped the relationship between environmental problems and tourism using Needs/Wants, 3C and SWOT."
+        ]
+      },
+      {
+        "title": "Activities within the trip",
+        "body": [
+          "Marine ecology, environmental action, local culture and nature walks are combined in one programme. Visitors take part in caring for the sea and meet the culture and nature of the area along the way."
+        ]
+      },
+      {
+        "title": "The hackathon proposal",
+        "body": [
+          "We proposed it as an experience-based travel model called “Value Jeju, Together Jeju” at the Jeju Value & Learncation Hackathon and received an Encouragement Award. I worked on planning and the presentation."
+        ]
+      }
+    ],
+    "hana": [
+      {
+        "title": "Two blanks",
+        "body": [
+          "This is an entry for the 3rd Hana Card Plate Design Competition. A card can also show a person’s taste, so the name says that Young Premium users fill it with what they like (Fill) and express how they feel through it (Feel). The blanks are left to the person using it."
+        ]
+      },
+      {
+        "title": "Fill it, express it, use it",
+        "body": [
+          "The design moves through three steps, from choosing tastes to expressing feelings and using the finished card. Combinations of graphics and colour give each person a different card."
+        ]
+      },
+      {
+        "title": "Colour and graphics",
+        "body": [
+          "Three colours form the base: #EC91FA, #E9FC88 and #05AA82. The graphic elements were made in Figma, Photoshop and Illustrator, with rules that keep any combination in the same series. I handled concept and design."
+        ]
+      }
+    ],
+    "climate": [
+      {
+        "title": "Haechi changes the card",
+        "body": [
+          "The Climate Card encourages people to use public transport. Instead of explaining its functions, the ad tells a short story in which Haechi, the character of Seoul, turns the existing card into a new design."
+        ]
+      },
+      {
+        "title": "Type and colour",
+        "body": [
+          "The Andong Kkaturi typeface gives a cute, friendly tone, and the colours come from the Climate Card itself. Tones were matched so that the 3D card and character sit naturally with the 2D graphics."
+        ]
+      },
+      {
+        "title": "How it was made",
+        "body": [
+          "After the storyboard, the graphics were made in Illustrator and the card and Haechi in Blender. The scenes were joined in After Effects, where I refined the camera and transitions. I handled concept, production and presentation."
+        ]
+      }
+    ],
+    "naver": [
+      {
+        "title": "Moments for a destination",
+        "body": [
+          "A map seems to be for finding the way, but it is already open while people wonder where to go. The ad takes that moment as its concept: checking ratings, looking at nearby sights and facilities, and choosing a place to travel."
+        ]
+      },
+      {
+        "title": "A map over live footage",
+        "body": [
+          "Following a storyboard, I filmed people using a map in real situations. 2D graphics that resemble the Naver Map screen sit on top and show functions such as ratings, sights and facilities. Framing and movement were matched so that the graphics do not float above the footage."
+        ]
+      },
+      {
+        "title": "Production and presentation",
+        "body": [
+          "It was edited in After Effects and Premiere Pro, and I handled planning, filming, editing and presentation. It was chosen as an outstanding work in the Video Basics class and shown at the joint presentation."
+        ]
+      }
+    ],
+    "dmd": [
+      {
+        "title": "Three days of a doodle wall",
+        "body": [
+          "What are Digital Media Design students like? For three days a doodle wall stood in the design building and asked how they work, where ideas come from, how they collaborate and how they meet deadlines."
+        ]
+      },
+      {
+        "title": "From INTP to the universe",
+        "body": [
+          "Sorted by the four MBTI axes, the answers had much in common with INTP: thinking deeply, looking widely, and using logic together with experiment. Those traits became the universe in the storyboard and sketches."
+        ]
+      },
+      {
+        "title": "A 4096×1344 screen",
+        "body": [
+          "The motion graphics of outer space were made for a wide 4096×1344 frame, aimed at a screening on the X-Space LED wall. I used Illustrator, After Effects and Premiere Pro and handled concept, production and presentation."
+        ]
+      }
+    ]
   };
   const awardNames = {
     '국립중앙과학관 특별전 체험형 미디어 공모 선정': 'National Science Museum · Experiential Media Selection',
@@ -418,8 +1126,8 @@
     p.fullTitle = copy.title;
     p.context = copy.context;
     p.lead = copy.lead;
-    p.caseStudy = copy.caseStudy;
-    if (copy.sections) p.sections = copy.sections;
+    if (!stories[p.id]) throw new Error(`Missing English story: ${p.id}`);
+    p.story = stories[p.id];
     if (p.retrospective) p.retrospective = retrospectives[p.id] || null;
     p.details = [
       { k: 'Project type', v: copy.context },
@@ -431,7 +1139,7 @@
       ...(p.id === 'JalTayo' ? [{ k: 'Status', v: 'Development build in progress · December 2026' }] : []),
       ...(p.id === 'MATMI' ? [{ k: 'Update', v: 'November 2026: 60 dishes and sample-menu demo · December 2026: UI redesign' }] : []),
       ...(p.id === 'PiratesStorm' ? [{ k: 'Base template', v: 'Space Shooter Template FREE (Unity Asset Store)' }] : []),
-      ...(['Invader', 'PiratesStorm'].includes(p.id) ? [{ k: 'Update', v: 'December 2026: UI redesign, made together with AI (Claude)' }] : []),
+      ...(['Invader', 'PiratesStorm'].includes(p.id) ? [{ k: 'Update', v: 'December 2026: UI, made together with AI (Claude)' }] : []),
       ...(p.media.artists?.length ? [{ k: 'Artists', v: p.media.artists.map(a => a.nameEn || a.name).join(' · ') }] : []),
     ];
     p.awards = p.awards.map(a => awardNames[a] || a);

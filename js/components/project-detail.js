@@ -10,28 +10,16 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
   const deckPages = d => (window.PORTFOLIO_DECK_PAGES || {})[deckKey(d)] || null;
   const deckPage = (key, n) => `assets/decks/${key}/${String(n).padStart(2, '0')}.webp`;
   const deckMeta = d => { const info = deckPages(d); return info ? t(`${info[0]}쪽`, `${info[0]} pages`) : ''; };
-  const CASE = [['problem', 'Problem'], ['solution', 'Solution'], ['result', 'Result']];
 
-  // Problem / Solution / Result — with the PDF deck attached beside the text
-  function caseStudyHTML(p) {
-    const cs = p.caseStudy, decks = p.media.decks;
-    if (!cs) return '';
+  // Each project tells its story in its own sections, with the deck attached beside the text.
+  function storyHTML(p) {
+    const decks = p.media.decks;
     const deckName = (d, i) => d.label || (decks.length > 1 ? `PDF ${pad2(i + 1)}` : t('발표 자료', 'Presentation'));
-    const strip = CASE.map(([key, name], i) => `
-      <a class="card cs-card" href="#cs-${key}" data-jump="cs-${key}" data-reveal>
-        <div class="ticks ticks--top" aria-hidden="true"></div>
-        <div class="cs-card-top"><span class="mono">${pad2(i + 1)} ${name}</span><span class="mono dim arrow" aria-hidden="true">↓</span></div>
-        <p>${esc(cs[key].summary)}</p>
-      </a>`).join('');
-    const rows = CASE.map(([key, name], i) => {
-      const s = cs[key];
-      const points = s.points && s.points.length ? `<ol class="cs-points">${s.points.map(pt => `<li><b>${esc(pt.label)}</b><span>${esc(pt.body)}</span></li>`).join('')}</ol>` : '';
-      return `
-        <div class="cs-row" id="cs-${key}" data-reveal>
-          <div class="cs-head"><span class="mono dim">${pad2(i + 1)}</span><h3>${name}</h3><p class="cs-sum">${esc(s.summary)}</p></div>
-          <div class="cs-text">${s.body.map(t => `<p>${esc(t)}</p>`).join('')}${points}</div>
-        </div>`;
-    }).join('');
+    const rows = p.story.map(s => `
+        <div class="cs-row" data-reveal>
+          <h3>${esc(s.title)}</h3>
+          <div class="cs-text">${s.body.map(line => `<p>${esc(line)}</p>`).join('')}${s.points?.length ? `<ul class="cs-points">${s.points.map(pt => `<li><b>${esc(pt.label)}</b><span>${esc(pt.body)}</span></li>`).join('')}</ul>` : ''}</div>
+        </div>`).join('');
     const pdf = decks.length ? `
       <aside class="cs-pdf" id="cs-pdf" aria-label="Attached PDF">
         <div class="sec-label"><span class="mono">Attached PDF</span><span class="mono dim">${pad2(decks.length)}</span></div>
@@ -45,9 +33,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
         </ul>
       </aside>` : '';
     return `
-      <section class="cs" aria-label="Case study">
-        <div class="sec-label"><span class="mono">Overview</span><span class="mono dim">Problem · Solution · Result</span></div>
-        <div class="cs-strip">${strip}</div>
+      <section class="cs" aria-label="${t('작품 이야기', 'About the project')}">
         <div class="cs-body${decks.length ? '' : ' cs-body--solo'}">
           <div class="cs-rows">${rows}</div>
           ${pdf}
@@ -446,12 +432,6 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
         <div class="embeds${m.films.length > 1 ? ' embeds--2' : ''}">${m.films.map((f, i) => embedHTML('film', f, i, m.films.length, f.poster || null)).join('')}</div>
       </section>` : '';
 
-    const decks = m.decks.length ? `
-      <section class="pd-block" aria-label="Deck">
-        <div class="sec-label"><span class="mono">Deck</span><span class="mono dim">${pad2(m.decks.length)}</span></div>
-        <div class="embeds${m.decks.length > 1 ? ' embeds--2' : ''}">${m.decks.map((d, i) => embedHTML('deck', d, i, m.decks.length, null)).join('')}</div>
-      </section>` : '';
-
     const imgs = gallery.length ? `
       <section class="pd-block" aria-label="Images">
         <div class="sec-label"><span class="mono">Images</span><span class="mono dim">${pad2(gallery.length)}</span></div>
@@ -522,7 +502,6 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
         <section class="pd-intro">
           <div>
             <p class="pd-lead" data-reveal>${esc(p.lead)}</p>
-            ${p.lead2 && !p.caseStudy ? `<p class="pd-lead2" data-reveal>${esc(p.lead2)}</p>` : ''}
           </div>
           <dl class="pd-facts" data-reveal>
             ${facts.map(([k, v]) => `<div><dt class="fact-k">${k}</dt><dd>${v}</dd></div>`).join('')}
@@ -550,13 +529,7 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
           </details>
         </section>` : ''}
 
-        ${p.caseStudy ? caseStudyHTML(p) : `<section class="pd-sections" aria-label="Story">
-          ${p.sections.map((s, i) => `
-            <div class="pd-sec" data-reveal>
-              <h3><span class="mono dim">${pad2(i + 1)}</span>${esc(s.label)}</h3>
-              <p>${esc(s.body)}</p>
-            </div>`).join('')}
-        </section>${decks}`}
+        ${storyHTML(p)}
         ${makingHTML(p, gallery.length)}
         ${retro}
         ${artists}

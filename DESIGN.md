@@ -26,7 +26,7 @@ Landing (Hero reel)
 
 Project detail  #/work/<id>
  Cover → 요약 + 상세표(유형·툴·역할·수상·첨부 PDF 바로가기) → Film(클릭 시 로드)
- → Overview: Problem / Solution / Result 요약 카드 3장 → 본문 + 옆에 고정된 첨부 PDF(미리보기·열기·다운로드)
+ → 작품마다 제목과 순서가 다른 이야기(`story`) + 옆에 고정된 첨부 발표 자료
  → Images → Links → Next project ─► (loop)
  ← Index (ESC, 뒤로가기 모두 지원, 이전 스크롤 위치 복원)
 ```

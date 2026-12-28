@@ -1,7 +1,7 @@
 import { createWorkIndex } from './components/work-index.js?v=thumbs-16x9-20261128';
 import { createScrollReveal } from './components/scroll-reveal.js';
 import { createRecognition } from './components/recognition.js?v=camera-20261213';
-import { createProjectDetail } from './components/project-detail.js?v=reel-20261229';
+import { createProjectDetail } from './components/project-detail.js?v=story-20261229';
 
 /* ════════════════════════════════════════════════════════════
    Yebum Ko — Portfolio 2026 · app.js

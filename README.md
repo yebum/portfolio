@@ -39,8 +39,8 @@ Open http://localhost:5178. Use a local server instead of opening the file direc
 
 - **Add or edit a project**: add an object to `projects` in `js/data.js`. Media goes in `media.films` (YouTube or Drive ID), `media.decks` (Drive PDF ID), `media.images` (WebP filename without the extension) and `media.links`.
 - **Project order and visibility**: all projects in `js/data.js` appear in Work; the grid sorts by newest year first, preserving array order within each year.
-- **Problem / Solution / Result and metrics**: edit `caseStudy` and `metrics` in `js/data.js`. The `_work/` data builder is a legacy helper and does not include every later addition, including MATMI and Recognition updates. Running it over the current `js/data.js` would discard those additions.
-- **Attached PDFs**: Drive file IDs in `media.decks` appear automatically in the panel next to the Overview. The Drive file must be shared as "Anyone with the link" for preview and download to work.
+- **Story and metrics**: each project has its own `story` sections (`title`, `body`, optional `points`) in `js/data.js`; choose headings and order that suit the project. English sections are in `stories` in `js/i18n-en.js`. `metrics` is also in `js/data.js`. The `_work/` data builder is a legacy helper and does not include every later addition, including MATMI and Recognition updates. Running it over the current `js/data.js` would discard those additions.
+- **Attached PDFs**: Drive file IDs in `media.decks` appear automatically in the panel next to the story. The Drive file must be shared as "Anyone with the link" for preview and download to work.
 - **New images**: put the originals in `_source/img/` and run `python _work/opt.py` (it creates WebP files and fixes EXIF rotation).
 - **Image dimensions**: after generating WebP files, run `python _work/generate-image-sizes.py` so cards reserve the correct space before images load.
 - **Decks**: presentation decks are shown as page images, not PDFs, so there is no file to download. After adding a deck to `js/data.js`, run `python _work/render-decks.py` (Drive decks are fetched by id; a local PDF can be deleted once its pages exist).
