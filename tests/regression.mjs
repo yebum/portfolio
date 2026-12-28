@@ -50,7 +50,7 @@ try {
   assert.equal(await page.locator('#nav').evaluate(el => getComputedStyle(el).opacity), '1', 'header stays visible after initialization');
   assert.ok(await page.locator('#orbit .orbit-stick').evaluate(el => { const r = el.getBoundingClientRect(); return r.top < 120 && Math.abs(r.bottom - innerHeight) <= 2; }), 'timeline orbit is the first screen');
   assert.ok(await page.locator('#orbit canvas').evaluate(c => c.width > 0 && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0)), 'orbit draws the timeline');
-  assert.equal(await page.locator('#nav-links a').count(), 4, 'header keeps four links');
+  assert.equal(await page.locator('#nav-links a').count(), 2, 'header keeps two links');
   await page.locator('#showreel').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
   await page.waitForTimeout(200);
   assert.ok(await page.locator('.showreel-stage').evaluate(el => el.getBoundingClientRect().top < innerHeight / 3), 'scrolling on reaches the reel');
@@ -85,33 +85,14 @@ try {
     if (process.env.UI_SCREENSHOT_DIR) await page.screenshot({path:resolve(process.env.UI_SCREENSHOT_DIR,`reel-fit-${viewport.width}.png`)});
   }
   await page.setViewportSize({width:1440,height:1000});
-  for (const width of [1440, 768, 375]) {
-    await page.setViewportSize({width, height:900});
-    await page.goto(base + '/process/');
-    await page.waitForFunction(() => !document.querySelector('#process').hidden);
-    assert.equal(await page.locator('.process-steps li').count(), 6, 'process has six workflow steps');
-    assert.equal(await page.locator('.process-project').count(), 4, 'process documents four real projects');
-    assert.equal(await page.locator('.process-log li').count(), 5, 'MATMI logs draft, decision and hand-tuned fix');
-    assert.equal(await page.locator('.process-skills li').count(), 4, 'process names four core skills');
-    assert.equal(await page.locator('.process-rules li').count(), 6, 'process lists the correction checklist');
-    assert.equal(await page.locator('.process-role-grid > div').count(), 9, 'each case separates definition, AI assistance, and implementation');
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'process has no horizontal overflow');
-    await page.locator('#process-SilgamSujevi .process-project-end a').click();
-    await page.waitForFunction(() => !document.querySelector('#detail').hidden);
-    assert.equal(await page.locator('.project-process-link').count(), 1, 'SilgamSujevi links back to process');
-    await page.locator('.project-process-link').click();
-    await page.waitForFunction(() => !document.querySelector('#process').hidden);
-    assert.equal(await page.evaluate(() => location.hash), '#/process/SilgamSujevi', 'project link returns to its own process case');
-    assert.equal(await page.locator('[data-nav="process"]').first().evaluate(el => el.classList.contains('is-active')), true, 'process navigation is active');
+  // The About text and the Process page were removed: old addresses land on a section that exists.
+  for (const [from, to] of [['/process/', '#/index'], ['/#/process/MATMI', '#/index'], ['/#/about', '#/recognition'], ['/letter/', '#/']]) {
+    await page.goto('about:blank');
+    await page.goto(base + from);
+    await page.waitForFunction(hash => location.pathname === '/' && (location.hash || '#/') === hash, to);
+    assert.equal(await page.locator('#home').isVisible(), true, `${from} opens the home page`);
   }
-  for (const id of ['BeyondTheCenter', 'TeamPL', 'MATMI']) {
-    await page.goto(base + `/#/work/${id}`);
-    await page.waitForFunction(() => !document.querySelector('#detail').hidden);
-    assert.equal(await page.locator('.project-process-link').getAttribute('href'), `#/process/${id}`);
-    await page.locator('.project-process-link').click();
-    await page.waitForFunction(() => !document.querySelector('#process').hidden);
-    assert.equal(await page.evaluate(() => location.hash), `#/process/${id}`);
-  }
+  assert.equal(await page.locator('#about, #process, .project-process-link').count(), 0, 'About and Process are gone');
   await page.setViewportSize({width:1440,height:1000});
   for (const language of ['', '?lang=en']) {
     await page.goto(base + '/' + language);
@@ -130,7 +111,7 @@ try {
     }
     await page.locator('[data-slide="2"]').hover();
     await page.waitForFunction(() => document.querySelector('#showreel-count').textContent === '03 / 05');
-    assert.equal(await page.locator('#showreel-count').textContent(), '03 / 05', 'hover selects a project without autoplay');
+    assert.equal(await page.locator('#showreel-count').textContent(), '03 / 05', 'hover selects a project');
     if (!language) {
       const prize = page.locator('#awards .award-prize').first();
       const prizeStyle = await prize.evaluate(el => ({ color: getComputedStyle(el).color, background: getComputedStyle(el).backgroundColor }));
@@ -302,7 +283,7 @@ try {
         await page.locator('.pd-gallery .pd-gallery-open').first().click();
         await page.waitForFunction(() => document.querySelector('#gallery-viewer').open && document.querySelector('#gallery-viewer-image').naturalWidth > 0);
         assert.equal(await page.locator('#gallery-viewer-count').textContent(), '01 / 15', 'gallery viewer also steps through the making figures');
-        assert.equal(await page.locator('#making-dev .making-code code').count(), 1, 'making section shows a real code excerpt');
+        assert.equal(await page.locator('.making-code').count(), 0, 'making section has no code excerpt');
         assert.equal(await page.locator('#making .making-step').count(), 3, 'making section has planning, design and development steps');
         if (process.env.GALLERY_SCREENSHOT_DIR && !language) {
           await page.screenshot({ path: resolve(process.env.GALLERY_SCREENSHOT_DIR, 'project-gallery-viewer.png') });
@@ -311,7 +292,7 @@ try {
         assert.equal(await page.locator('#gallery-viewer-count').textContent(), '02 / 15');
         await page.keyboard.press('ArrowLeft');
         assert.equal(await page.locator('#gallery-viewer-count').textContent(), '01 / 15', 'gallery viewer also steps through the making figures');
-        assert.equal(await page.locator('#making-dev .making-code code').count(), 1, 'making section shows a real code excerpt');
+        assert.equal(await page.locator('.making-code').count(), 0, 'making section has no code excerpt');
         assert.equal(await page.locator('#making .making-step').count(), 3, 'making section has planning, design and development steps');
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('#gallery-viewer').evaluate(el => el.open), false);
@@ -401,9 +382,13 @@ try {
     await page.locator('#index-list > li').first().evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
     await page.screenshot({ path: resolve(process.env.GALLERY_SCREENSHOT_DIR, 'gallery-mobile.png') });
   }
+  await page.locator('#showreel').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await page.waitForFunction(() => document.querySelector('#showreel-count').textContent === '02 / 05', null, { timeout: 9000 });
+  await page.locator('#guestbook').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await page.waitForFunction(() => document.querySelector('.showreel').classList.contains('is-waiting'));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.waitForTimeout(100);
-  assert.equal(await page.locator('.showreel-timeline button.is-active').evaluate(el => getComputedStyle(el, '::before').animationName), 'none', 'reel navigation is not an autoplay timer');
+  assert.equal(await page.locator('.showreel-timeline button.is-active').evaluate(el => getComputedStyle(el, '::before').animationName), 'none', 'reduced motion turns the reel timer off');
   await page.locator('[data-slide="1"]').dispatchEvent('click');
   await page.waitForFunction(() => document.querySelector('#showreel-count').textContent === '02 / 05');
   assert.equal(await page.locator('.showreel-slide.is-active img').first().evaluate(el => getComputedStyle(el).filter), 'none', 'touch navigation keeps the artwork in colour');

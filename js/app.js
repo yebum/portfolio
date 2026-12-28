@@ -1,7 +1,7 @@
 import { createWorkIndex } from './components/work-index.js?v=thumbs-16x9-20261128';
 import { createScrollReveal } from './components/scroll-reveal.js';
 import { createRecognition } from './components/recognition.js?v=camera-20261213';
-import { createProjectDetail } from './components/project-detail.js?v=no-download-20261204';
+import { createProjectDetail } from './components/project-detail.js?v=reel-20261229';
 
 /* ════════════════════════════════════════════════════════════
    Yebum Ko — Portfolio 2026 · app.js
@@ -51,7 +51,6 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
 
   const home = $('#home');
   const detail = $('#detail');
-  const processPage = $('#process');
 
   /* ── reveal on scroll ─────────────────────────────── */
   // The home page already started the orbit from its inline copy; other entries (and English) start it here.
@@ -85,7 +84,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
   releaseClips = projectDetail.releaseClips;
 
   /* ════════════════════════ ROUTER ════════════════════════ */
-  const SECTIONS = ['top', 'reel', 'index', 'about', 'recognition', 'guestbook', 'contact'];
+  const SECTIONS = ['top', 'reel', 'index', 'recognition', 'guestbook', 'contact'];
   let current = null;          // 'home' | 'detail'
   let homeScroll = 0;          // scroll offset to restore when coming back
   let cameFromHome = false;
@@ -111,34 +110,18 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
     if (!parts.length && !location.hash) {
       const match = location.pathname.match(/^\/work\/([^/]+)\/?$/);
       if (match) parts.push('work', match[1]);
-      if (/^\/process\/?$/.test(location.pathname)) parts.push('process');
     }
     $('#nav').classList.remove('is-open');
     $('#nav-menu').setAttribute('aria-expanded', 'false');
 
-    if (parts[0] === 'letter') { location.replace(`/${location.search}#/about`); return; }
-    if (parts[0] === 'process') {
-      const caseIds = ['MATMI', 'SilgamSujevi', 'BeyondTheCenter', 'TeamPL'];
-      $('.skip').href = '#/process';
-      if (current === 'home') { homeScroll = scrollY; cameFromHome = true; }
-      if (current === 'detail') { detail.hidden = true; clearDetail(); }
-      home.hidden = true;
-      processPage.hidden = false;
-      enter(processPage);
-      current = 'process';
-      sectionClick = false;
-      document.title = 'Process — Yebum Ko';
-      setActiveNav('process');
-      scrollTo({ top: 0, behavior: 'auto' });
-      if (caseIds.includes(parts[1])) cancelRouteLayout = afterLayout(() => scrollToSection(`process-${parts[1]}`, false));
-      return;
-    }
-    if (current === 'process') processPage.hidden = true;
+    // The About text and the Process page are gone; their old links land on the nearest section.
+    const moved = { letter: '#/', about: '#/recognition', process: '#/index' }[parts[0]];
+    if (moved) { location.replace(`/${location.search}${moved}`); return; }
 
     if (parts[0] === 'work' && parts[1]) {
       $('.skip').href = `#/work/${parts[1]}`;
       if (current === 'home') { homeScroll = scrollY; cameFromHome = true; }
-      else if (current !== 'detail' && current !== 'process') cameFromHome = false;
+      else if (current !== 'detail') cameFromHome = false;
       let id;
       try { id = decodeURIComponent(parts[1]); } catch (_) { location.replace(`/${location.search}#/index`); return; }
       // Former per-artist pages now live as tabs inside one project (e.g. XMF2026-LUCY → XMF2026/LUCY).
@@ -158,10 +141,10 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
 
     const section = SECTIONS.includes(parts[0]) ? parts[0] : 'top';
     $('.skip').href = '#/index';
-    const wasDetail = current === 'detail' || current === 'process';
+    const wasDetail = current === 'detail';
     document.title = 'Yebum Ko — Art × Technology';
     if (wasDetail) {
-      detail.hidden = true; clearDetail(); processPage.hidden = true;
+      detail.hidden = true; clearDetail();
       home.hidden = false;
       enter(home);
     }
@@ -198,7 +181,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
   addEventListener('hashchange', () => { route(); showRouted(); });
   $('.skip').addEventListener('click', e => {
     e.preventDefault();
-    const target = current === 'process' ? $('#process-title') : current === 'detail' ? $('#pd-title') : $('#index-h');
+    const target = current === 'detail' ? $('#pd-title') : $('#index-h');
     target?.setAttribute('tabindex', '-1');
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
@@ -224,7 +207,7 @@ import { createProjectDetail } from './components/project-detail.js?v=no-downloa
       setActiveNav(id);
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['index', 'about', 'recognition', 'guestbook', 'contact'].forEach(id => navIO.observe(document.getElementById(id)));
+  ['index', 'recognition', 'guestbook', 'contact'].forEach(id => navIO.observe(document.getElementById(id)));
   new IntersectionObserver(([e]) => { if (e.isIntersecting && current === 'home') setActiveNav(''); }, { rootMargin: '-45% 0px -50% 0px' }).observe($('#reel'));
 
   /* ── modal (reel) ─────────────────────────────────── */

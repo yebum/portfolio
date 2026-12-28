@@ -11,7 +11,6 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
   const deckPage = (key, n) => `assets/decks/${key}/${String(n).padStart(2, '0')}.webp`;
   const deckMeta = d => { const info = deckPages(d); return info ? t(`${info[0]}쪽`, `${info[0]} pages`) : ''; };
   const CASE = [['problem', 'Problem'], ['solution', 'Solution'], ['result', 'Result']];
-  const processCases = { MATMI: 'AI 시안과 보정 기록', SilgamSujevi: 'AI 활용과 게임 제작 과정', BeyondTheCenter: 'AI 영상 소스와 공간 구현 과정', TeamPL: 'AI 기획과 웹 데모 제작 과정' };
 
   // Problem / Solution / Result — with the PDF deck attached beside the text
   function caseStudyHTML(p) {
@@ -523,7 +522,6 @@ export function createProjectDetail({ D, t, $, $$, esc, pad2, src, imageDimensio
         <section class="pd-intro">
           <div>
             <p class="pd-lead" data-reveal>${esc(p.lead)}</p>
-            ${processCases[p.id] ? `<a class="project-process-link" href="#/process/${p.id}">${processCases[p.id]} 살펴보기 ↗</a>` : ''}
             ${p.lead2 && !p.caseStudy ? `<p class="pd-lead2" data-reveal>${esc(p.lead2)}</p>` : ''}
           </div>
           <dl class="pd-facts" data-reveal>

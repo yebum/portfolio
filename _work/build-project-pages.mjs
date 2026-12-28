@@ -15,7 +15,7 @@ const imageSizes = context.window.PORTFOLIO_IMAGE_SIZES;
 /* ── first paint: what the first screen needs travels inside index.html ──────────────
    index.html holds <!-- inline:NAME source --> … <!-- /inline:NAME --> blocks. They are refilled
    here from the real files, so edit css/style.css, js/boot.js or js/components/orbit-intro.js
-   and run this script; never edit the blocks themselves. Project and process pages link the
+   and run this script; never edit the blocks themselves. Project pages link the
    stylesheet instead, and only keep the boot block. */
 const readText = async path => (await readFile(resolve(root, path), 'utf8')).replace(/\r\n/g, '\n');
 const { projects: P, awards, experience } = context.window.PORTFOLIO;
@@ -107,7 +107,7 @@ for (const project of projects) {
       </div>
       <figure class="pd-hero-media"><img src="/assets/img/${encodeURIComponent(project.cover)}.webp" alt="${escape(project.fullTitle)}"${heroAttributes} fetchpriority="high" decoding="async"></figure>
     </div></section>
-    <div class="static-project-copy"><p class="pd-lead">${escape(project.lead)}</p>${['MATMI', 'SilgamSujevi', 'BeyondTheCenter', 'TeamPL'].includes(project.id) ? `<p><a href="/#/process/${project.id}">AI 활용과 제작 과정 살펴보기 ↗</a></p>` : ''}${staticStory}${staticRetro}${staticArtists}</div>
+    <div class="static-project-copy"><p class="pd-lead">${escape(project.lead)}</p>${staticStory}${staticRetro}${staticArtists}</div>
   </article>`;
   let html = template
     // The home reel is hidden on direct project URLs; do not fetch its hero image.
@@ -153,21 +153,20 @@ for (const [from, to] of Object.entries(context.window.PORTFOLIO.redirects || {}
 </html>
 `);
 }
-const processUrl = `${origin}/process/`;
-let processHtml = template
-  .replace(/(<img )src="assets\/img\/Neuroscape-Reel.webp" srcset=/, '$1data-src="assets/img/Neuroscape-Reel.webp" data-srcset=')
-  .replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  <base href="/">')
-  .replace('<main id="home" class="view">', '<main id="home" class="view" hidden>')
-  .replace('<main id="process" class="process-page view" hidden', '<main id="process" class="process-page view"')
-  .replace(/<title>[^<]*<\/title>/, '<title>Process — Yebum Ko</title>')
-  .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${processUrl}">`);
-processHtml = setMeta(processHtml, 'name', 'description', '고예범의 AI 활용 제작 과정: 지식 역량, AI 초안을 고르고 손으로 보정하는 기준, MATMI 보정 기록과 세 작품의 제작 범위.');
-processHtml = setMeta(processHtml, 'property', 'og:url', processUrl);
-processHtml = setMeta(processHtml, 'property', 'og:title', 'Process — Yebum Ko');
-processHtml = setMeta(processHtml, 'property', 'og:description', 'AI로 빠르게 만들고 손으로 끝까지 다듬는 제작 과정과 실제 보정 기록.');
+// The Process page was removed; its old address goes to the project list.
 await mkdir(resolve(root, 'process'), { recursive: true });
-await writeFile(resolve(root, 'process/index.html'), processHtml.trimEnd() + '\n');
-urls.push(processUrl);
+await writeFile(resolve(root, 'process/index.html'), `<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Yebum Ko</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="${origin}/">
+  <meta http-equiv="refresh" content="0; url=/#/index">
+</head>
+<body><a href="/#/index">Yebum Ko</a></body>
+</html>
+`);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`;
 await writeFile(resolve(root, 'sitemap.xml'), sitemap);
 console.log(`Built ${projects.length} project pages and sitemap.xml`);

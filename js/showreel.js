@@ -1,4 +1,4 @@
-/* Manual project selection for the opening work gallery. */
+/* The opening work gallery: moves on by itself, and visitors can pick a project at any time. */
 (() => {
   'use strict';
   const reel = document.querySelector('.showreel');
@@ -59,6 +59,19 @@
     });
   });
 
+  // The bar over the active name is the timer: when it is full, the next project comes in.
+  // It waits while the reel is off screen, while a name is being pointed at and during keyboard use.
+  const waits = { offscreen: true, pointing: false, focused: false };
+  const wait = (why, on) => { waits[why] = on; reel.classList.toggle('is-waiting', Object.values(waits).some(Boolean)); };
+  const timeline = reel.querySelector('.showreel-timeline');
+  timeline.addEventListener('animationend', event => { if (event.animationName === 'reel-progress') show(index + 1); });
+  timeline.addEventListener('pointerenter', () => { if (fine.matches) wait('pointing', true); });
+  timeline.addEventListener('pointerleave', () => wait('pointing', false));
+  reel.addEventListener('focusin', event => wait('focused', event.target.matches(':focus-visible')));
+  reel.addEventListener('focusout', () => wait('focused', false));
+  wait('offscreen', true);
+  reel.classList.add('is-auto');
+
   slides.forEach(slide => slide.addEventListener('keydown', event => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
     event.preventDefault();
@@ -69,6 +82,7 @@
     new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) load(index);
     }, { threshold: .2 }).observe(reel);
+    new IntersectionObserver(([entry]) => wait('offscreen', entry.intersectionRatio < .6), { threshold: [0, .6] }).observe(reel);
   }
   if (!reel.closest('[hidden]')) show(0);   // project pages start with the home hidden: fetch nothing until it is shown
   addEventListener('scroll', () => { warm = true; load((index + 1) % slides.length); }, { once: true, passive: true });
