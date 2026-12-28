@@ -84,10 +84,8 @@ for (const project of projects) {
     dateCreated: project.year,
     creator: { '@type': 'Person', name: '고예범', url: origin + '/' },
   }).replace(/</g, '\\u003c');
-  const staticStory = project.caseStudy
-    ? ['problem', 'solution', 'result'].map(key => project.caseStudy[key]).filter(Boolean)
-      .map(item => `<section><h2>${escape(item.summary)}</h2>${(item.body || []).map(line => `<p>${escape(line)}</p>`).join('')}</section>`).join('')
-    : (project.sections || []).map(item => `<section><h2>${escape(item.label)}</h2><p>${escape(item.body)}</p></section>`).join('');
+  const staticStory = project.story
+    .map(item => `<section><h2>${escape(item.title)}</h2>${item.body.map(line => `<p>${escape(line)}</p>`).join('')}${(item.points || []).map(point => `<p>${escape(point.label)}: ${escape(point.body)}</p>`).join('')}</section>`).join('');
   const staticRetro = project.retrospective?.items?.length
     ? `<section><h2>${escape(project.retrospective.title)}</h2>${project.retrospective.items.map(item => `<h3>${escape(item.label)}</h3><p>${escape(item.body)}</p>`).join('')}</section>`
     : '';

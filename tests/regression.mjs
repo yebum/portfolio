@@ -55,13 +55,13 @@ try {
   await page.waitForTimeout(200);
   assert.ok(await page.locator('.showreel-stage').evaluate(el => el.getBoundingClientRect().top < innerHeight / 3), 'scrolling on reaches the reel');
   assert.equal(await page.locator('.showreel-veil, .showreel-slogan, .showreel-hint').count(), 0, 'cover has no reveal overlay or decorative instructions');
-  assert.equal(await page.locator('.showreel-slide.is-active img').first().evaluate(el => getComputedStyle(el).filter), 'none', 'first artwork starts in colour');
+  assert.equal(await page.locator('#showreel .showreel-slide.is-active img').first().evaluate(el => getComputedStyle(el).filter), 'none', 'first artwork starts in colour');
   const stageBox = await page.locator('.showreel-stage').boundingBox();
   await page.mouse.move(stageBox.x + stageBox.width * .75, stageBox.y + stageBox.height * .3);
   assert.equal(await page.locator('#showreel-count').textContent(), '01 / 05', 'moving over the image does not change projects');
   await page.locator('[data-slide="1"]').hover();
   await page.waitForFunction(() => document.querySelector('#showreel-count').textContent === '02 / 05');
-  assert.equal(await page.locator('.showreel-slide.is-active img').first().evaluate(el => getComputedStyle(el).filter), 'none', 'selected artwork also stays in colour');
+  assert.equal(await page.locator('#showreel .showreel-slide.is-active img').first().evaluate(el => getComputedStyle(el).filter), 'none', 'selected artwork also stays in colour');
   await page.mouse.move(stageBox.x + stageBox.width * .5, stageBox.y - 40);
   await page.waitForTimeout(700);
   for (const viewport of [{width:1440,height:1000},{width:768,height:1024},{width:375,height:812}]) {
@@ -72,7 +72,7 @@ try {
       const stage = document.querySelector('.showreel-stage').getBoundingClientRect();
       const nav = document.querySelector('#nav').getBoundingClientRect();
       return {top:stage.top,bottom:stage.bottom,navBottom:nav.bottom,height:innerHeight,
-        images:[...document.querySelectorAll('.showreel-slide img')].map(img => {
+        images:[...document.querySelectorAll('#showreel .showreel-slide img')].map(img => {
           const box=img.getBoundingClientRect(), style=getComputedStyle(img);
           return {fit:style.objectFit,animation:style.animationName,left:box.left,right:box.right,top:box.top,bottom:box.bottom};
         }),left:stage.left,right:stage.right};
@@ -80,7 +80,7 @@ try {
     assert.ok(media.top >= media.navBottom - 1 && media.bottom <= media.height + 2, 'entire reel fits below header');
     assert.equal(await page.locator('.intro-after').count(), 0, 'nothing sits between the reel and the projects');
     assert.ok(media.left >= 0 && media.right <= viewport.width, 'reel stays within viewport width');
-    assert.equal(await page.locator('.showreel-slide--lab img').first().evaluate(el => getComputedStyle(el).objectFit), 'cover', 'reel keeps edge-to-edge artwork');
+    assert.equal(await page.locator('#showreel .showreel-slide--lab img').first().evaluate(el => getComputedStyle(el).objectFit), 'cover', 'reel keeps edge-to-edge artwork');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'landing and reel have no horizontal overflow');
     if (process.env.UI_SCREENSHOT_DIR) await page.screenshot({path:resolve(process.env.UI_SCREENSHOT_DIR,`reel-fit-${viewport.width}.png`)});
   }
@@ -96,7 +96,7 @@ try {
   await page.setViewportSize({width:1440,height:1000});
   for (const language of ['', '?lang=en']) {
     await page.goto(base + '/' + language);
-    await page.waitForFunction(() => document.querySelector('#index-list').children.length > 0 && document.querySelector('.showreel-slide.is-active img').complete);
+    await page.waitForFunction(() => document.querySelector('#index-list').children.length > 0 && document.querySelector('#showreel .showreel-slide.is-active img').complete);
     assert.equal(await page.locator('#index-list [data-reveal]').last().evaluate(el => el.classList.contains('in')), false, 'offscreen cards wait for scrolling');
     assert.equal(await page.locator('.ascii-background, .ascii-toggle').count(), 0, 'ASCII logo background is removed');
     if (process.env.UI_SCREENSHOT_DIR) await page.screenshot({ path: resolve(process.env.UI_SCREENSHOT_DIR, language ? 'reel-en.png' : 'reel-ko.png') });
@@ -140,14 +140,14 @@ try {
     assert.deepEqual(await page.evaluate(() => window.PORTFOLIO.projects.flatMap(project => [project.cover, ...project.media.images.map(image => image.src)]).filter(name => !window.PORTFOLIO_IMAGE_SIZES[name])), [], 'all project images have intrinsic dimensions');
     await page.waitForTimeout(300);
     await page.locator('#showreel').evaluate(el => el.scrollIntoView({block:'start',behavior:'instant'}));
-    await page.waitForFunction(() => document.querySelectorAll('.showreel-slide img[src]').length >= 2);
-    assert.ok(await page.locator('.showreel-slide img[src]').count() >= 2, 'reel prepares the selected image and nearby images');
-    assert.deepEqual(await page.locator('.showreel-slide').evaluateAll(slides => slides.map(slide => slide.getAttribute('href').split('/').pop())),
+    await page.waitForFunction(() => document.querySelectorAll('#showreel .showreel-slide img[src]').length >= 2);
+    assert.ok(await page.locator('#showreel .showreel-slide img[src]').count() >= 2, 'reel prepares the selected image and nearby images');
+    assert.deepEqual(await page.locator('#showreel .showreel-slide').evaluateAll(slides => slides.map(slide => slide.getAttribute('href').split('/').pop())),
       ['Neuroscape', 'FEELD', 'YOUNHA', 'MATMI', 'GetTheOceanSummerReady'],
       'featured reel covers recent, documented work across disciplines without repeating XMF artists');
     await page.locator('[data-slide="3"]').click();
     await page.waitForFunction(() => document.querySelector('#showreel-count').textContent.startsWith('04'));
-    assert.equal(await page.locator('.showreel-slide--app img').evaluateAll(images => images.filter(img => img.complete && img.naturalWidth > 0).length), 3, 'MATMI reel shows all three app screens');
+    assert.equal(await page.locator('#showreel .showreel-slide--app img').evaluateAll(images => images.filter(img => img.complete && img.naturalWidth > 0).length), 3, 'MATMI reel shows all three app screens');
     if (process.env.UI_SCREENSHOT_DIR && !language) {
       await page.locator('#showreel').evaluate(el => el.scrollIntoView({block:'start',behavior:'instant'}));
       await page.waitForTimeout(900);
@@ -161,7 +161,7 @@ try {
     }
     await page.locator('[data-slide="4"]').click();
     await page.waitForFunction(() => document.querySelector('#showreel-count').textContent.startsWith('05'));
-    assert.equal(await page.locator('.showreel-slide.is-active img').evaluate(img => img.naturalWidth > 0), true);
+    assert.equal(await page.locator('#showreel .showreel-slide.is-active img').evaluate(img => img.naturalWidth > 0), true);
     await page.locator('#index').evaluate(el => el.scrollIntoView({ behavior: 'instant', block: 'start' }));
     await page.waitForFunction(() => [...document.querySelectorAll('#index-list [data-reveal]')].slice(0, 3).every(el => el.classList.contains('in')));
     await page.waitForTimeout(950);
@@ -237,6 +237,7 @@ try {
       await page.waitForFunction(() => !document.querySelector('#detail').hidden);
       await page.waitForFunction(() => document.querySelector('.pd-hero img')?.complete && document.querySelector('.pd-hero img')?.naturalWidth > 0);
       assert.ok(await page.locator('.pd-hero img').evaluate(img => img.complete && img.naturalWidth > 0), projectId + ' detail cover loads');
+      assert.doesNotMatch((await page.locator('.cs-row h3').allTextContents()).join('\n'), /^(Problem|Solution|Result)$/m, projectId + ' has its own story headings');
       assert.equal(await page.locator('.pd-next .next-card').count(), 2, 'previous and next links are both visible');
       assert.equal(await page.locator('.pd-next .next-card img').count(), 0, 'project navigation is visually distinct from image gallery');
       if (projectId === 'FlatDepth') {
@@ -247,10 +248,9 @@ try {
         assert.match(await page.locator('#detail').textContent(), language ? /before physical installation/ : /현장 설치 전/, 'installation is not presented as complete');
       }
       if (projectId === 'Seungmu') {
-        assert.equal(await page.locator('.cs').count(), 0, 'Seungmu uses artwork story instead of case study');
-        assert.equal(await page.locator('.pd-sections .pd-sec').count(), 2, 'Seungmu has performance and visual sequence sections');
-        assert.match(await page.locator('.pd-sections').textContent(), language ? /Yongjusa Temple/ : /용주사/);
-        assert.match(await page.locator('.pd-sections').textContent(), language ? /two dancers/ : /두 무용수/);
+        assert.equal(await page.locator('.cs-row').count(), 2, 'Seungmu has performance and visual sequence sections');
+        assert.match(await page.locator('.cs').textContent(), language ? /Yongjusa Temple/ : /용주사/);
+        assert.match(await page.locator('.cs').textContent(), language ? /two dancers/ : /두 무용수/);
       }
       if (projectId === 'TimeOfExtinction') {
         assert.doesNotMatch(await page.locator('#detail').textContent(), /\bMCP\b/i, 'Jambinai page does not mention MCP');
@@ -258,9 +258,8 @@ try {
         assert.equal(await page.locator('.pd-gallery img[src*="TouchDesigner"]').count(), 0, 'old tool screenshot is removed');
       }
       if (projectId === 'AllAllowed') {
-        assert.equal(await page.locator('.cs').count(), 0, 'media artwork has no problem/solution/result case study');
-        assert.equal(await page.locator('.pd-sections .pd-sec').count(), 3, 'media artwork uses three narrative sections');
-        assert.match(await page.locator('.pd-sections .pd-sec h3').first().textContent(), language ? /About the work/ : /작품 소개/);
+        assert.equal(await page.locator('.cs-row').count(), 3, 'media artwork uses three narrative sections');
+        assert.match(await page.locator('.cs-row h3').first().textContent(), language ? /About the work/ : /작품 소개/);
         assert.equal(await page.locator('.embed video[controls]').count(), 3, 'local videos are visible without opening a preview');
         assert.equal(await page.locator('a[href*="APZy_vtx5nM"]').count(), 0, 'old YouTube video is removed');
         if (!language) {
@@ -391,7 +390,7 @@ try {
   assert.equal(await page.locator('.showreel-timeline button.is-active').evaluate(el => getComputedStyle(el, '::before').animationName), 'none', 'reduced motion turns the reel timer off');
   await page.locator('[data-slide="1"]').dispatchEvent('click');
   await page.waitForFunction(() => document.querySelector('#showreel-count').textContent === '02 / 05');
-  assert.equal(await page.locator('.showreel-slide.is-active img').first().evaluate(el => getComputedStyle(el).filter), 'none', 'touch navigation keeps the artwork in colour');
+  assert.equal(await page.locator('#showreel .showreel-slide.is-active img').first().evaluate(el => getComputedStyle(el).filter), 'none', 'touch navigation keeps the artwork in colour');
   await page.locator('[data-filter]').nth(1).evaluate(button => button.click());
   assert.equal(await page.locator('#index-list').evaluate(list => list.getAnimations({ subtree: true }).length), 0, 'reduced motion disables filter animation');
   await page.goto(base + '/#/work/FEELD');
