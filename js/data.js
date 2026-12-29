@@ -12,7 +12,7 @@ window.PORTFOLIO = {
       ],
       "awards": [],
       "cover": "Chilya-Title",
-      "thumb": "Chilya-Hall",
+      "thumb": "Chilya-Laptop",
       "lead": "옻칠한 탈을 바꿔 쓰며 싸우는 PC 횡스크롤 액션 RPG. 포트폴리오를 위해 게임 UI를 먼저 디자인했고, 지금은 Unity에서 실제로 할 수 있는 게임으로 만들고 있다.",
       "story": [
         {
@@ -176,7 +176,7 @@ window.PORTFOLIO = {
       ],
       "awards": [],
       "cover": "Nokcheong-Title",
-      "thumb": "Nokcheong-Hall",
+      "thumb": "Nokcheong-Laptop",
       "lead": "쓰러뜨린 기사의 갑옷을 뜯어 입으면서 왕성까지 올라가는 PC 3인칭 액션 RPG. 포트폴리오를 위해 게임 UI를 먼저 디자인했고, 지금은 Unity에서 실제로 할 수 있는 게임으로 만들고 있다.",
       "story": [
         {
