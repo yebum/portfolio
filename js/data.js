@@ -240,7 +240,7 @@ window.PORTFOLIO = {
         "films": [
           {
             "kind": "local",
-            "src": "assets/video/Nokcheong-Play-20261229.mp4",
+            "src": "assets/video/Nokcheong-Play-20261229b.mp4",
             "label": "녹청 · 플레이 영상 (1분 3초, 무음)",
             "poster": "Nokcheong-Fight"
           }
