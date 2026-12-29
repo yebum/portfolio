@@ -91,6 +91,16 @@
       'A media-art interpretation of lust, violence and betrayal from Dante’s Divine Comedy. The three circles become stages in the collapse of a relationship.',
       'Media-art concept and production'
     ),
+    Chilya: P(
+      'Chilya', 'PC side-scrolling action RPG',
+      'A PC side-scrolling action RPG in which you fight while swapping lacquered masks. I designed the game UI first as a portfolio project and am now building it in Unity as a game that can actually be played.',
+      'Game concept, UI design and Unity production (with AI)'
+    ),
+    Nokcheong: P(
+      'Nokcheong', 'PC third-person action RPG',
+      'A PC third-person action RPG in which you tear the armour off fallen knights and wear it on the way up to the royal castle. I designed the game UI first as a portfolio project and am now building it in Unity as a game that can actually be played.',
+      'Game concept, UI design and Unity production (with AI)'
+    ),
     Invader: P(
       'Invader', 'Unity Programming',
       'A 3D arcade shooter that puts a monkey with bananas against drones. It explores Unity components, collisions, prefab spawning and game-state management in a complete play loop.',
@@ -588,6 +598,96 @@
         "title": "A red eye at both ends",
         "body": [
           "The work opens with a red eye and ends with the same one. It watches human choices and suggests that hell is the outcome of those choices. I planned the concept and visual direction and made the real-time graphics in TouchDesigner for the XR Studio Showcase. Suno was used for the music."
+        ]
+      }
+    ],
+    "Chilya": [
+      {
+        "title": "Fighting by changing masks",
+        "body": [
+          "You take up to three masks into a dungeon and change them in the middle of a fight. A short press of Tab moves to the next mask. Holding it slows time so you can choose one. The five skills, the ultimate and the weapon in hand all change with the mask.",
+          "Cheoyong cuts at close range with a sword, Bangsangsi blocks with a shield, and Gaksi hits distant enemies with a fan. The game starts with six masks, including Malttuk, Chwibari and Imae. Defeating the serpent gives the seventh, Gwimyeon."
+        ]
+      },
+      {
+        "title": "Misty Ferry and Black Pond",
+        "body": [
+          "Two places are playable now. At the Misty Ferry you pass through four rooms and face eight goblins. Clearing it on Hard opens the Black Pond, where the serpent Imugi waits. Each of its attacks has its own answer."
+        ],
+        "points": [
+          {
+            "label": "Tail slam",
+            "body": "Block it with Bangsangsi’s shield. A block takes 30% off the stagger gauge."
+          },
+          {
+            "label": "Bite",
+            "body": "Roll to avoid it."
+          },
+          {
+            "label": "Water spray",
+            "body": "Interrupt it with Gaksi’s ranged attack."
+          },
+          {
+            "label": "Stagger",
+            "body": "When the gauge reaches zero, the serpent falls for eight seconds and takes 50% more damage."
+          }
+        ]
+      },
+      {
+        "title": "A UI taken from mother-of-pearl lacquerware",
+        "body": [
+          "The reference is najeon, Korean black lacquer inlaid with mother-of-pearl. At first even the button and panel borders were inlaid, and the selected item was hard to see. Now the pearl dotted line appears only on a selection.",
+          "When several enemies appear at once, it is easy to miss who is about to attack. The name of the skill therefore shows under the health bar of the enemy preparing it. The stagger is the moment to attack hardest, so its text is the largest on the screen. Players can drag the battle HUD to rearrange it."
+        ]
+      },
+      {
+        "title": "The surface of masks and cloth",
+        "body": [
+          "Seen up close, the first masks and armour looked like new plastic. I added carved facets, fine cracks and worn lacquer and made the gloss uneven, so that they look used. The clothes have a weave and creases, and the white sleeves flow with the body.",
+          "The combat motion was first posed by hand and later replaced with openly available motion data. For masks that use a spear, both hands are fitted to the shaft separately."
+        ]
+      },
+      {
+        "title": "How it is made and what is left",
+        "body": [
+          "Models, textures and sound were made with Python scripts. The scripts and the game code were written together with AI (Claude).",
+          "One full loop works, from the title to defeating the serpent and returning to the map. The next area, the Bier Road, exists only on the map so far, and difficulty, controls and sound still need tuning."
+        ]
+      }
+    ],
+    "Nokcheong": [
+      {
+        "title": "Tearing armour off and wearing it",
+        "body": [
+          "Press an enemy hard enough and its posture breaks. You then choose a part and hold F, and three joints open one by one. A hit stops you, but the open joints stay open and you can carry on. Press E to wear the torn part at once. After eight seconds it goes to storage.",
+          "An enemy that loses a part loses the attacks that used it. Tear off one of the Gatekeeper’s arms and it can no longer swing the bell with both hands. Without its helmet it can no longer charge."
+        ]
+      },
+      {
+        "title": "The heavier, the slower the roll",
+        "body": [
+          "Every piece of gear has a weight. Up to 30% of the limit the roll is fast, up to 70% it is normal, and beyond that it is slow. A full set of sturdy armour makes attacks harder to avoid.",
+          "Skills also belong to gear. Changing one part changes the load, the roll, the skill and the set effect together, so every changed value is shown before you equip it."
+        ]
+      },
+      {
+        "title": "The Bull Gate and the Gatekeeper",
+        "body": [
+          "The first area, the Bull Gate, is playable now. Past four soldiers and a bull knight, from the stone bridge to the gate, the boss waits in the belfry yard. After a defeat the game shows which attack hit you and puts its range next to the length of your roll. If changing one piece of armour would let you dodge it, the game names that piece, and you can restart at once with it on."
+        ]
+      },
+      {
+        "title": "Verdigris and ink lines",
+        "body": [
+          "The main colour is the green of rusted copper. With the official site of Riot’s Ruined King as a reference, panels are torn paper and buttons are brush strokes. The 3D view also has ink outlines and ink shading, so it matches the UI.",
+          "To keep the eyes from travelling far in a fight, attack warnings appear beside the enemy, and the player’s health and skills are gathered at the bottom."
+        ]
+      },
+      {
+        "title": "How it is made and what is left",
+        "body": [
+          "The armour and the stage were made with Python scripts in Blender. The armour is split into parts, so a piece can come off an enemy and go onto the hero. Combat motion is openly available animation data moved onto the armour’s skeleton. The scripts, the game code and the sound were made together with AI (Claude).",
+          "The Lampkeeper’s Tower, the Underground Waterway and the Royal Castle exist only on the map so far. Difficulty, controls and sound still need tuning."
         ]
       }
     ],
@@ -1090,6 +1190,36 @@
     '세 사람의 이야기 (실제 영케어러 사진을 바탕으로 일부 AI 보정)': 'Three people’s stories (photos based on real young carers, partly AI-retouched)',
     '후원과 사용처': 'Donation and where it goes',
     'Neuroscape · 2026 실감미디어 경진대회 현장 발표': 'Neuroscape · On-site presentation, 2026 Immersive Media Competition',
+    '칠야 · 타이틀': 'Chilya · Title',
+    '칠야 · 탈 일곱 개': 'Chilya · The seven masks',
+    '칠야 · 안개 나루 전투': 'Chilya · Battle at the Misty Ferry',
+    '칠야 · 이무기 앞에서 탈 고르기': 'Chilya · Choosing a mask in front of the serpent',
+    '칠야 · 방상시로 꼬리 막기': 'Chilya · Blocking the tail with Bangsangsi',
+    '칠야 · 이무기 무력화': 'Chilya · The serpent staggered',
+    '칠야 · 지도': 'Chilya · Map',
+    '칠야 · 탈 고르기와 교체 순서': 'Chilya · Masks and swap order',
+    '칠야 · 자개 세공': 'Chilya · Mother-of-pearl inlay',
+    '칠야 · 기술': 'Chilya · Skills',
+    '칠야 · UI 편집': 'Chilya · HUD editor',
+    '칠야 · 새 탈 귀면 획득': 'Chilya · New mask, Gwimyeon',
+    '칠야 · 처용 모델': 'Chilya · Cheoyong model',
+    '칠야 · 말뚝이 모델': 'Chilya · Malttuk model',
+    '칠야 · 각시 모델': 'Chilya · Gaksi model',
+    '녹청 · 타이틀': 'Nokcheong · Title',
+    '녹청 · 황소 기사와의 전투': 'Nokcheong · Fighting the bull knight',
+    '녹청 · 뜯을 부위 고르기': 'Nokcheong · Choosing a part to tear off',
+    '녹청 · 이음매 벌리기': 'Nokcheong · Opening the joints',
+    '녹청 · 뜯어낸 왼팔 장착': 'Nokcheong · Wearing the torn left arm',
+    '녹청 · 성문지기': 'Nokcheong · The Gatekeeper',
+    '녹청 · 지도': 'Nokcheong · Map',
+    '녹청 · 장비': 'Nokcheong · Gear',
+    '녹청 · 기술': 'Nokcheong · Skills',
+    '녹청 · 강화': 'Nokcheong · Upgrade',
+    '녹청 · 보관함': 'Nokcheong · Storage',
+    '녹청 · 토벌 완료': 'Nokcheong · Boss defeated',
+    '녹청 · 패배와 추천 장비': 'Nokcheong · Defeat and suggested gear',
+    '칠야 · 플레이 영상 (1분 11초, 무음)': 'Chilya · Gameplay film (1 min 11 sec, silent)',
+    '녹청 · 플레이 영상 (1분 3초, 무음)': 'Nokcheong · Gameplay film (1 min 3 sec, silent)',
     'Invader · 플레이 영상 (1분 6초, 무음)': 'Invader · Gameplay film (1 min 6 sec, silent)',
     'Invader · 타이틀': 'Invader · Title',
     'Invader · 조작 방법': 'Invader · Controls',
@@ -1136,6 +1266,8 @@
       ...(p.id === 'MATMI' ? [{ k: 'Duration', v: 'Four days · 2026' }] : []),
       ...(p.id === 'Dolbom' ? [{ k: 'Team', v: 'FEELD team Itda, seven people (the live service was built by separate developers)' }, { k: 'Duration', v: 'From 25 November 2026, public in December' }] : []),
       ...(p.id === 'FlatDepth' ? [{ k: 'Status', v: 'Spatial simulation and technical demo · before physical installation' }] : []),
+      ...(p.id === 'Chilya' ? [{ k: 'Status', v: 'In development · December 2026: playable up to the first boss' }, { k: 'Motion data', v: 'Quaternius Universal Animation Library 1, 2 (CC0) · Microsoft Rocketbox (MIT) · CMU Graphics Lab Motion Capture Database. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.' }] : []),
+      ...(p.id === 'Nokcheong' ? [{ k: 'Status', v: 'In development · December 2026: playable up to the first boss' }, { k: 'Motion data', v: 'Quaternius Universal Animation Library 1, 2 (CC0)' }] : []),
       ...(p.id === 'JalTayo' ? [{ k: 'Status', v: 'Development build in progress · December 2026' }] : []),
       ...(p.id === 'MATMI' ? [{ k: 'Update', v: 'November 2026: 60 dishes and sample-menu demo · December 2026: UI redesign' }] : []),
       ...(p.id === 'PiratesStorm' ? [{ k: 'Base template', v: 'Space Shooter Template FREE (Unity Asset Store)' }] : []),
