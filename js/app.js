@@ -111,8 +111,7 @@ import { createProjectDetail } from './components/project-detail.js?v=story-2026
       const match = location.pathname.match(/^\/work\/([^/]+)\/?$/);
       if (match) parts.push('work', match[1]);
     }
-    $('#nav').classList.remove('is-open');
-    $('#nav-menu').setAttribute('aria-expanded', 'false');
+    if (navEl.classList.contains('is-open')) closeMenu();
 
     // The About text and the Process page are gone; their old links land on the nearest section.
     const moved = { letter: '#/', about: '#/recognition', process: '#/index' }[parts[0]];

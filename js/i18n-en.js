@@ -14,6 +14,8 @@
   window.PORTFOLIO_LANG = english ? 'en' : 'ko';
   window.PORTFOLIO_T = (ko, en) => english ? en : ko;
   if (!english) return;
+  // Project pages resolve their links against <base href="/">: keep the language when one of them leads to the home file.
+  document.querySelector('base')?.setAttribute('href', '/?lang=en');
 
   document.documentElement.lang = 'en';
   const D = window.PORTFOLIO;

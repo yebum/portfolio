@@ -50,7 +50,7 @@ try {
   assert.equal(await page.locator('#nav').evaluate(el => getComputedStyle(el).opacity), '1', 'header stays visible after initialization');
   assert.ok(await page.locator('#orbit .orbit-stick').evaluate(el => { const r = el.getBoundingClientRect(); return r.top < 120 && Math.abs(r.bottom - innerHeight) <= 2; }), 'timeline orbit is the first screen');
   assert.ok(await page.locator('#orbit canvas').evaluate(c => c.width > 0 && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0)), 'orbit draws the timeline');
-  assert.equal(await page.locator('#nav-links a').count(), 2, 'header keeps two links');
+  assert.deepEqual(await page.locator('#nav-links a').allTextContents(), ['Work', 'Awards & Experience', 'Contact'], 'header links to work, awards and experience, and contact');
   await page.locator('#showreel').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
   await page.waitForTimeout(200);
   assert.ok(await page.locator('.showreel-stage').evaluate(el => el.getBoundingClientRect().top < innerHeight / 3), 'scrolling on reaches the reel');
@@ -357,6 +357,20 @@ try {
   await page.locator('#nav-links').waitFor({ state: 'visible', timeout: 2000 });
   await page.locator('#nav-menu').click();
   assert.equal(await page.locator('#nav-menu').getAttribute('aria-expanded'), 'false', 'mobile menu closes');
+  // From an English project page the awards link lands on the home section and stays in English.
+  await page.goto(base + '/work/Neuroscape/?lang=en');
+  await page.waitForFunction(() => !document.querySelector('#detail').hidden);
+  await page.locator('#nav-menu').click();
+  await page.locator('#nav-links').waitFor({ state: 'visible', timeout: 2000 });
+  await page.locator('#nav-links [data-nav="recognition"]').click();
+  await page.waitForFunction(() => location.pathname === '/' && location.hash === '#/recognition' && document.querySelector('#awards')?.children.length > 0);
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en', 'leaving a project page keeps English');
+  // The header is sticky under a smooth scroll here; press it directly so Playwright does not scroll the page to reach it.
+  await page.locator('#nav-menu').evaluate(el => el.click());
+  await page.locator('#nav-links').waitFor({ state: 'visible', timeout: 2000 });
+  await page.locator('#nav-links [data-nav="index"]').evaluate(el => el.click());
+  await page.waitForFunction(() => location.hash === '#/index');
+  assert.equal(await page.locator('#nav-menu span').textContent(), 'Menu', 'menu action returns to Menu after choosing a link');
   await page.goto(base + '/');
   await page.waitForFunction(() => document.querySelector('#index-list').children.length > 0);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'no mobile overflow');
