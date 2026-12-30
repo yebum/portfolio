@@ -3521,9 +3521,12 @@ window.PORTFOLIO = {
       "ko": "모션그래픽 · 캠페인"
     }
   ],
+  /* date, host: kept here for reference only. The site shows year (month) and never prints these two. */
   "awards": [
     {
       "year": "2026.12",
+      "date": "2026-12-03",
+      "host": "계원예술대학교",
       "title": "달란트 창업 경진대회",
       "prize": "우수상",
       "project": "잘타요VR",
@@ -3533,6 +3536,8 @@ window.PORTFOLIO = {
     },
     {
       "year": "2026.11",
+      "date": "2026-11-23",
+      "host": "국립중앙과학관",
       "title": "국립중앙과학관 2027 특별전 《몸의 착각, 낯선 감각》 체험형 미디어 공모",
       "prize": "선정작",
       "project": "Flat Depth",
@@ -3542,6 +3547,8 @@ window.PORTFOLIO = {
     },
     {
       "year": "2026.11",
+      "date": "2026-11-20",
+      "host": "교육부",
       "title": "2026 실감미디어 경진대회",
       "prize": "최우수상 · 한국연구재단 이사장상",
       "project": "Neuroscape",
@@ -3551,6 +3558,8 @@ window.PORTFOLIO = {
     },
     {
       "year": "2026.11",
+      "date": "2026-11-20",
+      "host": "계원예술대학교",
       "title": "제33회 계원조형예술제",
       "prize": "학과우수작",
       "project": "FEELD",
@@ -3559,6 +3568,8 @@ window.PORTFOLIO = {
     },
     {
       "year": "2026.11",
+      "date": "2026-11-11",
+      "host": "중앙대학교",
       "title": "2026 GLOBAL STARTUP COMPETITION",
       "prize": "중앙대학교 가상융합대학장상",
       "project": "MATMI",
@@ -3568,6 +3579,8 @@ window.PORTFOLIO = {
     },
     {
       "year": "2026.10",
+      "date": "2026-10-02",
+      "host": "중앙대학교",
       "title": "2026 Global Start-up Design Thinking Hackathon",
       "prize": "GRAND AWARD",
       "project": "MATMI",
@@ -3577,6 +3590,8 @@ window.PORTFOLIO = {
     },
     {
       "year": "2026.08",
+      "date": "2026-08-28",
+      "host": "부산국제마케팅광고제",
       "title": "부산국제마케팅광고제 MAD STARS IMMERSIVE MEDIA COMPETITION 2026",
       "prize": "GRAND PRIX",
       "project": "Neuroscape",
@@ -3587,6 +3602,8 @@ window.PORTFOLIO = {
     },
     {
       "year": "2026.07",
+      "date": "2026-07-11",
+      "host": "제주테크노파크, 제주산학융합원",
       "title": "제주 바이오 AX 해커톤",
       "prize": "우수상",
       "project": "연결",
@@ -3595,6 +3612,8 @@ window.PORTFOLIO = {
     },
     {
       "year": "2026.07",
+      "date": "2026-07-03",
+      "host": "부산콘텐츠마켓조직위원회",
       "title": "2026 BCM Academy AI X Media Startup Project",
       "prize": "창의상",
       "project": "Neuroscape",
@@ -3605,6 +3624,8 @@ window.PORTFOLIO = {
     },
     {
       "year": "2026.05",
+      "date": "2026-05-30",
+      "host": "배재대학교 신기술혁신융합대학사업단",
       "title": "\"Let's Go!\" COSS 스타트업 경진대회",
       "prize": "우수상",
       "project": "팀플!",
@@ -3614,6 +3635,8 @@ window.PORTFOLIO = {
     },
     {
       "year": "2026.05",
+      "date": "2026-05-30",
+      "host": "한국게임학회, 넥슨게임즈",
       "title": "한국게임학회 × 넥슨게임즈 전국 대학생 디지털 아트 공모전",
       "prize": "특선",
       "project": "백색의 결",
@@ -3623,6 +3646,8 @@ window.PORTFOLIO = {
     },
     {
       "year": "2026.01",
+      "date": "2026-01-20",
+      "host": "Bellevue College",
       "title": "NextGen Startup Challenge",
       "prize": "3rd Prize",
       "project": "CITY",
@@ -3633,6 +3658,8 @@ window.PORTFOLIO = {
     },
     {
       "year": "2026.01",
+      "date": "2026-01-10",
+      "host": "Bellevue College",
       "title": "Think City Hackathon 2026",
       "prize": "Community Impact Award",
       "project": "Jeonger",
@@ -3642,6 +3669,8 @@ window.PORTFOLIO = {
     },
     {
       "year": "2025.11",
+      "date": "2025-11-09",
+      "host": "제주평생교육장학진흥원",
       "title": "제주가치 공감 런케이션 해커톤",
       "prize": "장려상",
       "project": "가치 제주, 고치 제주",

@@ -126,6 +126,12 @@ try {
     assert.equal(await page.locator('#awards .award-row').count(), 14, 'all awards remain in the redesigned list');
     assert.deepEqual(await page.locator('#awards .award-year').allTextContents(), ['2026', '2025'], 'awards are separated by year');
     assert.equal(await page.locator('#awards').evaluate(el => el.tagName), 'OL', 'awards have list semantics');
+    // The exact award day and its host live in js/data.js for reference; the page shows the month only.
+    const awardRecord = await page.evaluate(() => ({
+      loose: window.PORTFOLIO.awards.filter(a => !/^\d{4}-\d{2}-\d{2}$/.test(a.date) || a.date.slice(0, 7).replace('-', '.') !== a.year || !a.host).map(a => a.title),
+      shown: window.PORTFOLIO.awards.filter(a => document.documentElement.outerHTML.includes(a.date)).map(a => a.date),
+    }));
+    assert.deepEqual(awardRecord, { loose: [], shown: [] }, 'every award keeps its exact date and host in the data, and the page does not print the date');
     assert.equal(await page.locator('#education').count(), 0, 'education is removed from the site');
     assert.equal(await page.locator('#recognition #experience .cv-row').count(), 21, 'experience sits beside the awards in the recognition section');
     assert.equal(await page.locator('#experience .cv-row:visible').count(), 21, 'every experience is visible without expanding');
