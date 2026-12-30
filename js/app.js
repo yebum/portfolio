@@ -141,7 +141,7 @@ import { createProjectDetail } from './components/project-detail.js?v=story-2026
     const section = SECTIONS.includes(parts[0]) ? parts[0] : 'top';
     $('.skip').href = '#/index';
     const wasDetail = current === 'detail';
-    document.title = 'Yebum Ko — Art × Technology';
+    document.title = 'Yebum Ko';
     if (wasDetail) {
       detail.hidden = true; clearDetail();
       home.hidden = false;
