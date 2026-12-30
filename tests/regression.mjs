@@ -238,6 +238,10 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'), language ? 'en' : 'ko');
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://www.yebumko.com/');
     assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://www.yebumko.com/assets/img/AllAllowed-Stage.webp');
+    // The home page introduces itself by name only, in the tab and in link previews.
+    assert.equal(await page.title(), 'Yebum Ko', 'the home tab shows the name only');
+    for (const name of ['og:title', 'og:description']) assert.equal(await page.locator(`meta[property="${name}"]`).getAttribute('content'), 'Yebum Ko', `${name} is the name only`);
+    for (const icon of await page.locator('link[rel="icon"]').evaluateAll(els => els.map(el => el.href))) assert.equal((await page.request.get(icon)).status(), 200, `${icon} exists`);
     for (const projectId of ['FEELD', 'FlatDepth', 'AllAllowed', 'Seungmu', 'TimeOfExtinction']) {
       await page.goto(base + '/' + language + '#/work/' + projectId);
       await page.waitForFunction(() => !document.querySelector('#detail').hidden);
