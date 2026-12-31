@@ -95,12 +95,12 @@
     ),
     Chilya: P(
       'Chilya', 'PC side-scrolling action RPG',
-      'A PC side-scrolling action RPG in which you fight while swapping lacquered masks. I designed the game UI first as a portfolio project and am now building it in Unity as a game that can actually be played.',
+      'A PC side-scrolling action RPG in which you fight while swapping lacquered masks. I designed the game UI first and am now building it in Unity as a game that can actually be played.',
       'Game concept, UI design and Unity production (with AI)'
     ),
     Nokcheong: P(
       'Nokcheong', 'PC third-person action RPG',
-      'A PC third-person action RPG in which you tear the armour off fallen knights and wear it on the way up to the royal castle. I designed the game UI first as a portfolio project and am now building it in Unity as a game that can actually be played.',
+      'A PC third-person action RPG in which you tear the armour off fallen knights and wear it on the way up to the royal castle. I designed the game UI first and am now building it in Unity as a game that can actually be played.',
       'Game concept, UI design and Unity production (with AI)'
     ),
     Invader: P(
@@ -605,6 +605,12 @@
     ],
     "Chilya": [
       {
+        "title": "Material that came from Seungmu",
+        "body": [
+          "While working on the stage visuals for Seungmu, I also wanted to make a game with Korean tradition as its material. That is why I chose masks and mother-of-pearl lacquerware."
+        ]
+      },
+      {
         "title": "Fighting by changing masks",
         "body": [
           "You take up to three masks into a dungeon and change them in the middle of a fight. A short press of Tab moves to the next mask. Holding it slows time so you can choose one. The five skills, the ultimate and the weapon in hand all change with the mask.",
@@ -650,6 +656,13 @@
         ]
       },
       {
+        "title": "Freezes at every new skill",
+        "body": [
+          "On the first launch the screen froze for about 0.1 seconds each time a new skill appeared. Sound, game code and shaders were being loaded at the moment they were first used, and sound took the longest.",
+          "All three are now prepared right after the first screen appears. On an RTX 4060 laptop the slowest frame fell from 150 ms to 17 ms at the Misty Ferry and from 100 ms to 17 ms in the serpent fight. Both now hold 60 fps."
+        ]
+      },
+      {
         "title": "How it is made and what is left",
         "body": [
           "Models, textures and sound were made with Python scripts. The scripts and the game code were written together with AI (Claude).",
@@ -683,6 +696,13 @@
         "body": [
           "The main colour is the green of rusted copper. With the official site of Riot’s Ruined King as a reference, panels are torn paper and buttons are brush strokes. The 3D view also has ink outlines and ink shading, so it matches the UI.",
           "To keep the eyes from travelling far in a fight, attack warnings appear beside the enemy, and the player’s health and skills are gathered at the bottom."
+        ]
+      },
+      {
+        "title": "Stutter in the first battle",
+        "body": [
+          "On the first launch the screen froze when a battle began and when the first skill was used. Files were being read from disk in the middle of the fight. With the first skill it was a single spreading-ring effect, which loaded a built-in Unity shape at that moment.",
+          "Files are now read while the game starts, and the shape for the ring is made in advance. The first screen takes no longer than before, and over 45 seconds of fighting on an RTX 4060 laptop the slowest frame fell from 98 ms to 18 ms."
         ]
       },
       {
