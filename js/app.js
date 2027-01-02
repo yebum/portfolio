@@ -113,8 +113,8 @@ import { createProjectDetail } from './components/project-detail.js?v=story-2026
     }
     if (navEl.classList.contains('is-open')) closeMenu();
 
-    // The About text and the Process page are gone; their old links land on the nearest section.
-    const moved = { letter: '#/', about: '#/recognition', process: '#/index' }[parts[0]];
+    // The About text and the Process page are gone and the guestbook is hidden for now; their old links land on the nearest section.
+    const moved = { letter: '#/', about: '#/recognition', process: '#/index', guestbook: '#/recognition' }[parts[0]];
     if (moved) { location.replace(`/${location.search}${moved}`); return; }
 
     if (parts[0] === 'work' && parts[1]) {

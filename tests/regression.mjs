@@ -407,7 +407,7 @@ try {
   }
   await page.locator('#showreel').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
   await page.waitForFunction(() => document.querySelector('#showreel-count').textContent === '02 / 05', null, { timeout: 9000 });
-  await page.locator('#guestbook').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await page.locator('#contact').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
   await page.waitForFunction(() => document.querySelector('.showreel').classList.contains('is-waiting'));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.waitForTimeout(100);
